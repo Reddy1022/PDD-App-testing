@@ -22,9 +22,15 @@ class MobileWorkspacePage extends MobileBasePage {
     await this.tapSelector('//button[contains(.,"Create Room")]');
     await this.typeSelector('input[placeholder="e.g. Distributed Graph Algorithms"]', name);
     if (visibility === 'private') {
-      await this.tapSelector('//form//select/option[@value="private"]');
+      const visSelect = await this.driver.$('//option[@value="private"]/..');
+      await visSelect.scrollIntoView().catch(() => {});
+      await visSelect.selectByAttribute('value', 'private');
     }
-    await this.tapSelector('//form//button[@type="submit"]');
+    await this.tapSelector('//button[@type="submit" and contains(.,"Create & Launch")]');
+    await this.driver.waitUntil(
+      async () => (await this.driver.getUrl()).includes('/rooms/CC-'),
+      { timeout: 15000, interval: 400, timeoutMsg: 'Timed out waiting for /rooms/CC- after creating room' }
+    );
   }
 
   async sendChat(msg) {
