@@ -174,12 +174,15 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
-      - name: Install backend & Appium WebdriverIO dependencies + Appium 2 + UiAutomator2
+      - name: Install backend & Appium WebdriverIO dependencies + UiAutomator2 driver
         run: |
-          npm --prefix backend ci
-          npm --prefix testing/appium-mobile-testing ci
-          npm install -g appium@2
-          appium driver install uiautomator2
+          npm --prefix backend ci --no-audit --no-fund
+          npm --prefix testing/appium-mobile-testing ci --no-audit --no-fund
+          APPIUM_DIR="${{ runner.temp }}/appium-home"
+          mkdir -p "$APPIUM_DIR"
+          echo "APPIUM_HOME=$APPIUM_DIR" >> "$GITHUB_ENV"
+          APPIUM_HOME="$APPIUM_DIR" ./testing/appium-mobile-testing/node_modules/.bin/appium driver install uiautomator2
+          APPIUM_HOME="$APPIUM_DIR" ./testing/appium-mobile-testing/node_modules/.bin/appium driver list --installed
 
       - name: Start CodeConnect Backend for Android Emulator (10.0.2.2:5000)
         env:
@@ -210,14 +213,20 @@ jobs:
           script: |
             echo "Mobile application type: Hybrid Capacitor 6 Android APK (CodeConnect.apk / com.codeconnect.app)"
             adb devices
-            nohup appium --allow-insecure uiautomator2:chromedriver_autodownload > appium.log 2>&1 &
+            nohup ./testing/appium-mobile-testing/node_modules/.bin/appium --allow-insecure uiautomator2:chromedriver_autodownload > appium.log 2>&1 &
+            APPIUM_UP=0
             for i in $(seq 1 20); do
               if curl -fsS http://127.0.0.1:4723/status; then
                 echo "Appium 2 server online"
+                APPIUM_UP=1
                 break
               fi
               sleep 2
             done
+            if [ "$APPIUM_UP" -ne 1 ]; then
+              cat appium.log || true
+              exit 1
+            fi
             cd testing/appium-mobile-testing
             npm test || { tail -n 100 ../../appium.log ../../backend-appium.log || true; exit 1; }
 
