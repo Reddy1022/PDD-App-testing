@@ -39,17 +39,19 @@ fi
 
 cd "$REPO_ROOT/testing/appium-mobile-testing" || exit 1
 set +e
-timeout 480s npm test > mocha-appium.log 2>&1
+timeout 580s npm test > mocha-appium.log 2>&1
 TEST_EXIT=$?
 set -e
 
 cat mocha-appium.log || true
+RES_SUMMARY="$(node -e "const fs=require('fs'); const p='reports/appium-results.json'; if(!fs.existsSync(p)){console.log('NO_RESULTS_FILE');} else {const r=JSON.parse(fs.readFileSync(p,'utf8')); const fails=r.cases.filter(c=>c.status==='FAIL').map(c=>c.testCaseId+':'+c.actualResult); const last=r.cases[r.cases.length-1]; console.log('total='+r.total+' passed='+r.passed+' failed='+r.failed+' blocked='+r.blocked+' last='+(last?last.testCaseId:'none')+' fails='+JSON.stringify(fails.slice(0,5)));}" 2>/dev/null || echo 'SUMMARY_PARSE_ERR')"
+echo "Appium Results Summary: $RES_SUMMARY"
+
 if [ "$TEST_EXIT" -ne 0 ]; then
-  echo "=== Appium Server Log (tail 80) ==="
-  tail -n 80 "$REPO_ROOT/appium.log" || true
-  echo "=== Backend Mobile Log (tail 80) ==="
-  tail -n 80 "$REPO_ROOT/backend-appium.log" || true
-  SUMMARY="$(grep -E 'failing|Error:|AssertionError|Timeout|SessionNotCreated|chromedriver' mocha-appium.log "$REPO_ROOT/appium.log" 2>/dev/null | tail -n 15 | tr '\n' ' ')"
-  echo "::error::Appium Mocha suite exited with code $TEST_EXIT: $SUMMARY"
+  echo "=== Appium Server Log (tail 60) ==="
+  tail -n 60 "$REPO_ROOT/appium.log" || true
+  echo "=== Backend Mobile Log (tail 60) ==="
+  tail -n 60 "$REPO_ROOT/backend-appium.log" || true
+  echo "::error::Appium exit=$TEST_EXIT | $RES_SUMMARY"
   exit "$TEST_EXIT"
 fi

@@ -34,12 +34,14 @@ class MobileBasePage {
 
   async tapSelector(selector) {
     const el = await this.driver.$(selector);
+    await el.scrollIntoView().catch(() => {});
     await el.waitForDisplayed({ timeout: 10000 });
     await el.click();
   }
 
   async typeSelector(selector, text) {
     const el = await this.driver.$(selector);
+    await el.scrollIntoView().catch(() => {});
     await el.waitForDisplayed({ timeout: 10000 });
     await el.clearValue();
     await el.setValue(text);
@@ -48,8 +50,13 @@ class MobileBasePage {
   async waitForBodyText(fragment, timeout = 12000) {
     const needle = String(fragment).toLowerCase();
     await this.driver.waitUntil(
-      async () => ((await (await this.driver.$('body')).getText()) || '').toLowerCase().includes(needle),
-      { timeout, timeoutMsg: `Expected mobile text to include "${fragment}"` }
+      async () => {
+        const txt = await this.driver
+          .execute(() => (document && document.body ? document.body.innerText : ''))
+          .catch(async () => (await (await this.driver.$('body')).getText()).catch(() => ''));
+        return String(txt || '').toLowerCase().includes(needle);
+      },
+      { timeout, interval: 400, timeoutMsg: `Expected mobile text to include "${fragment}"` }
     );
   }
 }
