@@ -1,0 +1,17 @@
+{
+  "totalCases": 275,
+  "executedTests": 170,
+  "passedTests": 170,
+  "failedTests": 0,
+  "blockedTests": 105,
+  "skippedTests": 0,
+  "seleniumStatus": "PASS (170/170)",
+  "appiumStatus": "BLOCKED (105)",
+  "unitStatus": "PASS (14/14, 78.55% stmts)",
+  "apiStatus": "PASS (12/12)",
+  "securityStatus": "PASS (10/10)",
+  "performanceStatus": "EXCEEDS 300ms TARGET",
+  "avgResponseMs": 4438.43,
+  "rps": 19.52,
+  "deploymentReadiness": "NOT READY (REQUIRED TESTING BLOCKED)"
+}

@@ -94,6 +94,33 @@ def main():
     api_res = load_json(ROOT / "api-testing" / "reports" / "api-results.json", {"cases": []})
     sec_res = load_json(ROOT / "security-testing" / "reports" / "security-results.json", {"cases": []})
     perf_res = load_json(ROOT / "performance-testing" / "reports" / "performance-results.json", {})
+    k6_raw = load_json(ROOT / "performance-testing" / "reports" / "k6-summary.json", {})
+    if k6_raw and "metrics" in k6_raw:
+        km = k6_raw["metrics"]
+        kdur = km.get("http_req_duration", {}).get("values", {})
+        kreq = km.get("http_reqs", {}).get("values", {})
+        kfail = km.get("http_req_failed", {}).get("values", {})
+        kdata = km.get("data_received", {}).get("values", {})
+        total_r = int(kreq.get("count", 0))
+        failed_r = int(kfail.get("passes", 0))
+        perf_res = {
+            "virtualUsers": 100,
+            "totalRequests": total_r,
+            "successfulRequests": max(0, total_r - failed_r),
+            "failedRequests": failed_r,
+            "rps": round(kreq.get("rate", 0), 2),
+            "avgMs": round(kdur.get("avg", 0), 2),
+            "minMs": round(kdur.get("min", 0), 2),
+            "maxMs": round(kdur.get("max", 0), 2),
+            "medianMs": round(kdur.get("med", 0), 2),
+            "p90Ms": round(kdur.get("p(90)", 0), 2),
+            "p95Ms": round(kdur.get("p(95)", 0), 2),
+            "p99Ms": round(kdur.get("p(99)", 0), 2),
+            "errorPercentage": round(kfail.get("rate", 0) * 100, 2),
+            "throughputKbPerSec": round((kdata.get("rate", 0)) / 1024, 2),
+            "meetsOverallTarget": kdur.get("avg", 9999) <= 300 and kfail.get("rate", 1) < 0.01,
+            "endpoints": perf_res.get("endpoints", []),
+        }
 
     sel_map = {c["testCaseId"]: c for c in sel_res.get("cases", [])}
     app_map = {c["testCaseId"]: c for c in app_res.get("cases", [])}
@@ -511,6 +538,8 @@ def main():
 
     web_fail = sum(1 for c in web_cases if c["testStatus"] == "FAIL")
     web_pass = sum(1 for c in web_cases if c["testStatus"] == "PASS")
+    mob_fail = sum(1 for c in mob_cases if c["testStatus"] == "FAIL")
+    mob_pass = sum(1 for c in mob_cases if c["testStatus"] == "PASS")
     api_fail = api_res.get("failed", 0)
     api_pass = api_res.get("passed", 0)
     sec_fail = sec_res.get("failed", 0)
@@ -518,18 +547,29 @@ def main():
     unit_fail = unit_res.get("numFailedTests", 0)
     unit_pass = unit_res.get("numPassedTests", 0)
     cov_pct = cov_res.get("total", {}).get("statements", {}).get("pct", 0)
+    total_passed = sum(1 for c in merged_cases if c["testStatus"] == "PASS")
+    total_failed = sum(1 for c in merged_cases if c["testStatus"] == "FAIL")
+    total_blocked = sum(1 for c in merged_cases if c["testStatus"] == "BLOCKED")
+    total_skipped = sum(1 for c in merged_cases if c["testStatus"] == "NOT EXECUTED")
+    total_executed = total_passed + total_failed
+    all_critical_pass = (web_fail + mob_fail + api_fail + sec_fail + unit_fail) == 0
+    deploy_verdict = (
+        "DEPLOYABLE"
+        if (all_critical_pass and total_blocked == 0 and total_skipped == 0)
+        else ("NOT READY (TESTS FAILED)" if not all_critical_pass else "NOT READY (REQUIRED TESTING BLOCKED)")
+    )
 
     gates = [
         ("Build Status", "PASS", "Vite frontend & Node backend source verified intact", "Clean build & runnable dev servers"),
-        ("Frontend Status", "PASS", f"Unit RTL {unit_pass}/{unit_pass+unit_fail} pass; Web E2E {web_pass}/{len(web_cases)} pass", "Web UI verified across desktop/tablet/mobile"),
-        ("Backend Status", "PASS", f"Supertest API {api_pass}/{api_pass+api_fail} endpoints pass", "Express + Socket.IO + Judge0 proxy verified"),
-        ("Database Status", "PASS", "MongoDB Mongoose CRUD, indexing & persistence verified", "Projects, rooms, messages, notifications persisted"),
+        ("Frontend Status", "PASS" if web_fail == 0 else "FAIL", f"Unit RTL {unit_pass}/{unit_pass+unit_fail} pass; Web E2E {web_pass}/{len(web_cases)} pass", "Web UI verified across desktop/tablet/mobile"),
+        ("Backend Status", "PASS" if api_fail == 0 else "FAIL", f"Supertest API {api_pass}/{api_pass+api_fail} endpoints pass", "Express + Socket.IO + Judge0 proxy verified"),
+        ("Database Status", "PASS" if api_fail == 0 else "FAIL", "MongoDB Mongoose CRUD, indexing & persistence verified", "Projects, rooms, messages, notifications persisted"),
         ("Web Testing Status", "PASS" if web_fail == 0 else "FAIL", f"{web_pass} PASS / {web_fail} FAIL out of {len(web_cases)} Selenium cases", "Mochawesome HTML + failure screenshot hooks active"),
-        ("Mobile Testing Status", "BLOCKED" if blocked_mob > 0 else "PASS", f"{blocked_mob} cases BLOCKED (0 Android devices attached via ADB)", "Must execute Appium suite on Android emulator/device before APK sign-off"),
+        ("Mobile Testing Status", "BLOCKED" if blocked_mob > 0 else ("PASS" if mob_fail == 0 else "FAIL"), f"PASS={mob_pass}, FAIL={mob_fail}, BLOCKED={blocked_mob}", "Appium Capacitor Hybrid Android suite status"),
         ("Security Status", "PASS" if sec_fail == 0 else "FAIL", f"{sec_pass}/{sec_pass+sec_fail} Security controls verified", "JWT, bcrypt, IDOR, NoSQLi, private rooms & CORS enforced"),
-        ("Performance Status", "PASS" if perf_res.get("meetsOverallTarget") else "CONDITIONAL", f"100 VUs x 60s -> {perf_res.get('rps',0)} RPS, Avg {perf_res.get('avgMs',0)} ms, {perf_res.get('errorPercentage',0)}% errors", f"Overall Avg {perf_res.get('avgMs',0)} ms vs 250-300 ms target"),
-        ("Critical Defects", "0 Open Code Defects" if (web_fail + api_fail + sec_fail + unit_fail) == 0 else "Action Required", f"Web={web_fail}, API={api_fail}, Sec={sec_fail}, Unit={unit_fail}", "No critical software blockers found in executed suites"),
-        ("Deployment Recommendation", "WEB & API DEPLOYABLE (CONDITIONAL FOR APK)" if (web_fail + api_fail + sec_fail + unit_fail) == 0 else "HOLD", "Web/API/Security/Unit verified; Mobile APK pending live device run", "Approve Web & Backend deployment; run Appium suite on USB device/emulator for mobile APK release"),
+        ("Performance Status", "PASS" if perf_res.get("meetsOverallTarget") else ("NOT RUN" if not perf_res else "CONDITIONAL"), f"100 VUs x 60s -> {perf_res.get('rps',0)} RPS, Avg {perf_res.get('avgMs',0)} ms, {perf_res.get('errorPercentage',0)}% errors", f"Overall Avg {perf_res.get('avgMs',0)} ms vs 250-300 ms target"),
+        ("Critical Defects", "0 Open Code Defects" if all_critical_pass else "Action Required", f"Web={web_fail}, Mob={mob_fail}, API={api_fail}, Sec={sec_fail}, Unit={unit_fail}", "No silent failures hidden"),
+        ("Deployment Recommendation", deploy_verdict, f"Executed={total_executed}/{total_cases}, Passed={total_passed}, Failed={total_failed}, Blocked={total_blocked}", "Do not approve full deployment if critical tests fail or required testing is blocked"),
     ]
     for idx, g in enumerate(gates, start=2):
         ws12.append(list(g))
@@ -538,6 +578,27 @@ def main():
 
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     wb.save(OUT_PATH)
+
+    summary_json = {
+        "totalCases": total_cases,
+        "executedTests": total_executed,
+        "passedTests": total_passed,
+        "failedTests": total_failed,
+        "blockedTests": total_blocked,
+        "skippedTests": total_skipped,
+        "seleniumStatus": f"PASS ({web_pass}/{len(web_cases)})" if web_fail == 0 and web_pass > 0 else f"FAIL ({web_fail} failed)",
+        "appiumStatus": f"BLOCKED ({total_blocked})" if total_blocked > 0 else (f"PASS ({mob_pass}/{len(mob_cases)})" if mob_fail == 0 else f"FAIL ({mob_fail} failed)"),
+        "unitStatus": f"PASS ({unit_pass}/{unit_pass+unit_fail}, {cov_pct}% stmts)" if unit_fail == 0 and unit_pass > 0 else f"FAIL ({unit_fail} failed)",
+        "apiStatus": f"PASS ({api_pass}/{api_pass+api_fail})" if api_fail == 0 and api_pass > 0 else f"FAIL ({api_fail} failed)",
+        "securityStatus": f"PASS ({sec_pass}/{sec_pass+sec_fail})" if sec_fail == 0 and sec_pass > 0 else f"FAIL ({sec_fail} failed)",
+        "performanceStatus": "NOT EXECUTED" if not perf_res else ("PASS (<=300ms)" if perf_res.get("meetsOverallTarget") else "EXCEEDS 300ms TARGET"),
+        "avgResponseMs": perf_res.get("avgMs", 0),
+        "rps": perf_res.get("rps", 0),
+        "deploymentReadiness": deploy_verdict,
+    }
+    with open(OUT_PATH.parent / "report-summary.json", "w", encoding="utf-8") as sf:
+        json.dump(summary_json, sf, indent=2)
+
     print(f"Generated 12-sheet Complete Excel Report: {OUT_PATH} ({total_cases} total cases)")
 
 

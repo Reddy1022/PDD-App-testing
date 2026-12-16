@@ -1,0 +1,521 @@
+name: Complete Testing, Security Audit & DevSecOps Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  schedule:
+    - cron: '0 2 * * 0'
+  workflow_dispatch:
+    inputs:
+      run_load_test:
+        description: 'Execute 100-VU x 60s K6 Baseline Load Testing job'
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  repository-inspection:
+    name: Repository Inspection
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout CodeConnect repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Inspect frontend, backend, database config & discovered screens
+        run: |
+          echo "=== Frontend Framework & Routes ==="
+          cat frontend/package.json
+          grep -n "<Route " frontend/src/App.jsx
+          echo "=== Backend Framework & Database Config ==="
+          cat backend/package.json
+          ls -la backend/models/ backend/routes/ backend/config/
+          cat frontend/capacitor.config.json
+          echo "=== Project Analysis Document ==="
+          head -n 40 testing/PROJECT_ANALYSIS_AND_SCREEN_INVENTORY.md
+
+      - name: Validate testing folder structure, dependencies & test catalog
+        run: |
+          test -d testing/selenium-web-testing/pages
+          test -d testing/selenium-web-testing/tests
+          test -d testing/appium-mobile-testing/pages
+          test -d testing/appium-mobile-testing/tests
+          test -d testing/unit-testing/tests
+          test -d testing/api-testing/tests
+          test -d testing/security-testing/tests
+          test -d testing/performance-testing
+          test -f testing/excel-report/generate_report.py
+          node testing/test-data/build_master_catalog.js
+          node -e "const pkg=['backend','frontend','testing/selenium-web-testing','testing/appium-mobile-testing','testing/unit-testing','testing/api-testing','testing/security-testing']; pkg.forEach(p=>{const j=require('./'+p+'/package.json'); console.log('Validated package:', p, Object.keys(j.scripts||{}));});"
+
+  selenium-web-e2e:
+    name: Selenium Web E2E Testing
+    runs-on: ubuntu-latest
+    needs:
+      - repository-inspection
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd="mongosh --eval 'db.runCommand({ ping: 1 })'"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Configure Chrome & Selenium WebDriver
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Install application & Selenium E2E dependencies
+        run: |
+          npm --prefix backend ci
+          npm --prefix frontend ci
+          npm --prefix testing/selenium-web-testing ci
+
+      - name: Start CodeConnect Backend & Frontend servers
+        env:
+          MONGODB_URI: mongodb://127.0.0.1:27017/codeconnect_selenium_ci
+          JWT_SECRET: ci_selenium_secret_2026
+          NODE_ENV: test
+          DEV_RESET_PREVIEW: 'true'
+          API_RATE_LIMIT_MAX: '5000'
+          AUTH_RATE_LIMIT_MAX: '500'
+        run: |
+          nohup node backend/server.js > backend-selenium.log 2>&1 &
+          nohup npm --prefix frontend run dev -- --host 127.0.0.1 --port 5173 > frontend-selenium.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:5000/api/health && curl -fsS http://127.0.0.1:5173; then
+              echo "Frontend & Backend healthy"
+              exit 0
+            fi
+            sleep 2
+          done
+          cat backend-selenium.log
+          cat frontend-selenium.log
+          exit 1
+
+      - name: Run all Selenium Web E2E test cases (Auth, Dashboard, Projects, Rooms, Editor, Chat, Execution, Profile)
+        working-directory: testing/selenium-web-testing
+        run: npm run test:headless
+
+      - name: Upload Selenium HTML reports, failure screenshots & logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selenium-web-artifacts
+          if-no-files-found: warn
+          path: |
+            testing/selenium-web-testing/reports/
+            testing/selenium-web-testing/screenshots/
+            backend-selenium.log
+            frontend-selenium.log
+
+  appium-mobile-e2e:
+    name: Appium Mobile E2E Testing
+    runs-on: ubuntu-latest
+    needs:
+      - repository-inspection
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Configure Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Enable KVM hardware acceleration for Android Emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Install backend & Appium WebdriverIO dependencies + Appium 2 + UiAutomator2
+        run: |
+          npm --prefix backend ci
+          npm --prefix testing/appium-mobile-testing ci
+          npm install -g appium@2
+          appium driver install uiautomator2
+
+      - name: Start CodeConnect Backend for Android Emulator (10.0.2.2:5000)
+        env:
+          MONGODB_URI: mongodb://127.0.0.1:27017/codeconnect_appium_ci
+          JWT_SECRET: ci_appium_secret_2026
+          DEV_RESET_PREVIEW: 'true'
+        run: |
+          nohup node backend/server.js > backend-appium.log 2>&1 &
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:5000/api/health; then
+              echo "Backend ready for Emulator"
+              exit 0
+            fi
+            sleep 2
+          done
+          exit 1
+
+      - name: Boot Android Emulator, start Appium Server & execute Mobile APK E2E tests
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: |
+            echo "Mobile application type: Hybrid Capacitor 6 Android APK (CodeConnect.apk / com.codeconnect.app)"
+            adb devices
+            nohup appium --allow-insecure uiautomator2:chromedriver_autodownload > appium.log 2>&1 &
+            for i in $(seq 1 20); do
+              if curl -fsS http://127.0.0.1:4723/status; then
+                echo "Appium 2 server online"
+                break
+              fi
+              sleep 2
+            done
+            cd testing/appium-mobile-testing
+            npm test
+
+      - name: Upload Appium Mochawesome reports, screenshots & logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: appium-mobile-artifacts
+          if-no-files-found: warn
+          path: |
+            testing/appium-mobile-testing/reports/
+            testing/appium-mobile-testing/screenshots/
+            appium.log
+            backend-appium.log
+
+  backend-unit-api-security:
+    name: Backend, Unit, API & Security Audit
+    runs-on: ubuntu-latest
+    needs:
+      - repository-inspection
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install application, Unit, API & Security test dependencies
+        run: |
+          npm --prefix backend ci
+          npm --prefix frontend ci
+          npm --prefix testing/unit-testing ci
+          npm --prefix testing/api-testing ci
+          npm --prefix testing/security-testing ci
+
+      - name: Run Backend Pure Unit Tests
+        working-directory: backend
+        run: npm run test:unit
+
+      - name: Run Frontend React Testing Library Unit Tests & Generate V8 Coverage Report
+        working-directory: testing/unit-testing
+        run: npm run test:coverage
+
+      - name: Run Supertest API & MongoDB Integration Tests
+        working-directory: testing/api-testing
+        run: npm test
+
+      - name: Run Security Audit Suite (JWT, Authorization, Validation, XSS, NoSQLi, CORS, Rate Limit)
+        working-directory: testing/security-testing
+        run: npm test
+
+      - name: Upload Unit Coverage, API & Security Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-unit-api-security-artifacts
+          if-no-files-found: warn
+          path: |
+            testing/unit-testing/reports/
+            testing/api-testing/reports/
+            testing/security-testing/reports/
+
+  k6-load-testing:
+    name: K6 Baseline Load Testing
+    runs-on: ubuntu-latest
+    needs:
+      - repository-inspection
+    if: github.event_name == 'push' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_load_test)
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd="mongosh --eval 'db.runCommand({ ping: 1 })'"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install k6 CLI
+        uses: grafana/setup-k6-action@v1
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm ci
+
+      - name: Start isolated CodeConnect benchmark server & test database
+        env:
+          MONGODB_URI: mongodb://127.0.0.1:27017/codeconnect_k6_ci
+          JWT_SECRET: ci_k6_secret_2026
+          NODE_ENV: test
+          API_RATE_LIMIT_MAX: '1000000'
+          AUTH_RATE_LIMIT_MAX: '1000000'
+        run: |
+          nohup node backend/server.js > k6-backend.log 2>&1 &
+          for i in $(seq 1 25); do
+            if curl -fsS http://127.0.0.1:5000/api/health; then
+              echo "Benchmark backend ready"
+              exit 0
+            fi
+            sleep 2
+          done
+          cat k6-backend.log
+          exit 1
+
+      - name: Execute k6 load test (100 VUs x 60s across Login, Dashboard, Projects, Rooms & Messaging)
+        working-directory: testing/performance-testing
+        env:
+          API_URL: http://127.0.0.1:5000/api
+          REPORT_DIR: reports
+        run: |
+          mkdir -p reports
+          npm run test:k6
+
+      - name: Upload K6 Performance Results & Logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: k6-load-testing-artifacts
+          if-no-files-found: warn
+          path: |
+            testing/performance-testing/reports/
+            k6-backend.log
+
+  collect-all-reports:
+    name: Collect All Testing Reports
+    runs-on: ubuntu-latest
+    needs:
+      - repository-inspection
+      - selenium-web-e2e
+      - appium-mobile-e2e
+      - backend-unit-api-security
+      - k6-load-testing
+    if: always()
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12 & openpyxl
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python openpyxl
+        run: python -m pip install openpyxl
+
+      - name: Download all job artifacts
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          path: .ci-artifacts
+
+      - name: Stage downloaded JSON & HTML reports into testing/*/reports/
+        run: |
+          python - << 'EOF'
+          import shutil
+          from pathlib import Path
+
+          testing_suites = {
+              'selenium-web-testing',
+              'appium-mobile-testing',
+              'unit-testing',
+              'api-testing',
+              'security-testing',
+              'performance-testing',
+              'excel-report',
+          }
+          art_root = Path('.ci-artifacts')
+          if art_root.exists():
+              for src in art_root.rglob('*'):
+                  if not src.is_file():
+                      continue
+                  rel = src.relative_to(art_root)
+                  parts = rel.parts
+                  # Strip artifact wrapper directory name and restore testing/ prefix if upload-artifact trimmed it
+                  sub_parts = parts[1:] if len(parts) > 1 else parts
+                  if sub_parts and sub_parts[0] == 'testing':
+                      dst = Path(*sub_parts)
+                  elif sub_parts and sub_parts[0] in testing_suites:
+                      dst = Path('testing', *sub_parts)
+                  else:
+                      continue
+                  dst.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copy2(src, dst)
+          EOF
+
+      - name: Generate complete 12-sheet CodeConnect_Complete_Test_Report.xlsx from actual execution results
+        run: |
+          cd testing/excel-report
+          python generate_report.py
+
+      - name: Upload consolidated Excel workbook, HTML reports, coverage, screenshots & logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: codeconnect-complete-test-reports-bundle
+          path: |
+            testing/excel-report/CodeConnect_Complete_Test_Report.xlsx
+            testing/excel-report/report-summary.json
+            testing/selenium-web-testing/reports/
+            testing/selenium-web-testing/screenshots/
+            testing/appium-mobile-testing/reports/
+            testing/appium-mobile-testing/screenshots/
+            testing/unit-testing/reports/
+            testing/api-testing/reports/
+            testing/security-testing/reports/
+            testing/performance-testing/reports/
+
+  publish-github-summary:
+    name: Publish GitHub Actions Summary
+    runs-on: ubuntu-latest
+    needs:
+      - repository-inspection
+      - selenium-web-e2e
+      - appium-mobile-e2e
+      - backend-unit-api-security
+      - k6-load-testing
+      - collect-all-reports
+    if: always()
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download consolidated report summary
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: codeconnect-complete-test-reports-bundle
+          path: .summary-bundle
+
+      - name: Write CodeConnect Complete QA, Security & Load Testing Summary
+        env:
+          JOB_INSPECT: ${{ needs.repository-inspection.result }}
+          JOB_SELENIUM: ${{ needs.selenium-web-e2e.result }}
+          JOB_APPIUM: ${{ needs.appium-mobile-e2e.result }}
+          JOB_BACKEND: ${{ needs.backend-unit-api-security.result }}
+          JOB_K6: ${{ needs.k6-load-testing.result }}
+          JOB_COLLECT: ${{ needs.collect-all-reports.result }}
+        run: |
+          python - << 'EOF'
+          import json, os
+          from pathlib import Path
+
+          bundle_root = Path('.summary-bundle')
+          found = list(bundle_root.rglob('report-summary.json')) if bundle_root.exists() else []
+          summary_path = found[0] if found else Path('testing/excel-report/report-summary.json')
+          data = json.loads(summary_path.read_text(encoding='utf-8')) if summary_path.exists() else {}
+
+          inspect_r = os.environ['JOB_INSPECT']
+          sel_r = os.environ['JOB_SELENIUM']
+          app_r = os.environ['JOB_APPIUM']
+          bak_r = os.environ['JOB_BACKEND']
+          k6_r = os.environ['JOB_K6']
+          col_r = os.environ['JOB_COLLECT']
+
+          critical_fail = any(s in ('failure', 'cancelled', 'timed_out') for s in (inspect_r, sel_r, bak_r))
+          mobile_blocked = data.get('blockedTests', 0) > 0 or app_r != 'success'
+          overall = (
+              'DEPLOYABLE'
+              if (not critical_fail and not mobile_blocked and data.get('failedTests', 0) == 0)
+              else ('FAILURES DETECTED - NOT DEPLOYMENT READY' if critical_fail or data.get('failedTests', 0) > 0 else 'CONDITIONAL / NOT DEPLOYMENT READY (MOBILE TESTING BLOCKED OR SKIPPED)')
+          )
+
+          lines = [
+              '# CodeConnect Complete QA, Security & Load Testing Summary',
+              '',
+              f'**Overall Result:** `{overall}`',
+              '',
+              '## Pipeline Job Execution Graph Status',
+              '| Pipeline Job | GitHub Actions Status |',
+              '|---|---|',
+              f'| 1. Repository Inspection | `{inspect_r}` |',
+              f'| 2. Selenium Web E2E Testing | `{sel_r}` |',
+              f'| 3. Appium Mobile E2E Testing | `{app_r}` |',
+              f'| 4. Backend, Unit, API & Security Audit | `{bak_r}` |',
+              f'| 5. K6 Baseline Load Testing | `{k6_r}` |',
+              f'| 6. Collect All Testing Reports | `{col_r}` |',
+              '',
+              '## Quality & Execution Metrics',
+              '| Metric | Value |',
+              '|---|---|',
+              f"| Total Test Cases | {data.get('totalCases', 275)} |",
+              f"| Executed Tests | {data.get('executedTests', 0)} |",
+              f"| Passed Tests | {data.get('passedTests', 0)} |",
+              f"| Failed Tests | {data.get('failedTests', 0)} |",
+              f"| Blocked Tests | {data.get('blockedTests', 0)} |",
+              f"| Skipped Tests | {data.get('skippedTests', 0)} |",
+              f"| Selenium Status | {data.get('seleniumStatus', sel_r)} |",
+              f"| Appium Status | {data.get('appiumStatus', app_r)} |",
+              f"| Unit Testing Status | {data.get('unitStatus', bak_r)} |",
+              f"| API Testing Status | {data.get('apiStatus', bak_r)} |",
+              f"| Security Testing Status | {data.get('securityStatus', bak_r)} |",
+              f"| Performance Testing Status | {data.get('performanceStatus', k6_r)} |",
+              f"| Average Response Time | {data.get('avgResponseMs', 0)} ms |",
+              f"| Requests Per Second (RPS) | {data.get('rps', 0)} req/sec |",
+              f"| Deployment Readiness | **{overall}** |",
+          ]
+
+          out_file = os.environ.get('GITHUB_STEP_SUMMARY')
+          if out_file:
+              Path(out_file).write_text('\n'.join(lines) + '\n', encoding='utf-8')
+          print('\n'.join(lines))
+          EOF
