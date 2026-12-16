@@ -88,7 +88,17 @@ jobs:
 
       - name: Execute 300 Selenium Website E2E test cases (SEL-001..SEL-300)
         working-directory: testing/selenium-web-testing
-        run: npm run test:headless
+        run: |
+          set +e
+          npm run test:headless
+          EXIT_CODE=$?
+          set -e
+          SUMMARY=$(node -e "const fs=require('fs'); const p='reports/selenium-results.json'; if(!fs.existsSync(p)){console.log('NO_FILE');} else {const r=JSON.parse(fs.readFileSync(p,'utf8')); const fails=(r.cases||[]).filter(c=>c.status==='FAIL').slice(0,8).map(c=>c.testCaseId+':'+c.actualResult); console.log('total='+r.total+' passed='+r.passed+' failed='+r.failed+' fails='+JSON.stringify(fails));}" 2>/dev/null || echo 'PARSE_ERR')
+          echo "Selenium Summary: $SUMMARY"
+          if [ "$EXIT_CODE" -ne 0 ]; then
+            echo "::error::Selenium exit=$EXIT_CODE | $SUMMARY"
+            exit "$EXIT_CODE"
+          fi
 
       - name: Generate Selenium_Website_300_Test_Cases.xlsx & stage selenium-web-report
         if: always()

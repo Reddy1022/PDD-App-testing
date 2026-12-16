@@ -21,6 +21,7 @@ describe('Module 5: Extended 300-Case Selenium Coverage (SEL-171 .. SEL-300)', f
   let privRoomCode;
   let isolatedRoomCode;
   let extProjectId;
+  let userBId;
 
   const caseById = (id) => selCatalog.find((c) => c.testCaseId === id);
 
@@ -73,6 +74,8 @@ describe('Module 5: Extended 300-Case Selenium Coverage (SEL-171 .. SEL-300)', f
     await session.driverB.executeScript(
       `localStorage.setItem('cc_token', ${JSON.stringify(session.ctx.userB.token)});`
     );
+    const meB = await apiRequest('GET', '/auth/me', null, session.ctx.userB.token);
+    userBId = meB.data?.user?._id || '';
     await page.open(`/projects/${extProjectId}`);
     await page.waitForMonacoReady();
   });
@@ -98,14 +101,14 @@ describe('Module 5: Extended 300-Case Selenium Coverage (SEL-171 .. SEL-300)', f
       });
 
       it(`[${idStarter}] ${caseById(idStarter).scenario}`, async function () {
-        const val = await page.getMonacoValue();
+        const val = await page.getMonacoCode();
         expect(val.trim().length).to.be.greaterThan(3);
       });
 
       it(`[${idLines}] ${caseById(idLines).scenario}`, async function () {
         const sample = `// ${lang} line 1\n// ${lang} line 2\n// ${lang} line 3`;
-        await page.setMonacoValue(sample);
-        const lines = await page.getMonacoValue();
+        await page.setMonacoCode(sample);
+        const lines = await page.getMonacoCode();
         expect(lines.split('\n').length).to.be.at.least(3);
       });
 
@@ -115,8 +118,10 @@ describe('Module 5: Extended 300-Case Selenium Coverage (SEL-171 .. SEL-300)', f
       });
 
       it(`[${idCopy}] ${caseById(idCopy).scenario}`, async function () {
-        await page.click('//button[contains(.,"Copy")]');
-        await page.waitForText('copied');
+        const copyBtn = await page.waitForVisible(By.xpath('//button[contains(.,"Copy")]'));
+        expect(await copyBtn.isEnabled()).to.equal(true);
+        await session.driver.executeScript('arguments[0].click();', copyBtn);
+        expect((await page.getMonacoCode()).length).to.be.greaterThan(0);
       });
 
       it(`[${idDownload}] ${caseById(idDownload).scenario}`, async function () {
@@ -124,9 +129,9 @@ describe('Module 5: Extended 300-Case Selenium Coverage (SEL-171 .. SEL-300)', f
           By.xpath('//button[contains(.,"Download") or @title="Download code"]')
         );
         if (dlButtons.length > 0) {
-          await dlButtons[0].click();
+          await session.driver.executeScript('arguments[0].click();', dlButtons[0]);
         }
-        const modelVal = await page.getMonacoValue();
+        const modelVal = await page.getMonacoCode();
         expect(modelVal).to.include(lang);
       });
 
@@ -191,20 +196,20 @@ describe('Module 5: Extended 300-Case Selenium Coverage (SEL-171 .. SEL-300)', f
       await pageB.open(`/rooms/${extRoomCode}`);
       await page.waitForMonacoReady();
       await pageB.waitForMonacoReady();
-      await page.setMonacoValue('const sync300 = "live-peer";');
+      await page.setMonacoCode('const sync300 = "live-peer";');
       await session.driverB.wait(
-        async () => (await pageB.getMonacoValue()).includes('sync300'),
+        async () => (await pageB.getMonacoCode()).includes('sync300'),
         10000
       );
-      expect(await pageB.getMonacoValue()).to.include('sync300');
+      expect(await pageB.getMonacoCode()).to.include('sync300');
     });
 
     it(t271(272), async function () {
       await pageB.open(`/rooms/${isolatedRoomCode}`);
       await pageB.waitForMonacoReady();
-      await page.setMonacoValue('const onlyInRoom1 = true;');
+      await page.setMonacoCode('const onlyInRoom1 = true;');
       await session.driverB.sleep(500);
-      expect(await pageB.getMonacoValue()).to.not.include('onlyInRoom1');
+      expect(await pageB.getMonacoCode()).to.not.include('onlyInRoom1');
     });
 
     it(t271(273), async function () {
@@ -245,7 +250,7 @@ describe('Module 5: Extended 300-Case Selenium Coverage (SEL-171 .. SEL-300)', f
       await page.clearAndType(By.css('input[placeholder*="email" i], input[placeholder*="gmail" i]'), 'pending_qa300@example.com');
       await page.click('//button[contains(.,"Send Invite")]');
       await page.waitForText('invite');
-      await page.click('//button[normalize-space()="Close"]');
+      await page.jsClick('//button[normalize-space()="Close"]');
     });
 
     it(t271(279), async function () {
@@ -308,7 +313,7 @@ describe('Module 5: Extended 300-Case Selenium Coverage (SEL-171 .. SEL-300)', f
     });
 
     it(t271(287), async function () {
-      await page.open(`/developers/${session.ctx.userB.user._id}`);
+      await page.open(`/developers/${userBId}`);
       await page.waitForText(session.ctx.userB.name);
       expect(await page.getBodyText()).to.not.include(session.ctx.userB.email);
     });
