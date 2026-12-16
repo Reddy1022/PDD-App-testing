@@ -1,30 +1,49 @@
-name: Unit Tests & Coverage
+name: Unit Tests and Coverage
 
 on:
   push:
-    branches: [main, development]
+    branches:
+      - main
   pull_request:
-    branches: [main, development]
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  unit-tests:
+  unit-tests-and-coverage:
+    name: Frontend & Backend Unit Tests with Coverage
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Install dependencies
+
+      - name: Install backend, frontend & unit-testing dependencies
         run: |
-          cd backend && npm ci && cd ..
-          cd frontend && npm ci && cd ..
-          cd testing/unit-testing && npm ci && cd ../..
-      - name: Run Vitest + React Testing Library Coverage Suite
+          npm --prefix backend ci
+          npm --prefix frontend ci
+          npm --prefix testing/unit-testing ci
+
+      - name: Run Backend pure unit tests
+        working-directory: backend
+        run: npm run test:unit
+
+      - name: Run Frontend React Testing Library & Logic unit tests with V8 coverage
         working-directory: testing/unit-testing
         run: npm run test:coverage
-      - name: Upload Coverage & Unit Report
+
+      - name: Upload Unit Test & Coverage artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: unit-test-coverage-report
+          name: unit-tests-and-coverage-reports
+          if-no-files-found: warn
           path: testing/unit-testing/reports/
