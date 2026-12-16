@@ -13,7 +13,7 @@ Automated end-to-end mobile testing suite for **CodeConnect.apk** (`com.codeconn
    npx appium driver install uiautomator2
    npx appium
    ```
-3. Ensure CodeConnect backend is running and reachable from the phone (`MOBILE_BACKEND_URL`, e.g., `http://172.20.10.3:5000` or tunnel URL).I need selinium testing  for web application it have to test end to end of this complete application and then it have to generate the report in the execl analysis and then generate the end to end to test this web application in this and the all selenium have to save in the supprate folder in the node js
+3. Ensure CodeConnect backend is running and reachable from the phone (`MOBILE_BACKEND_URL`, e.g., `http://172.20.10.3:5000` or tunnel URL).
 
 ## Running the Suite
 
