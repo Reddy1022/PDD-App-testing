@@ -140,6 +140,11 @@ describe('Module 4: Developers, Messages, Profile, Settings & Security (S13 - S1
     });
 
     it('[TC-WEB-137] Verify selected active thread row shows purple left border highlight', async function () {
+      await social.driver.wait(async () => {
+        const el = await social.waitForVisible(By.xpath('//button[.//p[contains(.,"JS Collab Alpha")]]'));
+        const cls = (await el.getAttribute('class')) || '';
+        return cls.includes('border-violet-500');
+      }, 10000);
       const btn = await social.waitForVisible(By.xpath('//button[.//p[contains(.,"JS Collab Alpha")]]'));
       expect(await btn.getAttribute('class')).to.include('border-violet-500');
     });

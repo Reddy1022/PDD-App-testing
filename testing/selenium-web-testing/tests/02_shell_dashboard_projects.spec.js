@@ -49,6 +49,11 @@ describe('Module 2: Navigation Shell, Dashboard & Project Management (S05 - S08)
     });
 
     it('[TC-WEB-043] Verify active sidebar item displays purple border highlight', async function () {
+      await dashboard.driver.wait(async () => {
+        const el = await dashboard.waitForVisible(By.xpath('//aside//a[contains(.,"Dashboard")]'));
+        const cls = (await el.getAttribute('class')) || '';
+        return cls.includes('border-violet-500');
+      }, 10000);
       const link = await dashboard.waitForVisible(By.xpath('//aside//a[contains(.,"Dashboard")]'));
       expect(await link.getAttribute('class')).to.include('border-violet-500');
     });

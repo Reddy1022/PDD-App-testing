@@ -642,5 +642,7 @@ jobs:
           out_file = os.environ.get('GITHUB_STEP_SUMMARY')
           if out_file:
               Path(out_file).write_text('\n'.join(lines) + '\n', encoding='utf-8')
+          cats_str = ', '.join(f"{c['name']}={c['passed']}/{c['total']}" for c in s.get('categories', []))
+          print(f"::notice::MASTER SUMMARY: passed={s.get('passedCases',0)}/{s.get('totalCases',1800)} failed={s.get('failedCases',0)} blocked={s.get('blockedCases',0)} passPct={s.get('passPercentage',0)}% readiness={s.get('deploymentReadiness')} | {cats_str}")
           print('\n'.join(lines))
           EOF
