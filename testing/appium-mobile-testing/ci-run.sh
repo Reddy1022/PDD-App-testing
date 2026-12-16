@@ -2,9 +2,19 @@
 set -uo pipefail
 
 echo "Target mobile app type: Hybrid Capacitor 6 Android APK (CodeConnect.apk / com.codeconnect.app)"
+adb wait-for-device || true
 adb devices || true
 
 REPO_ROOT="$(pwd)"
+APPIUM_PID=""
+cleanup() {
+  if [ -n "$APPIUM_PID" ]; then
+    kill "$APPIUM_PID" >/dev/null 2>&1 || true
+  fi
+  pkill -f "appium" >/dev/null 2>&1 || true
+}
+trap cleanup EXIT
+
 "$REPO_ROOT/testing/appium-mobile-testing/node_modules/.bin/appium" \
   --allow-insecure chromedriver_autodownload \
   > "$REPO_ROOT/appium.log" 2>&1 &
@@ -29,7 +39,7 @@ fi
 
 cd "$REPO_ROOT/testing/appium-mobile-testing" || exit 1
 set +e
-npm test > mocha-appium.log 2>&1
+timeout 480s npm test > mocha-appium.log 2>&1
 TEST_EXIT=$?
 set -e
 

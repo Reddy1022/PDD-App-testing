@@ -20,6 +20,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: complete-testing-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   repository-inspection:
     name: Repository Inspection
@@ -132,7 +136,8 @@ jobs:
 
   appium-mobile-e2e:
     name: Appium Mobile E2E Testing
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
     needs:
       - repository-inspection
     services:
@@ -209,9 +214,10 @@ jobs:
           exit 1
 
       - name: Boot Android Emulator, start Appium Server & execute Mobile APK E2E tests
+        timeout-minutes: 12
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: 33
           target: google_apis
           arch: x86_64
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
@@ -227,6 +233,7 @@ jobs:
           path: |
             testing/appium-mobile-testing/reports/
             testing/appium-mobile-testing/screenshots/
+            testing/appium-mobile-testing/mocha-appium.log
             appium.log
             backend-appium.log
 
