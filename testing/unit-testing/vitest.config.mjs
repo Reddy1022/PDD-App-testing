@@ -34,6 +34,7 @@ export default defineConfig({
     },
     coverage: {
       provider: 'v8',
+      clean: false,
       reportsDirectory: './reports/coverage',
       reporter: ['text', 'html', 'json-summary'],
       allowExternal: true,

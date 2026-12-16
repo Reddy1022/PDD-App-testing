@@ -19,7 +19,8 @@ exports.getRoomMessages = async (req, res, next) => {
     const messages = await Message.find({ room: room._id })
       .populate('sender', 'name username avatar')
       .sort({ createdAt: 1 })
-      .limit(250);
+      .limit(250)
+      .lean();
 
     res.json({ messages, roomId: room.roomId });
   } catch (err) {
@@ -62,7 +63,7 @@ exports.createMessage = async (req, res, next) => {
       });
     }
 
-    const members = await RoomMember.find({ room: room._id });
+    const members = await RoomMember.find({ room: room._id }).select('user').lean();
     await notifyRoomMembers({
       members,
       excludeUserId: req.user._id,

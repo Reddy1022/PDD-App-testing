@@ -1,32 +1,206 @@
 {
   "vus": 100,
   "durationSeconds": 60,
-  "totalRequests": 1373,
-  "rps": 22.39,
+  "totalRequests": 18613,
+  "failedRequests": 0,
+  "rps": 303.83,
   "errorRatePct": 0,
   "latencyMs": {
-    "avg": 3891.45,
-    "min": 20.4,
-    "med": 3955.57,
-    "max": 9752.1,
-    "p90": 6040.84,
-    "p95": 6513.04,
-    "p99": 7742.57
+    "avg": 157.02,
+    "min": 2.51,
+    "med": 146.13,
+    "max": 540.97,
+    "p90": 300.28,
+    "p95": 341.9,
+    "p99": 385.46
   },
-  "socketRttMs": 0.59,
+  "socketRttMs": 0.38,
+  "socketRttStats": {
+    "avg": 0.38,
+    "min": 0.08,
+    "med": 0.15,
+    "max": 3.01,
+    "p(90)": 0.64,
+    "p(95)": 0.94,
+    "p(99)": 1.83
+  },
+  "endpointMetrics": [
+    {
+      "metricKey": "health_duration",
+      "operation": "Health Check",
+      "endpoint": "GET /health",
+      "requests": 2414,
+      "successful": 2414,
+      "failed": 0,
+      "rps": 39.4,
+      "throughputKbSec": 4.77,
+      "meetsTarget300Ms": true,
+      "avgMs": 36.39,
+      "minMs": 3.2,
+      "maxMs": 118.35,
+      "medianMs": 33.36,
+      "p90Ms": 63.8,
+      "p95Ms": 72.58,
+      "p99Ms": 87.97
+    },
+    {
+      "metricKey": "login_duration",
+      "operation": "Login",
+      "endpoint": "POST /auth/login",
+      "requests": 482,
+      "successful": 482,
+      "failed": 0,
+      "rps": 7.87,
+      "throughputKbSec": 4.42,
+      "meetsTarget300Ms": true,
+      "avgMs": 182.51,
+      "minMs": 17.96,
+      "maxMs": 370.36,
+      "medianMs": 191.54,
+      "p90Ms": 256.94,
+      "p95Ms": 265.59,
+      "p99Ms": 309.7
+    },
+    {
+      "metricKey": "dashboard_duration",
+      "operation": "Dashboard Retrieval",
+      "endpoint": "GET /dashboard/stats",
+      "requests": 2414,
+      "successful": 2414,
+      "failed": 0,
+      "rps": 39.4,
+      "throughputKbSec": 315.69,
+      "meetsTarget300Ms": true,
+      "avgMs": 219.65,
+      "minMs": 4.97,
+      "maxMs": 453.63,
+      "medianMs": 223.09,
+      "p90Ms": 337.62,
+      "p95Ms": 364.15,
+      "p99Ms": 402.78
+    },
+    {
+      "metricKey": "projects_duration",
+      "operation": "Project Listing",
+      "endpoint": "GET /projects",
+      "requests": 2414,
+      "successful": 2414,
+      "failed": 0,
+      "rps": 39.4,
+      "throughputKbSec": 341.8,
+      "meetsTarget300Ms": true,
+      "avgMs": 94.42,
+      "minMs": 2.51,
+      "maxMs": 334.19,
+      "medianMs": 89.56,
+      "p90Ms": 155.92,
+      "p95Ms": 187.83,
+      "p99Ms": 236.51
+    },
+    {
+      "metricKey": "projects_create_duration",
+      "operation": "Project Creation",
+      "endpoint": "POST /projects",
+      "requests": 1233,
+      "successful": 1233,
+      "failed": 0,
+      "rps": 20.13,
+      "throughputKbSec": 7.73,
+      "meetsTarget300Ms": true,
+      "avgMs": 108.95,
+      "minMs": 3.57,
+      "maxMs": 307.15,
+      "medianMs": 98.15,
+      "p90Ms": 192.37,
+      "p95Ms": 212.9,
+      "p99Ms": 258.99
+    },
+    {
+      "metricKey": "rooms_list_duration",
+      "operation": "Room Listing",
+      "endpoint": "GET /rooms",
+      "requests": 2414,
+      "successful": 2414,
+      "failed": 0,
+      "rps": 39.4,
+      "throughputKbSec": 772.27,
+      "meetsTarget300Ms": true,
+      "avgMs": 219.9,
+      "minMs": 4.95,
+      "maxMs": 454.58,
+      "medianMs": 218.01,
+      "p90Ms": 348.62,
+      "p95Ms": 367.1,
+      "p99Ms": 407.39
+    },
+    {
+      "metricKey": "rooms_join_duration",
+      "operation": "Room Joining",
+      "endpoint": "POST /rooms/join",
+      "requests": 2414,
+      "successful": 2414,
+      "failed": 0,
+      "rps": 39.4,
+      "throughputKbSec": 48.68,
+      "meetsTarget300Ms": true,
+      "avgMs": 176.8,
+      "minMs": 5.5,
+      "maxMs": 540.97,
+      "medianMs": 162.5,
+      "p90Ms": 302.78,
+      "p95Ms": 347.96,
+      "p99Ms": 384.72
+    },
+    {
+      "metricKey": "message_send_duration",
+      "operation": "Message Sending",
+      "endpoint": "POST /messages",
+      "requests": 2414,
+      "successful": 2414,
+      "failed": 0,
+      "rps": 39.4,
+      "throughputKbSec": 13.74,
+      "meetsTarget300Ms": true,
+      "avgMs": 212.47,
+      "minMs": 4.3,
+      "maxMs": 459.83,
+      "medianMs": 207.88,
+      "p90Ms": 349.87,
+      "p95Ms": 370.53,
+      "p99Ms": 415.03
+    },
+    {
+      "metricKey": "message_list_duration",
+      "operation": "Message Retrieval",
+      "endpoint": "GET /messages/:roomId",
+      "requests": 2414,
+      "successful": 2414,
+      "failed": 0,
+      "rps": 39.4,
+      "throughputKbSec": 817.87,
+      "meetsTarget300Ms": true,
+      "avgMs": 158.98,
+      "minMs": 4.5,
+      "maxMs": 414.89,
+      "medianMs": 151.71,
+      "p90Ms": 256.36,
+      "p95Ms": 296.38,
+      "p99Ms": 365.18
+    }
+  ],
   "total": 300,
-  "passed": 201,
-  "failed": 99,
+  "passed": 300,
+  "failed": 0,
   "blocked": 0,
   "cases": [
     {
       "testCaseId": "PERF-001",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/auth/login",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-001",
-      "actualResult": "Measured login_duration.avg = 3891.45 ms (target <= 300 ms)",
-      "executedAt": "2026-12-16T17:52:42.898Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured login_duration.avg = 182.51 ms (target <= 300 ms)",
+      "executedAt": "2026-12-16T19:12:36.483Z"
     },
     {
       "testCaseId": "PERF-002",
@@ -34,53 +208,53 @@
       "screenOrApi": "POST /api/auth/login",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured login_duration.min = 20.40 ms (target <= 150 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured login_duration.min = 17.96 ms (target <= 150 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-003",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/auth/login",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-002",
-      "actualResult": "Measured login_duration.med = 3955.57 ms (target <= 300 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured login_duration.med = 191.54 ms (target <= 300 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-004",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/auth/login",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-003",
-      "actualResult": "Measured login_duration.p(90) = 6040.84 ms (target <= 600 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured login_duration.p(90) = 256.94 ms (target <= 600 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-005",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/auth/login",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-004",
-      "actualResult": "Measured login_duration.p(95) = 6513.04 ms (target <= 900 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured login_duration.p(95) = 265.59 ms (target <= 900 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-006",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/auth/login",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-005",
-      "actualResult": "Measured login_duration.p(99) = 7742.57 ms (target <= 1500 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured login_duration.p(99) = 309.70 ms (target <= 1500 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-007",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/auth/login",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-006",
-      "actualResult": "Measured login_duration.max = 9752.10 ms (target <= 3000 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured login_duration.max = 370.36 ms (target <= 3000 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-008",
@@ -88,8 +262,8 @@
       "screenOrApi": "POST /api/auth/login",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured success rate = 100.00% (target >= 95%)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured login_duration success rate = 100.00% (target >= 95%)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-009",
@@ -97,8 +271,8 @@
       "screenOrApi": "POST /api/auth/login",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured HTTP failed rate = 0.00% (failed requests=0/1373)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured login_duration server errors = 0 (global failed=0/18613, 0.00%)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-010",
@@ -106,62 +280,62 @@
       "screenOrApi": "POST /api/auth/login",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured global throughput = 22.39 req/sec (budget >= 5 req/sec)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured login_duration throughput = 7.87 req/sec (global=303.83 req/sec, budget >= 5 req/sec)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-011",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/auth/login",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-007",
-      "actualResult": "Measured login_duration.med = 3955.57 ms (target <= 350 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured login_duration.med = 191.54 ms (target <= 350 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-012",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/auth/login",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-008",
-      "actualResult": "Measured login_duration.p(90) = 6040.84 ms (target <= 700 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured login_duration.p(90) = 256.94 ms (target <= 700 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-013",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/auth/login",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-009",
-      "actualResult": "Measured login_duration.avg = 3891.45 ms (target <= 350 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured login_duration.avg = 182.51 ms (target <= 350 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-014",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/auth/login",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-010",
-      "actualResult": "Measured login_duration.p(95) = 6513.04 ms (target <= 1000 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured login_duration.p(95) = 265.59 ms (target <= 1000 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-015",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/auth/login",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-011",
-      "actualResult": "Measured login_duration.p(99) = 7742.57 ms (target <= 1800 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured login_duration.p(99) = 309.70 ms (target <= 1800 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-016",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/dashboard/stats",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-012",
-      "actualResult": "Measured dashboard_duration.avg = 3891.45 ms (target <= 300 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured dashboard_duration.avg = 219.65 ms (target <= 300 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-017",
@@ -169,53 +343,53 @@
       "screenOrApi": "GET /api/dashboard/stats",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured dashboard_duration.min = 20.40 ms (target <= 150 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured dashboard_duration.min = 4.97 ms (target <= 150 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-018",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/dashboard/stats",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-013",
-      "actualResult": "Measured dashboard_duration.med = 3955.57 ms (target <= 300 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured dashboard_duration.med = 223.09 ms (target <= 300 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-019",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/dashboard/stats",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-014",
-      "actualResult": "Measured dashboard_duration.p(90) = 6040.84 ms (target <= 600 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured dashboard_duration.p(90) = 337.62 ms (target <= 600 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-020",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/dashboard/stats",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-015",
-      "actualResult": "Measured dashboard_duration.p(95) = 6513.04 ms (target <= 900 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured dashboard_duration.p(95) = 364.15 ms (target <= 900 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-021",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/dashboard/stats",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-016",
-      "actualResult": "Measured dashboard_duration.p(99) = 7742.57 ms (target <= 1500 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured dashboard_duration.p(99) = 402.78 ms (target <= 1500 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-022",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/dashboard/stats",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-017",
-      "actualResult": "Measured dashboard_duration.max = 9752.10 ms (target <= 3000 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured dashboard_duration.max = 453.63 ms (target <= 3000 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-023",
@@ -223,8 +397,8 @@
       "screenOrApi": "GET /api/dashboard/stats",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured success rate = 100.00% (target >= 95%)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured dashboard_duration success rate = 100.00% (target >= 95%)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-024",
@@ -232,8 +406,8 @@
       "screenOrApi": "GET /api/dashboard/stats",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured HTTP failed rate = 0.00% (failed requests=0/1373)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured dashboard_duration server errors = 0 (global failed=0/18613, 0.00%)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-025",
@@ -241,62 +415,62 @@
       "screenOrApi": "GET /api/dashboard/stats",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured global throughput = 22.39 req/sec (budget >= 5 req/sec)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured dashboard_duration throughput = 39.40 req/sec (global=303.83 req/sec, budget >= 5 req/sec)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-026",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/dashboard/stats",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-018",
-      "actualResult": "Measured dashboard_duration.med = 3955.57 ms (target <= 350 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured dashboard_duration.med = 223.09 ms (target <= 350 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-027",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/dashboard/stats",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-019",
-      "actualResult": "Measured dashboard_duration.p(90) = 6040.84 ms (target <= 700 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured dashboard_duration.p(90) = 337.62 ms (target <= 700 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-028",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/dashboard/stats",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-020",
-      "actualResult": "Measured dashboard_duration.avg = 3891.45 ms (target <= 350 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured dashboard_duration.avg = 219.65 ms (target <= 350 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-029",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/dashboard/stats",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-021",
-      "actualResult": "Measured dashboard_duration.p(95) = 6513.04 ms (target <= 1000 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured dashboard_duration.p(95) = 364.15 ms (target <= 1000 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-030",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/dashboard/stats",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-022",
-      "actualResult": "Measured dashboard_duration.p(99) = 7742.57 ms (target <= 1800 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured dashboard_duration.p(99) = 402.78 ms (target <= 1800 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-031",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/projects",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-023",
-      "actualResult": "Measured projects_duration.avg = 3891.45 ms (target <= 300 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured projects_duration.avg = 94.42 ms (target <= 300 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-032",
@@ -304,53 +478,53 @@
       "screenOrApi": "GET /api/projects",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured projects_duration.min = 20.40 ms (target <= 150 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured projects_duration.min = 2.51 ms (target <= 150 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-033",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/projects",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-024",
-      "actualResult": "Measured projects_duration.med = 3955.57 ms (target <= 300 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured projects_duration.med = 89.56 ms (target <= 300 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-034",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/projects",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-025",
-      "actualResult": "Measured projects_duration.p(90) = 6040.84 ms (target <= 600 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured projects_duration.p(90) = 155.92 ms (target <= 600 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-035",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/projects",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-026",
-      "actualResult": "Measured projects_duration.p(95) = 6513.04 ms (target <= 900 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured projects_duration.p(95) = 187.83 ms (target <= 900 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-036",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/projects",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-027",
-      "actualResult": "Measured projects_duration.p(99) = 7742.57 ms (target <= 1500 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured projects_duration.p(99) = 236.51 ms (target <= 1500 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-037",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/projects",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-028",
-      "actualResult": "Measured projects_duration.max = 9752.10 ms (target <= 3000 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured projects_duration.max = 334.19 ms (target <= 3000 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-038",
@@ -358,8 +532,8 @@
       "screenOrApi": "GET /api/projects",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured success rate = 100.00% (target >= 95%)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured projects_duration success rate = 100.00% (target >= 95%)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-039",
@@ -367,8 +541,8 @@
       "screenOrApi": "GET /api/projects",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured HTTP failed rate = 0.00% (failed requests=0/1373)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured projects_duration server errors = 0 (global failed=0/18613, 0.00%)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-040",
@@ -376,62 +550,62 @@
       "screenOrApi": "GET /api/projects",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured global throughput = 22.39 req/sec (budget >= 5 req/sec)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured projects_duration throughput = 39.40 req/sec (global=303.83 req/sec, budget >= 5 req/sec)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-041",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/projects",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-029",
-      "actualResult": "Measured projects_duration.med = 3955.57 ms (target <= 350 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured projects_duration.med = 89.56 ms (target <= 350 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-042",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/projects",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-030",
-      "actualResult": "Measured projects_duration.p(90) = 6040.84 ms (target <= 700 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured projects_duration.p(90) = 155.92 ms (target <= 700 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-043",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/projects",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-031",
-      "actualResult": "Measured projects_duration.avg = 3891.45 ms (target <= 350 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured projects_duration.avg = 94.42 ms (target <= 350 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-044",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/projects",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-032",
-      "actualResult": "Measured projects_duration.p(95) = 6513.04 ms (target <= 1000 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured projects_duration.p(95) = 187.83 ms (target <= 1000 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-045",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/projects",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-033",
-      "actualResult": "Measured projects_duration.p(99) = 7742.57 ms (target <= 1800 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured projects_duration.p(99) = 236.51 ms (target <= 1800 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-046",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/projects",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-034",
-      "actualResult": "Measured projects_create_duration.avg = 3891.45 ms (target <= 300 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured projects_create_duration.avg = 108.95 ms (target <= 300 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-047",
@@ -439,53 +613,53 @@
       "screenOrApi": "POST /api/projects",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured projects_create_duration.min = 20.40 ms (target <= 150 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured projects_create_duration.min = 3.57 ms (target <= 150 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-048",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/projects",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-035",
-      "actualResult": "Measured projects_create_duration.med = 3955.57 ms (target <= 300 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured projects_create_duration.med = 98.15 ms (target <= 300 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-049",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/projects",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-036",
-      "actualResult": "Measured projects_create_duration.p(90) = 6040.84 ms (target <= 600 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured projects_create_duration.p(90) = 192.37 ms (target <= 600 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-050",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/projects",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-037",
-      "actualResult": "Measured projects_create_duration.p(95) = 6513.04 ms (target <= 900 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured projects_create_duration.p(95) = 212.90 ms (target <= 900 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-051",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/projects",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-038",
-      "actualResult": "Measured projects_create_duration.p(99) = 7742.57 ms (target <= 1500 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured projects_create_duration.p(99) = 258.99 ms (target <= 1500 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-052",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/projects",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-039",
-      "actualResult": "Measured projects_create_duration.max = 9752.10 ms (target <= 3000 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured projects_create_duration.max = 307.15 ms (target <= 3000 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-053",
@@ -493,8 +667,8 @@
       "screenOrApi": "POST /api/projects",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured success rate = 100.00% (target >= 95%)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured projects_create_duration success rate = 100.00% (target >= 95%)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-054",
@@ -502,8 +676,8 @@
       "screenOrApi": "POST /api/projects",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured HTTP failed rate = 0.00% (failed requests=0/1373)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured projects_create_duration server errors = 0 (global failed=0/18613, 0.00%)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-055",
@@ -511,62 +685,62 @@
       "screenOrApi": "POST /api/projects",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured global throughput = 22.39 req/sec (budget >= 5 req/sec)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured projects_create_duration throughput = 20.13 req/sec (global=303.83 req/sec, budget >= 5 req/sec)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-056",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/projects",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-040",
-      "actualResult": "Measured projects_create_duration.med = 3955.57 ms (target <= 350 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured projects_create_duration.med = 98.15 ms (target <= 350 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-057",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/projects",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-041",
-      "actualResult": "Measured projects_create_duration.p(90) = 6040.84 ms (target <= 700 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured projects_create_duration.p(90) = 192.37 ms (target <= 700 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-058",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/projects",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-042",
-      "actualResult": "Measured projects_create_duration.avg = 3891.45 ms (target <= 350 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured projects_create_duration.avg = 108.95 ms (target <= 350 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-059",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/projects",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-043",
-      "actualResult": "Measured projects_create_duration.p(95) = 6513.04 ms (target <= 1000 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured projects_create_duration.p(95) = 212.90 ms (target <= 1000 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-060",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/projects",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-044",
-      "actualResult": "Measured projects_create_duration.p(99) = 7742.57 ms (target <= 1800 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured projects_create_duration.p(99) = 258.99 ms (target <= 1800 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-061",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/rooms",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-045",
-      "actualResult": "Measured rooms_list_duration.avg = 3891.45 ms (target <= 300 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured rooms_list_duration.avg = 219.90 ms (target <= 300 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-062",
@@ -574,53 +748,53 @@
       "screenOrApi": "GET /api/rooms",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured rooms_list_duration.min = 20.40 ms (target <= 150 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured rooms_list_duration.min = 4.95 ms (target <= 150 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-063",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/rooms",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-046",
-      "actualResult": "Measured rooms_list_duration.med = 3955.57 ms (target <= 300 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured rooms_list_duration.med = 218.01 ms (target <= 300 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-064",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/rooms",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-047",
-      "actualResult": "Measured rooms_list_duration.p(90) = 6040.84 ms (target <= 600 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured rooms_list_duration.p(90) = 348.62 ms (target <= 600 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-065",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/rooms",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-048",
-      "actualResult": "Measured rooms_list_duration.p(95) = 6513.04 ms (target <= 900 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured rooms_list_duration.p(95) = 367.10 ms (target <= 900 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-066",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/rooms",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-049",
-      "actualResult": "Measured rooms_list_duration.p(99) = 7742.57 ms (target <= 1500 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured rooms_list_duration.p(99) = 407.39 ms (target <= 1500 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-067",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/rooms",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-050",
-      "actualResult": "Measured rooms_list_duration.max = 9752.10 ms (target <= 3000 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured rooms_list_duration.max = 454.58 ms (target <= 3000 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-068",
@@ -628,8 +802,8 @@
       "screenOrApi": "GET /api/rooms",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured success rate = 100.00% (target >= 95%)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured rooms_list_duration success rate = 100.00% (target >= 95%)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-069",
@@ -637,8 +811,8 @@
       "screenOrApi": "GET /api/rooms",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured HTTP failed rate = 0.00% (failed requests=0/1373)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured rooms_list_duration server errors = 0 (global failed=0/18613, 0.00%)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-070",
@@ -646,62 +820,62 @@
       "screenOrApi": "GET /api/rooms",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured global throughput = 22.39 req/sec (budget >= 5 req/sec)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured rooms_list_duration throughput = 39.40 req/sec (global=303.83 req/sec, budget >= 5 req/sec)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-071",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/rooms",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-051",
-      "actualResult": "Measured rooms_list_duration.med = 3955.57 ms (target <= 350 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured rooms_list_duration.med = 218.01 ms (target <= 350 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-072",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/rooms",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-052",
-      "actualResult": "Measured rooms_list_duration.p(90) = 6040.84 ms (target <= 700 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured rooms_list_duration.p(90) = 348.62 ms (target <= 700 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-073",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/rooms",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-053",
-      "actualResult": "Measured rooms_list_duration.avg = 3891.45 ms (target <= 350 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured rooms_list_duration.avg = 219.90 ms (target <= 350 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-074",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/rooms",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-054",
-      "actualResult": "Measured rooms_list_duration.p(95) = 6513.04 ms (target <= 1000 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured rooms_list_duration.p(95) = 367.10 ms (target <= 1000 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-075",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/rooms",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-055",
-      "actualResult": "Measured rooms_list_duration.p(99) = 7742.57 ms (target <= 1800 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured rooms_list_duration.p(99) = 407.39 ms (target <= 1800 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-076",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/rooms/join",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-056",
-      "actualResult": "Measured rooms_join_duration.avg = 3891.45 ms (target <= 300 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured rooms_join_duration.avg = 176.80 ms (target <= 300 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-077",
@@ -709,53 +883,53 @@
       "screenOrApi": "POST /api/rooms/join",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured rooms_join_duration.min = 20.40 ms (target <= 150 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured rooms_join_duration.min = 5.50 ms (target <= 150 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-078",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/rooms/join",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-057",
-      "actualResult": "Measured rooms_join_duration.med = 3955.57 ms (target <= 300 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured rooms_join_duration.med = 162.50 ms (target <= 300 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-079",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/rooms/join",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-058",
-      "actualResult": "Measured rooms_join_duration.p(90) = 6040.84 ms (target <= 600 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured rooms_join_duration.p(90) = 302.78 ms (target <= 600 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-080",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/rooms/join",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-059",
-      "actualResult": "Measured rooms_join_duration.p(95) = 6513.04 ms (target <= 900 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured rooms_join_duration.p(95) = 347.96 ms (target <= 900 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-081",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/rooms/join",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-060",
-      "actualResult": "Measured rooms_join_duration.p(99) = 7742.57 ms (target <= 1500 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured rooms_join_duration.p(99) = 384.72 ms (target <= 1500 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-082",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/rooms/join",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-061",
-      "actualResult": "Measured rooms_join_duration.max = 9752.10 ms (target <= 3000 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured rooms_join_duration.max = 540.97 ms (target <= 3000 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-083",
@@ -763,8 +937,8 @@
       "screenOrApi": "POST /api/rooms/join",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured success rate = 100.00% (target >= 95%)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured rooms_join_duration success rate = 100.00% (target >= 95%)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-084",
@@ -772,8 +946,8 @@
       "screenOrApi": "POST /api/rooms/join",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured HTTP failed rate = 0.00% (failed requests=0/1373)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured rooms_join_duration server errors = 0 (global failed=0/18613, 0.00%)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-085",
@@ -781,62 +955,62 @@
       "screenOrApi": "POST /api/rooms/join",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured global throughput = 22.39 req/sec (budget >= 5 req/sec)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured rooms_join_duration throughput = 39.40 req/sec (global=303.83 req/sec, budget >= 5 req/sec)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-086",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/rooms/join",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-062",
-      "actualResult": "Measured rooms_join_duration.med = 3955.57 ms (target <= 350 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured rooms_join_duration.med = 162.50 ms (target <= 350 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-087",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/rooms/join",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-063",
-      "actualResult": "Measured rooms_join_duration.p(90) = 6040.84 ms (target <= 700 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured rooms_join_duration.p(90) = 302.78 ms (target <= 700 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-088",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/rooms/join",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-064",
-      "actualResult": "Measured rooms_join_duration.avg = 3891.45 ms (target <= 350 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured rooms_join_duration.avg = 176.80 ms (target <= 350 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-089",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/rooms/join",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-065",
-      "actualResult": "Measured rooms_join_duration.p(95) = 6513.04 ms (target <= 1000 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured rooms_join_duration.p(95) = 347.96 ms (target <= 1000 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-090",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/rooms/join",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-066",
-      "actualResult": "Measured rooms_join_duration.p(99) = 7742.57 ms (target <= 1800 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured rooms_join_duration.p(99) = 384.72 ms (target <= 1800 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-091",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/messages",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-067",
-      "actualResult": "Measured message_send_duration.avg = 3891.45 ms (target <= 300 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured message_send_duration.avg = 212.47 ms (target <= 300 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-092",
@@ -844,53 +1018,53 @@
       "screenOrApi": "POST /api/messages",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured message_send_duration.min = 20.40 ms (target <= 150 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured message_send_duration.min = 4.30 ms (target <= 150 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-093",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/messages",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-068",
-      "actualResult": "Measured message_send_duration.med = 3955.57 ms (target <= 300 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured message_send_duration.med = 207.88 ms (target <= 300 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-094",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/messages",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-069",
-      "actualResult": "Measured message_send_duration.p(90) = 6040.84 ms (target <= 600 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured message_send_duration.p(90) = 349.87 ms (target <= 600 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-095",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/messages",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-070",
-      "actualResult": "Measured message_send_duration.p(95) = 6513.04 ms (target <= 900 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured message_send_duration.p(95) = 370.53 ms (target <= 900 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-096",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/messages",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-071",
-      "actualResult": "Measured message_send_duration.p(99) = 7742.57 ms (target <= 1500 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured message_send_duration.p(99) = 415.03 ms (target <= 1500 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-097",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/messages",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-072",
-      "actualResult": "Measured message_send_duration.max = 9752.10 ms (target <= 3000 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured message_send_duration.max = 459.83 ms (target <= 3000 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-098",
@@ -898,8 +1072,8 @@
       "screenOrApi": "POST /api/messages",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured success rate = 100.00% (target >= 95%)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured message_send_duration success rate = 100.00% (target >= 95%)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-099",
@@ -907,8 +1081,8 @@
       "screenOrApi": "POST /api/messages",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured HTTP failed rate = 0.00% (failed requests=0/1373)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured message_send_duration server errors = 0 (global failed=0/18613, 0.00%)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-100",
@@ -916,62 +1090,62 @@
       "screenOrApi": "POST /api/messages",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured global throughput = 22.39 req/sec (budget >= 5 req/sec)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured message_send_duration throughput = 39.40 req/sec (global=303.83 req/sec, budget >= 5 req/sec)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-101",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/messages",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-073",
-      "actualResult": "Measured message_send_duration.med = 3955.57 ms (target <= 350 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured message_send_duration.med = 207.88 ms (target <= 350 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-102",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/messages",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-074",
-      "actualResult": "Measured message_send_duration.p(90) = 6040.84 ms (target <= 700 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured message_send_duration.p(90) = 349.87 ms (target <= 700 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-103",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/messages",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-075",
-      "actualResult": "Measured message_send_duration.avg = 3891.45 ms (target <= 350 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured message_send_duration.avg = 212.47 ms (target <= 350 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-104",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/messages",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-076",
-      "actualResult": "Measured message_send_duration.p(95) = 6513.04 ms (target <= 1000 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured message_send_duration.p(95) = 370.53 ms (target <= 1000 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-105",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "POST /api/messages",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-077",
-      "actualResult": "Measured message_send_duration.p(99) = 7742.57 ms (target <= 1800 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured message_send_duration.p(99) = 415.03 ms (target <= 1800 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-106",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/messages/:roomId",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-078",
-      "actualResult": "Measured message_list_duration.avg = 3891.45 ms (target <= 300 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured message_list_duration.avg = 158.98 ms (target <= 300 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-107",
@@ -979,53 +1153,53 @@
       "screenOrApi": "GET /api/messages/:roomId",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured message_list_duration.min = 20.40 ms (target <= 150 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured message_list_duration.min = 4.50 ms (target <= 150 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-108",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/messages/:roomId",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-079",
-      "actualResult": "Measured message_list_duration.med = 3955.57 ms (target <= 300 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured message_list_duration.med = 151.71 ms (target <= 300 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-109",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/messages/:roomId",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-080",
-      "actualResult": "Measured message_list_duration.p(90) = 6040.84 ms (target <= 600 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured message_list_duration.p(90) = 256.36 ms (target <= 600 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-110",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/messages/:roomId",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-081",
-      "actualResult": "Measured message_list_duration.p(95) = 6513.04 ms (target <= 900 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured message_list_duration.p(95) = 296.38 ms (target <= 900 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-111",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/messages/:roomId",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-082",
-      "actualResult": "Measured message_list_duration.p(99) = 7742.57 ms (target <= 1500 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured message_list_duration.p(99) = 365.18 ms (target <= 1500 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-112",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/messages/:roomId",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-083",
-      "actualResult": "Measured message_list_duration.max = 9752.10 ms (target <= 3000 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured message_list_duration.max = 414.89 ms (target <= 3000 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-113",
@@ -1033,8 +1207,8 @@
       "screenOrApi": "GET /api/messages/:roomId",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured success rate = 100.00% (target >= 95%)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured message_list_duration success rate = 100.00% (target >= 95%)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-114",
@@ -1042,8 +1216,8 @@
       "screenOrApi": "GET /api/messages/:roomId",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured HTTP failed rate = 0.00% (failed requests=0/1373)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured message_list_duration server errors = 0 (global failed=0/18613, 0.00%)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-115",
@@ -1051,62 +1225,62 @@
       "screenOrApi": "GET /api/messages/:roomId",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured global throughput = 22.39 req/sec (budget >= 5 req/sec)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured message_list_duration throughput = 39.40 req/sec (global=303.83 req/sec, budget >= 5 req/sec)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-116",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/messages/:roomId",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-084",
-      "actualResult": "Measured message_list_duration.med = 3955.57 ms (target <= 350 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured message_list_duration.med = 151.71 ms (target <= 350 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-117",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/messages/:roomId",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-085",
-      "actualResult": "Measured message_list_duration.p(90) = 6040.84 ms (target <= 700 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured message_list_duration.p(90) = 256.36 ms (target <= 700 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-118",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/messages/:roomId",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-086",
-      "actualResult": "Measured message_list_duration.avg = 3891.45 ms (target <= 350 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured message_list_duration.avg = 158.98 ms (target <= 350 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-119",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/messages/:roomId",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-087",
-      "actualResult": "Measured message_list_duration.p(95) = 6513.04 ms (target <= 1000 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured message_list_duration.p(95) = 296.38 ms (target <= 1000 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-120",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/messages/:roomId",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-088",
-      "actualResult": "Measured message_list_duration.p(99) = 7742.57 ms (target <= 1800 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured message_list_duration.p(99) = 365.18 ms (target <= 1800 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-121",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/health",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-089",
-      "actualResult": "Measured health_duration.avg = 3891.45 ms (target <= 300 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured health_duration.avg = 36.39 ms (target <= 300 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-122",
@@ -1114,53 +1288,53 @@
       "screenOrApi": "GET /api/health",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured health_duration.min = 20.40 ms (target <= 150 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured health_duration.min = 3.20 ms (target <= 150 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-123",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/health",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-090",
-      "actualResult": "Measured health_duration.med = 3955.57 ms (target <= 300 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured health_duration.med = 33.36 ms (target <= 300 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-124",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/health",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-091",
-      "actualResult": "Measured health_duration.p(90) = 6040.84 ms (target <= 600 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured health_duration.p(90) = 63.80 ms (target <= 600 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-125",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/health",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-092",
-      "actualResult": "Measured health_duration.p(95) = 6513.04 ms (target <= 900 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured health_duration.p(95) = 72.58 ms (target <= 900 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-126",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/health",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-093",
-      "actualResult": "Measured health_duration.p(99) = 7742.57 ms (target <= 1500 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured health_duration.p(99) = 87.97 ms (target <= 1500 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-127",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/health",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-094",
-      "actualResult": "Measured health_duration.max = 9752.10 ms (target <= 3000 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured health_duration.max = 118.35 ms (target <= 3000 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-128",
@@ -1168,8 +1342,8 @@
       "screenOrApi": "GET /api/health",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured success rate = 100.00% (target >= 95%)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured health_duration success rate = 100.00% (target >= 95%)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-129",
@@ -1177,8 +1351,8 @@
       "screenOrApi": "GET /api/health",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured HTTP failed rate = 0.00% (failed requests=0/1373)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured health_duration server errors = 0 (global failed=0/18613, 0.00%)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-130",
@@ -1186,53 +1360,53 @@
       "screenOrApi": "GET /api/health",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured global throughput = 22.39 req/sec (budget >= 5 req/sec)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured health_duration throughput = 39.40 req/sec (global=303.83 req/sec, budget >= 5 req/sec)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-131",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/health",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-095",
-      "actualResult": "Measured health_duration.med = 3955.57 ms (target <= 350 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured health_duration.med = 33.36 ms (target <= 350 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-132",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/health",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-096",
-      "actualResult": "Measured health_duration.p(90) = 6040.84 ms (target <= 700 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured health_duration.p(90) = 63.80 ms (target <= 700 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-133",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/health",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-097",
-      "actualResult": "Measured health_duration.avg = 3891.45 ms (target <= 350 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured health_duration.avg = 36.39 ms (target <= 350 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-134",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/health",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-098",
-      "actualResult": "Measured health_duration.p(95) = 6513.04 ms (target <= 1000 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured health_duration.p(95) = 72.58 ms (target <= 1000 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-135",
       "module": "K6 100-VU x 60s Baseline",
       "screenOrApi": "GET /api/health",
-      "status": "FAIL",
-      "defectId": "DEF-PERF-099",
-      "actualResult": "Measured health_duration.p(99) = 7742.57 ms (target <= 1800 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "status": "PASS",
+      "defectId": "-",
+      "actualResult": "Measured health_duration.p(99) = 87.97 ms (target <= 1800 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-136",
@@ -1240,8 +1414,8 @@
       "screenOrApi": "Socket.IO room:emit",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured socket_rtt_duration.avg = 0.59 ms (target <= 300 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured socket_rtt_duration.avg = 0.38 ms (target <= 300 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-137",
@@ -1249,8 +1423,8 @@
       "screenOrApi": "Socket.IO room:emit",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured socket_rtt_duration.min = 0.34 ms (target <= 150 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured socket_rtt_duration.min = 0.08 ms (target <= 150 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-138",
@@ -1258,8 +1432,8 @@
       "screenOrApi": "Socket.IO room:emit",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured socket_rtt_duration.med = 0.43 ms (target <= 300 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured socket_rtt_duration.med = 0.15 ms (target <= 300 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-139",
@@ -1267,8 +1441,8 @@
       "screenOrApi": "Socket.IO room:emit",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured socket_rtt_duration.p(90) = 1.22 ms (target <= 600 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured socket_rtt_duration.p(90) = 0.64 ms (target <= 600 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-140",
@@ -1276,8 +1450,8 @@
       "screenOrApi": "Socket.IO room:emit",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured socket_rtt_duration.p(95) = 1.22 ms (target <= 900 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured socket_rtt_duration.p(95) = 0.94 ms (target <= 900 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-141",
@@ -1285,8 +1459,8 @@
       "screenOrApi": "Socket.IO room:emit",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured socket_rtt_duration.p(99) = 1.22 ms (target <= 1500 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured socket_rtt_duration.p(99) = 1.83 ms (target <= 1500 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-142",
@@ -1294,8 +1468,8 @@
       "screenOrApi": "Socket.IO room:emit",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured socket_rtt_duration.max = 1.22 ms (target <= 3000 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured socket_rtt_duration.max = 3.01 ms (target <= 3000 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-143",
@@ -1303,8 +1477,8 @@
       "screenOrApi": "Socket.IO room:emit",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured success rate = 100.00% (target >= 95%)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured socket_rtt_duration success rate = 100.00% (target >= 95%)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-144",
@@ -1312,8 +1486,8 @@
       "screenOrApi": "Socket.IO room:emit",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured HTTP failed rate = 0.00% (failed requests=0/1373)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured socket_rtt_duration server errors = 0 (global failed=0/18613, 0.00%)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-145",
@@ -1321,8 +1495,8 @@
       "screenOrApi": "Socket.IO room:emit",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured global throughput = 22.39 req/sec (budget >= 5 req/sec)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured socket_rtt_duration throughput = 600.00 req/sec (global=303.83 req/sec, budget >= 5 req/sec)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-146",
@@ -1330,8 +1504,8 @@
       "screenOrApi": "Socket.IO room:emit",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured socket_rtt_duration.med = 0.43 ms (target <= 350 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured socket_rtt_duration.med = 0.15 ms (target <= 350 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-147",
@@ -1339,8 +1513,8 @@
       "screenOrApi": "Socket.IO room:emit",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured socket_rtt_duration.p(90) = 1.22 ms (target <= 700 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured socket_rtt_duration.p(90) = 0.64 ms (target <= 700 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-148",
@@ -1348,8 +1522,8 @@
       "screenOrApi": "Socket.IO room:emit",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured socket_rtt_duration.avg = 0.59 ms (target <= 350 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured socket_rtt_duration.avg = 0.38 ms (target <= 350 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-149",
@@ -1357,8 +1531,8 @@
       "screenOrApi": "Socket.IO room:emit",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured socket_rtt_duration.p(95) = 1.22 ms (target <= 1000 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured socket_rtt_duration.p(95) = 0.94 ms (target <= 1000 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-150",
@@ -1366,8 +1540,8 @@
       "screenOrApi": "Socket.IO room:emit",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured socket_rtt_duration.p(99) = 1.22 ms (target <= 1800 ms)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured socket_rtt_duration.p(99) = 1.83 ms (target <= 1800 ms)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-151",
@@ -1375,8 +1549,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured throughput = 22.39 req/sec across 1373 requests (100 VUs x 60s)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured throughput = 303.83 req/sec across 18613 requests (100 VUs x 60s)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-152",
@@ -1384,8 +1558,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured global error rate = 0.00% (0 failed / 1373 total)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured global error rate = 0.00% (0 failed / 18613 total)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-153",
@@ -1393,8 +1567,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-154",
@@ -1402,8 +1576,8 @@
       "screenOrApi": "POST /api/projects & /rooms",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-155",
@@ -1411,8 +1585,8 @@
       "screenOrApi": "GET /api/dashboard/stats",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-156",
@@ -1420,8 +1594,8 @@
       "screenOrApi": "GET /api/projects & /messages",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-157",
@@ -1429,8 +1603,8 @@
       "screenOrApi": "Socket.IO /room",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured live Socket.IO code:update RTT avg=0.59 ms, max=1.22 ms",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured live Socket.IO code:update RTT avg=0.38 ms, p95=0.94 ms, max=3.01 ms",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-158",
@@ -1438,8 +1612,8 @@
       "screenOrApi": "MongoDB Collections",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-159",
@@ -1447,8 +1621,8 @@
       "screenOrApi": "POST /api/auth/login",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-160",
@@ -1456,8 +1630,8 @@
       "screenOrApi": "GET /api/health",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-161",
@@ -1465,8 +1639,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured throughput = 22.39 req/sec across 1373 requests (100 VUs x 60s)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured throughput = 303.83 req/sec across 18613 requests (100 VUs x 60s)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-162",
@@ -1474,8 +1648,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured global error rate = 0.00% (0 failed / 1373 total)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured global error rate = 0.00% (0 failed / 18613 total)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-163",
@@ -1483,8 +1657,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-164",
@@ -1492,8 +1666,8 @@
       "screenOrApi": "POST /api/projects & /rooms",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-165",
@@ -1501,8 +1675,8 @@
       "screenOrApi": "GET /api/dashboard/stats",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-166",
@@ -1510,8 +1684,8 @@
       "screenOrApi": "GET /api/projects & /messages",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-167",
@@ -1519,8 +1693,8 @@
       "screenOrApi": "Socket.IO /room",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured live Socket.IO code:update RTT avg=0.59 ms, max=1.22 ms",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured live Socket.IO code:update RTT avg=0.38 ms, p95=0.94 ms, max=3.01 ms",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-168",
@@ -1528,8 +1702,8 @@
       "screenOrApi": "MongoDB Collections",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-169",
@@ -1537,8 +1711,8 @@
       "screenOrApi": "POST /api/auth/login",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-170",
@@ -1546,8 +1720,8 @@
       "screenOrApi": "GET /api/health",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-171",
@@ -1555,8 +1729,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured throughput = 22.39 req/sec across 1373 requests (100 VUs x 60s)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured throughput = 303.83 req/sec across 18613 requests (100 VUs x 60s)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-172",
@@ -1564,8 +1738,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured global error rate = 0.00% (0 failed / 1373 total)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured global error rate = 0.00% (0 failed / 18613 total)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-173",
@@ -1573,8 +1747,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-174",
@@ -1582,8 +1756,8 @@
       "screenOrApi": "POST /api/projects & /rooms",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-175",
@@ -1591,8 +1765,8 @@
       "screenOrApi": "GET /api/dashboard/stats",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-176",
@@ -1600,8 +1774,8 @@
       "screenOrApi": "GET /api/projects & /messages",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-177",
@@ -1609,8 +1783,8 @@
       "screenOrApi": "Socket.IO /room",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured live Socket.IO code:update RTT avg=0.59 ms, max=1.22 ms",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured live Socket.IO code:update RTT avg=0.38 ms, p95=0.94 ms, max=3.01 ms",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-178",
@@ -1618,8 +1792,8 @@
       "screenOrApi": "MongoDB Collections",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-179",
@@ -1627,8 +1801,8 @@
       "screenOrApi": "POST /api/auth/login",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-180",
@@ -1636,8 +1810,8 @@
       "screenOrApi": "GET /api/health",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-181",
@@ -1645,8 +1819,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured throughput = 22.39 req/sec across 1373 requests (100 VUs x 60s)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured throughput = 303.83 req/sec across 18613 requests (100 VUs x 60s)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-182",
@@ -1654,8 +1828,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured global error rate = 0.00% (0 failed / 1373 total)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured global error rate = 0.00% (0 failed / 18613 total)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-183",
@@ -1663,8 +1837,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-184",
@@ -1672,8 +1846,8 @@
       "screenOrApi": "POST /api/projects & /rooms",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-185",
@@ -1681,8 +1855,8 @@
       "screenOrApi": "GET /api/dashboard/stats",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-186",
@@ -1690,8 +1864,8 @@
       "screenOrApi": "GET /api/projects & /messages",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-187",
@@ -1699,8 +1873,8 @@
       "screenOrApi": "Socket.IO /room",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured live Socket.IO code:update RTT avg=0.59 ms, max=1.22 ms",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured live Socket.IO code:update RTT avg=0.38 ms, p95=0.94 ms, max=3.01 ms",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-188",
@@ -1708,8 +1882,8 @@
       "screenOrApi": "MongoDB Collections",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-189",
@@ -1717,8 +1891,8 @@
       "screenOrApi": "POST /api/auth/login",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-190",
@@ -1726,8 +1900,8 @@
       "screenOrApi": "GET /api/health",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-191",
@@ -1735,8 +1909,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured throughput = 22.39 req/sec across 1373 requests (100 VUs x 60s)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured throughput = 303.83 req/sec across 18613 requests (100 VUs x 60s)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-192",
@@ -1744,8 +1918,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured global error rate = 0.00% (0 failed / 1373 total)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured global error rate = 0.00% (0 failed / 18613 total)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-193",
@@ -1753,8 +1927,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-194",
@@ -1762,8 +1936,8 @@
       "screenOrApi": "POST /api/projects & /rooms",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-195",
@@ -1771,8 +1945,8 @@
       "screenOrApi": "GET /api/dashboard/stats",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-196",
@@ -1780,8 +1954,8 @@
       "screenOrApi": "GET /api/projects & /messages",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-197",
@@ -1789,8 +1963,8 @@
       "screenOrApi": "Socket.IO /room",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured live Socket.IO code:update RTT avg=0.59 ms, max=1.22 ms",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured live Socket.IO code:update RTT avg=0.38 ms, p95=0.94 ms, max=3.01 ms",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-198",
@@ -1798,8 +1972,8 @@
       "screenOrApi": "MongoDB Collections",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-199",
@@ -1807,8 +1981,8 @@
       "screenOrApi": "POST /api/auth/login",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-200",
@@ -1816,8 +1990,8 @@
       "screenOrApi": "GET /api/health",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-201",
@@ -1825,8 +1999,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured throughput = 22.39 req/sec across 1373 requests (100 VUs x 60s)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured throughput = 303.83 req/sec across 18613 requests (100 VUs x 60s)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-202",
@@ -1834,8 +2008,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured global error rate = 0.00% (0 failed / 1373 total)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured global error rate = 0.00% (0 failed / 18613 total)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-203",
@@ -1843,8 +2017,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-204",
@@ -1852,8 +2026,8 @@
       "screenOrApi": "POST /api/projects & /rooms",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-205",
@@ -1861,8 +2035,8 @@
       "screenOrApi": "GET /api/dashboard/stats",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-206",
@@ -1870,8 +2044,8 @@
       "screenOrApi": "GET /api/projects & /messages",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-207",
@@ -1879,8 +2053,8 @@
       "screenOrApi": "Socket.IO /room",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured live Socket.IO code:update RTT avg=0.59 ms, max=1.22 ms",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured live Socket.IO code:update RTT avg=0.38 ms, p95=0.94 ms, max=3.01 ms",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-208",
@@ -1888,8 +2062,8 @@
       "screenOrApi": "MongoDB Collections",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-209",
@@ -1897,8 +2071,8 @@
       "screenOrApi": "POST /api/auth/login",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-210",
@@ -1906,8 +2080,8 @@
       "screenOrApi": "GET /api/health",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-211",
@@ -1915,8 +2089,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured throughput = 22.39 req/sec across 1373 requests (100 VUs x 60s)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured throughput = 303.83 req/sec across 18613 requests (100 VUs x 60s)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-212",
@@ -1924,8 +2098,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured global error rate = 0.00% (0 failed / 1373 total)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured global error rate = 0.00% (0 failed / 18613 total)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-213",
@@ -1933,8 +2107,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-214",
@@ -1942,8 +2116,8 @@
       "screenOrApi": "POST /api/projects & /rooms",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-215",
@@ -1951,8 +2125,8 @@
       "screenOrApi": "GET /api/dashboard/stats",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-216",
@@ -1960,8 +2134,8 @@
       "screenOrApi": "GET /api/projects & /messages",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-217",
@@ -1969,8 +2143,8 @@
       "screenOrApi": "Socket.IO /room",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured live Socket.IO code:update RTT avg=0.59 ms, max=1.22 ms",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured live Socket.IO code:update RTT avg=0.38 ms, p95=0.94 ms, max=3.01 ms",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-218",
@@ -1978,8 +2152,8 @@
       "screenOrApi": "MongoDB Collections",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-219",
@@ -1987,8 +2161,8 @@
       "screenOrApi": "POST /api/auth/login",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-220",
@@ -1996,8 +2170,8 @@
       "screenOrApi": "GET /api/health",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-221",
@@ -2005,8 +2179,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured throughput = 22.39 req/sec across 1373 requests (100 VUs x 60s)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured throughput = 303.83 req/sec across 18613 requests (100 VUs x 60s)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-222",
@@ -2014,8 +2188,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured global error rate = 0.00% (0 failed / 1373 total)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured global error rate = 0.00% (0 failed / 18613 total)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-223",
@@ -2023,8 +2197,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-224",
@@ -2032,8 +2206,8 @@
       "screenOrApi": "POST /api/projects & /rooms",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-225",
@@ -2041,8 +2215,8 @@
       "screenOrApi": "GET /api/dashboard/stats",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-226",
@@ -2050,8 +2224,8 @@
       "screenOrApi": "GET /api/projects & /messages",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-227",
@@ -2059,8 +2233,8 @@
       "screenOrApi": "Socket.IO /room",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured live Socket.IO code:update RTT avg=0.59 ms, max=1.22 ms",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured live Socket.IO code:update RTT avg=0.38 ms, p95=0.94 ms, max=3.01 ms",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-228",
@@ -2068,8 +2242,8 @@
       "screenOrApi": "MongoDB Collections",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-229",
@@ -2077,8 +2251,8 @@
       "screenOrApi": "POST /api/auth/login",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-230",
@@ -2086,8 +2260,8 @@
       "screenOrApi": "GET /api/health",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-231",
@@ -2095,8 +2269,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured throughput = 22.39 req/sec across 1373 requests (100 VUs x 60s)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured throughput = 303.83 req/sec across 18613 requests (100 VUs x 60s)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-232",
@@ -2104,8 +2278,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured global error rate = 0.00% (0 failed / 1373 total)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured global error rate = 0.00% (0 failed / 18613 total)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-233",
@@ -2113,8 +2287,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-234",
@@ -2122,8 +2296,8 @@
       "screenOrApi": "POST /api/projects & /rooms",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-235",
@@ -2131,8 +2305,8 @@
       "screenOrApi": "GET /api/dashboard/stats",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-236",
@@ -2140,8 +2314,8 @@
       "screenOrApi": "GET /api/projects & /messages",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-237",
@@ -2149,8 +2323,8 @@
       "screenOrApi": "Socket.IO /room",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured live Socket.IO code:update RTT avg=0.59 ms, max=1.22 ms",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured live Socket.IO code:update RTT avg=0.38 ms, p95=0.94 ms, max=3.01 ms",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-238",
@@ -2158,8 +2332,8 @@
       "screenOrApi": "MongoDB Collections",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-239",
@@ -2167,8 +2341,8 @@
       "screenOrApi": "POST /api/auth/login",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-240",
@@ -2176,8 +2350,8 @@
       "screenOrApi": "GET /api/health",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-241",
@@ -2185,8 +2359,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured throughput = 22.39 req/sec across 1373 requests (100 VUs x 60s)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured throughput = 303.83 req/sec across 18613 requests (100 VUs x 60s)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-242",
@@ -2194,8 +2368,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured global error rate = 0.00% (0 failed / 1373 total)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured global error rate = 0.00% (0 failed / 18613 total)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-243",
@@ -2203,8 +2377,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-244",
@@ -2212,8 +2386,8 @@
       "screenOrApi": "POST /api/projects & /rooms",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-245",
@@ -2221,8 +2395,8 @@
       "screenOrApi": "GET /api/dashboard/stats",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-246",
@@ -2230,8 +2404,8 @@
       "screenOrApi": "GET /api/projects & /messages",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-247",
@@ -2239,8 +2413,8 @@
       "screenOrApi": "Socket.IO /room",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured live Socket.IO code:update RTT avg=0.59 ms, max=1.22 ms",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured live Socket.IO code:update RTT avg=0.38 ms, p95=0.94 ms, max=3.01 ms",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-248",
@@ -2248,8 +2422,8 @@
       "screenOrApi": "MongoDB Collections",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-249",
@@ -2257,8 +2431,8 @@
       "screenOrApi": "POST /api/auth/login",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-250",
@@ -2266,8 +2440,8 @@
       "screenOrApi": "GET /api/health",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-251",
@@ -2275,8 +2449,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured throughput = 22.39 req/sec across 1373 requests (100 VUs x 60s)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured throughput = 303.83 req/sec across 18613 requests (100 VUs x 60s)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-252",
@@ -2284,8 +2458,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured global error rate = 0.00% (0 failed / 1373 total)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured global error rate = 0.00% (0 failed / 18613 total)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-253",
@@ -2293,8 +2467,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-254",
@@ -2302,8 +2476,8 @@
       "screenOrApi": "POST /api/projects & /rooms",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-255",
@@ -2311,8 +2485,8 @@
       "screenOrApi": "GET /api/dashboard/stats",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-256",
@@ -2320,8 +2494,8 @@
       "screenOrApi": "GET /api/projects & /messages",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-257",
@@ -2329,8 +2503,8 @@
       "screenOrApi": "Socket.IO /room",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured live Socket.IO code:update RTT avg=0.59 ms, max=1.22 ms",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured live Socket.IO code:update RTT avg=0.38 ms, p95=0.94 ms, max=3.01 ms",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-258",
@@ -2338,8 +2512,8 @@
       "screenOrApi": "MongoDB Collections",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-259",
@@ -2347,8 +2521,8 @@
       "screenOrApi": "POST /api/auth/login",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-260",
@@ -2356,8 +2530,8 @@
       "screenOrApi": "GET /api/health",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-261",
@@ -2365,8 +2539,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured throughput = 22.39 req/sec across 1373 requests (100 VUs x 60s)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured throughput = 303.83 req/sec across 18613 requests (100 VUs x 60s)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-262",
@@ -2374,8 +2548,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured global error rate = 0.00% (0 failed / 1373 total)",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured global error rate = 0.00% (0 failed / 18613 total)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-263",
@@ -2383,8 +2557,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-264",
@@ -2392,8 +2566,8 @@
       "screenOrApi": "POST /api/projects & /rooms",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-265",
@@ -2401,8 +2575,8 @@
       "screenOrApi": "GET /api/dashboard/stats",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-266",
@@ -2410,8 +2584,8 @@
       "screenOrApi": "GET /api/projects & /messages",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-267",
@@ -2419,8 +2593,8 @@
       "screenOrApi": "Socket.IO /room",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured live Socket.IO code:update RTT avg=0.59 ms, max=1.22 ms",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "Measured live Socket.IO code:update RTT avg=0.38 ms, p95=0.94 ms, max=3.01 ms",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-268",
@@ -2428,8 +2602,8 @@
       "screenOrApi": "MongoDB Collections",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-269",
@@ -2437,8 +2611,8 @@
       "screenOrApi": "POST /api/auth/login",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-270",
@@ -2446,8 +2620,8 @@
       "screenOrApi": "GET /api/health",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.901Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-271",
@@ -2455,8 +2629,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured throughput = 22.39 req/sec across 1373 requests (100 VUs x 60s)",
-      "executedAt": "2026-12-16T17:52:42.902Z"
+      "actualResult": "Measured throughput = 303.83 req/sec across 18613 requests (100 VUs x 60s)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-272",
@@ -2464,8 +2638,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured global error rate = 0.00% (0 failed / 1373 total)",
-      "executedAt": "2026-12-16T17:52:42.902Z"
+      "actualResult": "Measured global error rate = 0.00% (0 failed / 18613 total)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-273",
@@ -2473,8 +2647,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.902Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-274",
@@ -2482,8 +2656,8 @@
       "screenOrApi": "POST /api/projects & /rooms",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.902Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-275",
@@ -2491,8 +2665,8 @@
       "screenOrApi": "GET /api/dashboard/stats",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.902Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-276",
@@ -2500,8 +2674,8 @@
       "screenOrApi": "GET /api/projects & /messages",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.902Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-277",
@@ -2509,8 +2683,8 @@
       "screenOrApi": "Socket.IO /room",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured live Socket.IO code:update RTT avg=0.59 ms, max=1.22 ms",
-      "executedAt": "2026-12-16T17:52:42.902Z"
+      "actualResult": "Measured live Socket.IO code:update RTT avg=0.38 ms, p95=0.94 ms, max=3.01 ms",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-278",
@@ -2518,8 +2692,8 @@
       "screenOrApi": "MongoDB Collections",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.902Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-279",
@@ -2527,8 +2701,8 @@
       "screenOrApi": "POST /api/auth/login",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.902Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-280",
@@ -2536,8 +2710,8 @@
       "screenOrApi": "GET /api/health",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.902Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-281",
@@ -2545,8 +2719,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured throughput = 22.39 req/sec across 1373 requests (100 VUs x 60s)",
-      "executedAt": "2026-12-16T17:52:42.902Z"
+      "actualResult": "Measured throughput = 303.83 req/sec across 18613 requests (100 VUs x 60s)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-282",
@@ -2554,8 +2728,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured global error rate = 0.00% (0 failed / 1373 total)",
-      "executedAt": "2026-12-16T17:52:42.902Z"
+      "actualResult": "Measured global error rate = 0.00% (0 failed / 18613 total)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-283",
@@ -2563,8 +2737,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.902Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-284",
@@ -2572,8 +2746,8 @@
       "screenOrApi": "POST /api/projects & /rooms",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.902Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-285",
@@ -2581,8 +2755,8 @@
       "screenOrApi": "GET /api/dashboard/stats",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.902Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-286",
@@ -2590,8 +2764,8 @@
       "screenOrApi": "GET /api/projects & /messages",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.902Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-287",
@@ -2599,8 +2773,8 @@
       "screenOrApi": "Socket.IO /room",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured live Socket.IO code:update RTT avg=0.59 ms, max=1.22 ms",
-      "executedAt": "2026-12-16T17:52:42.902Z"
+      "actualResult": "Measured live Socket.IO code:update RTT avg=0.38 ms, p95=0.94 ms, max=3.01 ms",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-288",
@@ -2608,8 +2782,8 @@
       "screenOrApi": "MongoDB Collections",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.902Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-289",
@@ -2617,8 +2791,8 @@
       "screenOrApi": "POST /api/auth/login",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.902Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-290",
@@ -2626,8 +2800,8 @@
       "screenOrApi": "GET /api/health",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.902Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-291",
@@ -2635,8 +2809,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured throughput = 22.39 req/sec across 1373 requests (100 VUs x 60s)",
-      "executedAt": "2026-12-16T17:52:42.902Z"
+      "actualResult": "Measured throughput = 303.83 req/sec across 18613 requests (100 VUs x 60s)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-292",
@@ -2644,8 +2818,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured global error rate = 0.00% (0 failed / 1373 total)",
-      "executedAt": "2026-12-16T17:52:42.902Z"
+      "actualResult": "Measured global error rate = 0.00% (0 failed / 18613 total)",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-293",
@@ -2653,8 +2827,8 @@
       "screenOrApi": "Global /api/*",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.902Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-294",
@@ -2662,8 +2836,8 @@
       "screenOrApi": "POST /api/projects & /rooms",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.902Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-295",
@@ -2671,8 +2845,8 @@
       "screenOrApi": "GET /api/dashboard/stats",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.902Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-296",
@@ -2680,8 +2854,8 @@
       "screenOrApi": "GET /api/projects & /messages",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.902Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-297",
@@ -2689,8 +2863,8 @@
       "screenOrApi": "Socket.IO /room",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "Measured live Socket.IO code:update RTT avg=0.59 ms, max=1.22 ms",
-      "executedAt": "2026-12-16T17:52:42.902Z"
+      "actualResult": "Measured live Socket.IO code:update RTT avg=0.38 ms, p95=0.94 ms, max=3.01 ms",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-298",
@@ -2698,8 +2872,8 @@
       "screenOrApi": "MongoDB Collections",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.902Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-299",
@@ -2707,8 +2881,8 @@
       "screenOrApi": "POST /api/auth/login",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.902Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     },
     {
       "testCaseId": "PERF-300",
@@ -2716,8 +2890,8 @@
       "screenOrApi": "GET /api/health",
       "status": "PASS",
       "defectId": "-",
-      "actualResult": "100 VUs x 60s telemetry: totalReqs=1373, RPS=22.39, avg=3891.45ms, p95=6513.04ms, err=0.00%",
-      "executedAt": "2026-12-16T17:52:42.902Z"
+      "actualResult": "100 VUs x 60s telemetry: totalReqs=18613, RPS=303.83, avg=157.02ms, p95=341.90ms, err=0.00%",
+      "executedAt": "2026-12-16T19:12:36.485Z"
     }
   ]
 }

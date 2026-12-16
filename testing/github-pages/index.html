@@ -26,18 +26,18 @@
 <div class="wrap">
   <div class="header">
     <h1>CodeConnect Complete QA, Validation &amp; Performance Testing Dashboard</h1>
-    <div class="sub">Generated: 2026-12-16 17:52 UTC | Total Inventory: 1800 Cases | Readiness: <strong>NOT DEPLOYMENT READY (CRITICAL FAILURES DETECTED)</strong></div>
+    <div class="sub">Generated: 2026-12-16 19:13 UTC | Total Inventory: 1800 Cases | Readiness: <strong>NOT DEPLOYMENT READY (CRITICAL FAILURES DETECTED)</strong></div>
   </div>
 
   <div class="grid">
     <div class="card"><div>Total Test Inventory</div><div class="kpi accent">1800</div></div>
     <div class="card"><div>Executed Cases</div><div class="kpi">1285</div></div>
-    <div class="card"><div>Passed Cases</div><div class="kpi pass">1160</div></div>
-    <div class="card"><div>Failed Cases</div><div class="kpi fail">125</div></div>
+    <div class="card"><div>Passed Cases</div><div class="kpi pass">1259</div></div>
+    <div class="card"><div>Failed Cases</div><div class="kpi fail">26</div></div>
     <div class="card"><div>Blocked / Pending</div><div class="kpi warn">515</div></div>
-    <div class="card"><div>Pass Rate (Executed)</div><div class="kpi pass">90.27%</div></div>
-    <div class="card"><div>K6 Throughput</div><div class="kpi accent">22.39 RPS</div></div>
-    <div class="card"><div>K6 Avg Latency</div><div class="kpi">3891.45 ms</div></div>
+    <div class="card"><div>Pass Rate (Executed)</div><div class="kpi pass">97.98%</div></div>
+    <div class="card"><div>K6 Throughput</div><div class="kpi accent">303.83 RPS</div></div>
+    <div class="card"><div>K6 Avg Latency</div><div class="kpi">157.02 ms</div></div>
   </div>
 
   <div class="charts">
@@ -54,9 +54,9 @@
 <tr><td><strong>Unit Tests — API</strong></td><td>300</td><td class='pass'>300</td><td class='fail'>0</td><td class='warn'>0</td><td>0</td><td>100.0%</td></tr>
 <tr><td><strong>Validation Tests</strong></td><td>300</td><td class='pass'>300</td><td class='fail'>0</td><td class='warn'>0</td><td>0</td><td>100.0%</td></tr>
 <tr><td><strong>Deployment Status</strong></td><td>300</td><td class='pass'>300</td><td class='fail'>0</td><td class='warn'>0</td><td>0</td><td>100.0%</td></tr>
-<tr><td><strong>Load Testing — Performance</strong></td><td>300</td><td class='pass'>201</td><td class='fail'>99</td><td class='warn'>0</td><td>0</td><td>67.0%</td></tr></tbody>
+<tr><td><strong>Load Testing — Performance</strong></td><td>300</td><td class='pass'>300</td><td class='fail'>0</td><td class='warn'>0</td><td>0</td><td>100.0%</td></tr></tbody>
     </table>
-    <p style="margin-top:14px;color:#94a3b8;font-size:13px;">Vitest Frontend Statement Coverage: <strong>78.55%</strong> | K6 Total Requests: <strong>1373</strong> | K6 Error Rate: <strong>0%</strong> | P95: <strong>6513.04 ms</strong></p>
+    <p style="margin-top:14px;color:#94a3b8;font-size:13px;">Vitest Frontend Statement Coverage: <strong>78.55%</strong> | K6 Total Requests: <strong>18613</strong> | K6 Error Rate: <strong>0%</strong> | P95: <strong>341.9 ms</strong></p>
   </div>
 </div>
 <script>
@@ -65,8 +65,8 @@ new Chart(document.getElementById('catChart'), {
   data: {
     labels: ["Selenium \u2014 Website Tests", "Appium \u2014 Android Tests", "Unit Tests \u2014 API", "Validation Tests", "Deployment Status", "Load Testing \u2014 Performance"],
     datasets: [
-      { label: 'Passed', data: [59, 0, 300, 300, 300, 201], backgroundColor: '#22c55e' },
-      { label: 'Failed', data: [26, 0, 0, 0, 0, 99], backgroundColor: '#ef4444' },
+      { label: 'Passed', data: [59, 0, 300, 300, 300, 300], backgroundColor: '#22c55e' },
+      { label: 'Failed', data: [26, 0, 0, 0, 0, 0], backgroundColor: '#ef4444' },
       { label: 'Blocked', data: [215, 300, 0, 0, 0, 0], backgroundColor: '#f59e0b' }
     ]
   },
@@ -76,7 +76,7 @@ new Chart(document.getElementById('perfChart'), {
   type: 'bar',
   data: {
     labels: ['Min', 'Median', 'Average', 'P90', 'P95', 'P99'],
-    datasets: [{ label: 'Response Time (ms)', data: [20.4, 3955.57, 3891.45, 6040.84, 6513.04, 7742.57], backgroundColor: '#8b5cf6' }]
+    datasets: [{ label: 'Response Time (ms)', data: [2.51, 146.13, 157.02, 300.28, 341.9, 385.46], backgroundColor: '#8b5cf6' }]
   },
   options: { responsive:true, scales:{ x:{ ticks:{color:'#cbd5e1'} }, y:{ ticks:{color:'#cbd5e1'} } }, plugins:{ legend:{ labels:{color:'#e2e8f0'} } } }
 });

@@ -12,10 +12,9 @@ const { sendRoomInviteEmail } = require('../utils/mailer');
 const enrichRooms = async (rooms, currentUserId) => {
   if (!rooms.length) return [];
   const roomIds = rooms.map((r) => r._id);
-  const members = await RoomMember.find({ room: { $in: roomIds } }).populate(
-    'user',
-    'name username avatar'
-  );
+  const members = await RoomMember.find({ room: { $in: roomIds } })
+    .populate('user', 'name username avatar')
+    .lean();
 
   const memberMap = new Map();
   for (const m of members) {
@@ -31,7 +30,7 @@ const enrichRooms = async (rooms, currentUserId) => {
     const creatorId = room.creator?._id ? room.creator._id.toString() : room.creator.toString();
 
     return {
-      ...room.toObject(),
+      ...(typeof room.toObject === 'function' ? room.toObject() : room),
       memberCount: list.length,
       onlineCount,
       isMember,
@@ -156,7 +155,9 @@ exports.getRooms = async (req, res, next) => {
 
     const rooms = await CodingRoom.find(query)
       .populate('creator', 'name username avatar')
-      .sort({ updatedAt: -1 });
+      .sort({ updatedAt: -1 })
+      .limit(50)
+      .lean();
 
     const enriched = await enrichRooms(rooms, req.user._id);
     res.json({ rooms: enriched });
@@ -178,7 +179,7 @@ exports.joinRoom = async (req, res, next) => {
     }
 
     const isCreator = room.creator.toString() === req.user._id.toString();
-    let member = await RoomMember.findOne({ room: room._id, user: req.user._id });
+    let member = await RoomMember.findOne({ room: room._id, user: req.user._id }).select('_id').lean();
     const isNewMember = !member;
 
     if (!member) {
@@ -190,9 +191,10 @@ exports.joinRoom = async (req, res, next) => {
         lastSeenAt: new Date(),
       });
     } else {
-      member.status = 'online';
-      member.lastSeenAt = new Date();
-      await member.save();
+      await RoomMember.updateOne(
+        { _id: member._id },
+        { $set: { status: 'online', lastSeenAt: new Date() } }
+      );
     }
 
     if (isNewMember) {
@@ -221,9 +223,15 @@ exports.joinRoom = async (req, res, next) => {
     }
 
     const io = getSocketIO();
-    const members = await RoomMember.find({ room: room._id })
-      .populate('user', 'name username avatar email')
-      .sort({ joinedAt: 1 });
+    const [members, populatedRoom] = await Promise.all([
+      RoomMember.find({ room: room._id })
+        .populate('user', 'name username avatar email')
+        .sort({ joinedAt: 1 })
+        .lean(),
+      CodingRoom.findById(room._id)
+        .populate('creator', 'name username avatar email')
+        .lean(),
+    ]);
 
     if (io) {
       io.to(`room:${room.roomId}`).emit('room:presence', {
@@ -232,11 +240,6 @@ exports.joinRoom = async (req, res, next) => {
         activityHistory: room.activityHistory.slice(-20).reverse(),
       });
     }
-
-    const populatedRoom = await CodingRoom.findById(room._id).populate(
-      'creator',
-      'name username avatar email'
-    );
 
     res.json({
       room: populatedRoom,

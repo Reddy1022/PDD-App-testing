@@ -6,7 +6,7 @@ const mongoose = require('mongoose');
 let memoryServer = null;
 
 const connectDB = async () => {
-  const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/codeconnect';
+  const uri = process.env.MONGODB_URI || process.env.DATABASE_URL || 'mongodb://127.0.0.1:27017/codeconnect';
   const allowInMemoryFallback = process.env.USE_IN_MEMORY_DB === 'true';
 
   try {
@@ -27,8 +27,23 @@ const connectDB = async () => {
     const { MongoMemoryServer } = require('mongodb-memory-server');
     const cacheDir = path.join(__dirname, '..', 'node_modules', '.cache', 'mongodb-memory-server');
     const localBase = process.env.LOCALAPPDATA || os.tmpdir();
-    const dbPath = path.join(localBase, 'CodeConnect', 'local-db');
-    fs.mkdirSync(dbPath, { recursive: true });
+    const preferredDbPath = path.join(localBase, 'CodeConnect', 'local-db');
+    const workspaceDbPath = path.join(__dirname, '..', '.local-db');
+    let dbPath = preferredDbPath;
+    try {
+      fs.mkdirSync(preferredDbPath, { recursive: true });
+      const probe = path.join(preferredDbPath, `.write_probe_${process.pid}`);
+      fs.writeFileSync(probe, 'ok');
+      fs.unlinkSync(probe);
+      // Verify existing mongod.lock is also readable/writable if present
+      const existingLock = path.join(preferredDbPath, 'mongod.lock');
+      if (fs.existsSync(existingLock)) {
+        fs.accessSync(existingLock, fs.constants.R_OK | fs.constants.W_OK);
+      }
+    } catch {
+      dbPath = workspaceDbPath;
+      fs.mkdirSync(dbPath, { recursive: true });
+    }
 
     // Clear stale lock file left behind after abrupt process termination
     const lockFile = path.join(dbPath, 'mongod.lock');

@@ -105,5 +105,7 @@ const codingRoomSchema = new mongoose.Schema(
 );
 
 codingRoomSchema.index({ visibility: 1, updatedAt: -1 });
+codingRoomSchema.index({ isActive: 1, updatedAt: -1 });
+codingRoomSchema.index({ isActive: 1, visibility: 1, updatedAt: -1 });
 
 module.exports = mongoose.model('CodingRoom', codingRoomSchema);

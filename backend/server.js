@@ -27,7 +27,7 @@ const dashboardRoutes = require('./routes/dashboardRoutes');
 const createApp = () => {
   const app = express();
 
-  const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+  const allowedOrigins = (process.env.CLIENT_URL || process.env.FRONTEND_URL || 'http://localhost:5173')
     .split(',')
     .map((o) => o.trim())
     .filter(Boolean);
@@ -143,7 +143,12 @@ const createServer = () => {
   const app = createApp();
   const server = http.createServer(app);
 
-  const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+  const allowedOrigins = (
+    process.env.SOCKET_CORS_ORIGIN ||
+    process.env.CLIENT_URL ||
+    process.env.FRONTEND_URL ||
+    'http://localhost:5173'
+  )
     .split(',')
     .map((o) => o.trim())
     .filter(Boolean);

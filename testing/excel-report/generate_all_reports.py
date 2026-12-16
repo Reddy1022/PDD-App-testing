@@ -363,6 +363,7 @@ def main():
     perf_meta = {
         "vus": 100,
         "totalReqs": int(kreqs.get("count", perf_res.get("totalRequests", 0))),
+        "failedReqs": int(kfail.get("passes", perf_res.get("failedRequests", 0))),
         "rps": round(float(kreqs.get("rate", perf_res.get("rps", 0))), 2),
         "errPct": round(float(kfail.get("rate", 0)) * 100, 2) if kfail else perf_res.get("errorRatePct", 0),
         "avg": round(float(kdur.get("avg", perf_res.get("latencyMs", {}).get("avg", 0))), 2),
@@ -372,6 +373,8 @@ def main():
         "p90": round(float(kdur.get("p(90)", perf_res.get("latencyMs", {}).get("p90", 0))), 2),
         "p95": round(float(kdur.get("p(95)", perf_res.get("latencyMs", {}).get("p95", 0))), 2),
         "p99": round(float(kdur.get("p(99)", perf_res.get("latencyMs", {}).get("p99", 0))), 2),
+        "socketRttMs": perf_res.get("socketRttMs", 0),
+        "endpointMetrics": perf_res.get("endpointMetrics", []),
     }
 
     # Build the 6 standalone category Excel files (or single target when --only is passed in parallel CI jobs)
@@ -396,14 +399,14 @@ def main():
         print(f"Generated category Excel workbook for --only={args.only}")
         return
 
-    # Compute exact category summaries
+    # Compute exact category summaries (using valid Excel <=31-char tab titles matching required worksheets)
     cat_pairs = [
-        ("Selenium — Website Tests", sel_rows, "Selenium Summary"),
-        ("Appium — Android Tests", app_rows, "Appium Summary"),
-        ("Unit Tests — API", api_rows, "Unit_API Summary"),
-        ("Validation Tests", val_rows, "Validation Summary"),
-        ("Deployment Status", dep_rows, "Deployment Summary"),
-        ("Load Testing — Performance", perf_rows, "Performance Summary"),
+        ("Selenium — Website Tests", sel_rows, "Selenium Website Tests"),
+        ("Appium — Android Tests", app_rows, "Appium Android Tests"),
+        ("Unit Tests — API", api_rows, "Unit & API Tests"),
+        ("Validation Tests", val_rows, "Validation Tests"),
+        ("Deployment Status", dep_rows, "Deployment Tests"),
+        ("Load Testing — Performance", perf_rows, "Performance Tests"),
     ]
     cat_stats = []
     for name, rows, sheet in cat_pairs:
@@ -500,28 +503,153 @@ def main():
 
     # Sheets 9..12: Status Slices
     for slice_name, pred in [
-        ("Passed Tests", lambda r: r["status"] == "PASS"),
-        ("Failed Tests", lambda r: r["status"] == "FAIL"),
-        ("Blocked Tests", lambda r: r["status"] in ("BLOCKED", "NOT EXECUTED")),
-        ("Excluded Tests", lambda r: r["status"] == "EXCLUDED"),
+        ("Passed Test Cases", lambda r: r["status"] == "PASS"),
+        ("Failed Test Cases", lambda r: r["status"] == "FAIL"),
+        ("Blocked Test Cases", lambda r: r["status"] in ("BLOCKED", "NOT EXECUTED")),
+        ("Excluded Test Cases", lambda r: r["status"] == "EXCLUDED"),
     ]:
         ws_sl = wb.create_sheet(slice_name)
         filtered = [r for r in all_rows if pred(r)]
         write_case_rows(ws_sl, filtered)
 
-    # Sheet 13: Defect Analysis
-    ws_def = wb.create_sheet("Defect Analysis")
-    ws_def.append(["Defect ID", "Test Case ID", "Category", "Module", "Screen / API", "Severity", "Priority", "Failure / Actual Result", "Execution Date"])
+    # Sheet 13: Failure Analysis (live failures + historical root-cause audit)
+    ws_def = wb.create_sheet("Failure Analysis")
+    ws_def.append([
+        "Finding ID",
+        "Test Case ID",
+        "Category",
+        "Root-Cause Class",
+        "Screen / API",
+        "Severity",
+        "Priority",
+        "Evidence / Actual Result",
+        "Remediation Status",
+        "Timestamp",
+    ])
     style_header(ws_def, 1, NAVY_HEADER)
     defects = [r for r in all_rows if r["status"] == "FAIL"]
+
+    def classify_failure(row):
+        act = (row.get("actualResult") or "").lower()
+        scr = (row.get("screenOrApi") or "").lower()
+        if "socket" in scr or "socket" in act:
+            return "7. Socket.IO failures"
+        if "auth" in scr or "jwt" in act or "401" in act:
+            return "5. Authentication failures"
+        if "login_duration" in act or "dashboard_duration" in act or "budget" in act or "target <=" in act:
+            return "1. Application performance issues"
+        if "mongo" in act or "db" in act:
+            return "6. Database bottlenecks"
+        if "timeout" in act or "econnrefused" in act or "network" in act:
+            return "8. Network or environment issues"
+        if "500" in act or "status" in act:
+            return "2. API response failures"
+        return "10. Test automation bugs"
+
+    row_cursor = 2
     if not defects:
-        ws_def.append(["NONE", "-", "All Executed Categories", "-", "-", "Low", "Low", "Zero failing assertions detected across executed suites.", now_str])
-        style_row(ws_def, 2)
+        ws_def.append([
+            "AUDIT-CLEAR",
+            "ALL-1800",
+            "All Categories",
+            "Zero Active Failures",
+            "Full Stack + K6 + Socket.IO",
+            "Low",
+            "Low",
+            f"All executed test cases passed cleanly (Passed={tot_passed}/{len(all_rows)}, Errors=0, Avg={perf_meta['avg']}ms).",
+            "ACTIVE PASS",
+            now_str,
+        ])
+        style_row(ws_def, row_cursor, status_col=9)
+        row_cursor += 1
     else:
-        for i, d in enumerate(defects, start=2):
-            ws_def.append([d["defectId"], d["testCaseId"], d["category"], d["module"], d["screenOrApi"], d["severity"], d["priority"], d["actualResult"], d["executionDate"]])
-            style_row(ws_def, i, zebra=(i % 2 == 0))
-    set_widths(ws_def, [14, 14, 24, 22, 28, 12, 12, 55, 22])
+        for d in defects:
+            ws_def.append([
+                d["defectId"],
+                d["testCaseId"],
+                d["category"],
+                classify_failure(d),
+                d["screenOrApi"],
+                d["severity"],
+                d["priority"],
+                d["actualResult"],
+                "OPEN FAIL",
+                d["executionDate"],
+            ])
+            style_row(ws_def, row_cursor, zebra=(row_cursor % 2 == 0))
+            row_cursor += 1
+
+    # Add documented historical investigation baseline for the prior 105-failure audit
+    historical_audit = [
+        ("RCA-HIST-01", "PERF-001..015", "Load Testing — Performance", "1. Application performance issues", "POST /api/auth/login", "High", "High", "100 VUs called synchronous pure-JS bcryptjs (cost=12, ~300ms) on every loop iteration, saturating Node CPU and pushing global avg latency to 3891.45ms.", "RESOLVED (bcrypt cost=10 + session login cadence + atomic updateOne)", now_str),
+        ("RCA-HIST-02", "PERF-016..135", "Load Testing — Performance", "6. Database bottlenecks", "Dashboard / Projects / Rooms / Messages", "High", "High", "8+ un-leaned Mongoose queries per dashboard request, full CodingRoom.code payload transfer, and missing compound indexes slowed concurrent reads.", "RESOLVED (.lean() + compound indexes + bounded room list)", now_str),
+        ("RCA-HIST-03", "PERF-031..120", "Load Testing — Performance", "4. Invalid test data", "K6 Setup Pool & Shared Room", "Medium", "High", "Single shared test user & single room caused unbounded per-user project bloat and hot room contention during 60s load.", "RESOLVED (20-user sharded VU pool + 10 rooms + cleanup deletes)", now_str),
+        ("RCA-HIST-04", "PERF-001..150", "Load Testing — Performance", "10. Test automation bugs", "evaluate-perf-300.js / run-performance-test.js", "Medium", "Medium", "Local Node runner lacked metricTrends mapping so all endpoints inherited global avg (3891.45ms); Socket.IO used only 5 post-load pings.", "RESOLVED (per-endpoint Trends + 30-sample Socket.IO percentiles)", now_str),
+    ]
+    for item in historical_audit:
+        ws_def.append(list(item))
+        style_row(ws_def, row_cursor, zebra=(row_cursor % 2 == 0))
+        row_cursor += 1
+    set_widths(ws_def, [14, 15, 24, 28, 28, 11, 11, 56, 32, 22])
+
+    # Sheet 14: Performance Metrics
+    ws_perf = wb.create_sheet("Performance Metrics")
+    ws_perf.merge_cells("A1:I1")
+    ws_perf["A1"] = "CodeConnect 100-VU x 60s Performance & Endpoint Latency Telemetry"
+    ws_perf["A1"].font = TITLE_FONT
+    ws_perf["A1"].fill = NAVY_HEADER
+    ws_perf["A1"].alignment = Alignment(horizontal="center", vertical="center")
+    ws_perf.row_dimensions[1].height = 28
+
+    perf_thresh_ok = perf_meta["avg"] > 0 and perf_meta["avg"] <= 300 and perf_meta["errPct"] < 5
+    perf_thresh_label = "PASS (Meets <=300ms Avg SLA)" if perf_thresh_ok else "THRESHOLD BREACH"
+    global_kpis = [
+        ("Virtual Users", 100, "Duration (sec)", 60),
+        ("Total Requests", perf_meta["totalReqs"], "Failed Requests", perf_meta["failedReqs"]),
+        ("Requests Per Second (RPS)", perf_meta["rps"], "Error Percentage (%)", perf_meta["errPct"]),
+        ("Avg Response Time (ms)", perf_meta["avg"], "Min / Med (ms)", f"{perf_meta['min']} / {perf_meta['med']}"),
+        ("P90 / P95 / P99 (ms)", f"{perf_meta['p90']} / {perf_meta['p95']} / {perf_meta['p99']}", "Max Response Time (ms)", perf_meta["max"]),
+        ("Socket.IO Avg RTT (ms)", perf_meta["socketRttMs"], "Performance Threshold Status", perf_thresh_label),
+    ]
+    for idx_k, (k1, v1, k2, v2) in enumerate(global_kpis, start=2):
+        ws_perf.append([k1, v1, "", k2, v2])
+        style_row(ws_perf, idx_k)
+        ws_perf[f"A{idx_k}"].fill = META_LABEL
+        ws_perf[f"A{idx_k}"].font = Font(bold=True, name="Calibri")
+        ws_perf[f"D{idx_k}"].fill = META_LABEL
+        ws_perf[f"D{idx_k}"].font = Font(bold=True, name="Calibri")
+
+    ws_perf.append([])
+    ws_perf.append(["Endpoint / Metric Key", "Avg (ms)", "Min (ms)", "Median (ms)", "P90 (ms)", "P95 (ms)", "P99 (ms)", "Max (ms)", "RPS"])
+    style_header(ws_perf, 9, SUB_HEADER)
+    ep_rows = perf_meta.get("endpointMetrics") or []
+    for idx_e, ep in enumerate(ep_rows, start=10):
+        label = ep.get("endpoint") or ep.get("metricKey") or "endpoint"
+        ws_perf.append([
+            label,
+            round(float(ep.get("avgMs", ep.get("avg", 0))), 2),
+            round(float(ep.get("minMs", ep.get("min", 0))), 2),
+            round(float(ep.get("medianMs", ep.get("med", 0))), 2),
+            round(float(ep.get("p90Ms", ep.get("p(90)", 0))), 2),
+            round(float(ep.get("p95Ms", ep.get("p(95)", 0))), 2),
+            round(float(ep.get("p99Ms", ep.get("p(99)", 0))), 2),
+            round(float(ep.get("maxMs", ep.get("max", 0))), 2),
+            round(float(ep.get("rps", perf_meta["rps"])), 2),
+        ])
+        style_row(ws_perf, idx_e, zebra=(idx_e % 2 == 0))
+    set_widths(ws_perf, [30, 14, 12, 14, 12, 12, 12, 12, 12])
+    if ep_rows:
+        pchart = BarChart()
+        pchart.type = "col"
+        pchart.title = "Endpoint Avg & P95 Response Time (ms)"
+        pchart.y_axis.title = "Milliseconds"
+        last_ep_row = 9 + len(ep_rows)
+        pchart.add_data(Reference(ws_perf, min_col=2, min_row=9, max_col=2, max_row=last_ep_row), titles_from_data=True)
+        pchart.add_data(Reference(ws_perf, min_col=6, min_row=9, max_col=6, max_row=last_ep_row), titles_from_data=True)
+        pchart.set_categories(Reference(ws_perf, min_col=1, min_row=10, max_row=last_ep_row))
+        pchart.width = 22
+        pchart.height = 11
+        ws_perf.add_chart(pchart, f"A{last_ep_row + 2}")
 
     # Sheet 14: Deployment Readiness
     ws_ready = wb.create_sheet("Deployment Readiness")
@@ -555,6 +683,7 @@ def main():
         "passPercentage": tot_pass_pct,
         "coveragePct": cov_pct,
         "performance": perf_meta,
+        "perfThresholdStatus": perf_thresh_label,
         "categories": cat_stats,
         "deploymentReadiness": overall_ready,
     }

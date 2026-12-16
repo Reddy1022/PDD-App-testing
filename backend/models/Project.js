@@ -49,6 +49,7 @@ const projectSchema = new mongoose.Schema(
 );
 
 projectSchema.index({ owner: 1, updatedAt: -1 });
+projectSchema.index({ collaborators: 1, updatedAt: -1 });
 projectSchema.index(
   { name: 'text', description: 'text' },
   { language_override: 'textSearchLang' }

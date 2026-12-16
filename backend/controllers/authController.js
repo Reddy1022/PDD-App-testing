@@ -112,8 +112,9 @@ exports.login = async (req, res, next) => {
       return res.status(401).json({ message: 'Invalid email/username or password.' });
     }
 
-    user.lastActiveAt = new Date();
-    await user.save({ validateBeforeSave: false });
+    const now = new Date();
+    user.lastActiveAt = now;
+    await User.updateOne({ _id: user._id }, { $set: { lastActiveAt: now } });
 
     const projectCount = await Project.countDocuments({ owner: user._id });
     const token = signToken(user._id);

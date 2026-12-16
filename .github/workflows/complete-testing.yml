@@ -466,6 +466,12 @@ jobs:
           mkdir -p reports
           npm run test:k6
           npm run test:eval
+          SUMMARY=$(node -e "const r=require('./reports/performance-results.json'); console.log('passed='+r.passed+'/'+r.total+' failed='+r.failed+' rps='+r.rps+' avg='+r.latencyMs.avg+'ms p95='+r.latencyMs.p95+'ms err='+r.errorRatePct+'%');")
+          echo "Performance Summary: $SUMMARY"
+          if [ "$(node -e "console.log(require('./reports/performance-results.json').failed)")" -gt 0 ]; then
+            echo "::error::Performance SLA breaches remain: $SUMMARY"
+            exit 1
+          fi
 
       - name: Generate Performance_300_Test_Cases.xlsx & stage load-test-report
         if: always()
@@ -583,34 +589,13 @@ jobs:
           s = json.loads(Path('testing/excel-report/master-summary.json').read_text(encoding='utf-8'))
           p = s.get('performance', {})
           lines = [
-              '# CodeConnect Complete QA, Validation & Performance Summary',
+              '# CodeConnect Complete QA & Performance Testing Summary',
               '',
               f"**Deployment Readiness:** `{s.get('deploymentReadiness')}`",
               '',
               '## 1,800 Test Case Execution Summary (6 Categories × 300 Cases)',
               '| Metric | Value |',
               '|---|---|',
-              '| Selenium — Website Tests | 300 cases |',
-              '| Appium — Android Tests | 300 cases |',
-              '| Unit Tests — API | 300 cases |',
-              '| Validation Tests | 300 cases |',
-              '| Deployment Status | 300 cases |',
-              '| Load Testing — Performance | 300 cases |',
-              f"| **Total Inventory** | **{s.get('totalCases', 1800)} cases** |",
-              f"| Executed Cases | {s.get('executedCases', 0)} |",
-              f"| Passed Cases | {s.get('passedCases', 0)} |",
-              f"| Failed Cases | {s.get('failedCases', 0)} |",
-              f"| Blocked / Pending Cases | {s.get('blockedCases', 0)} |",
-              f"| Excluded Cases | {s.get('excludedCases', 0)} |",
-              f"| Actual Pass Percentage | **{s.get('passPercentage', 0)}%** |",
-              f"| Vitest Statement Coverage | {s.get('coveragePct', 0)}% |",
-              f"| K6 Throughput (100 VUs x 60s) | {p.get('rps', 0)} req/sec ({p.get('totalReqs', 0)} total reqs) |",
-              f"| K6 Latency Avg / Med / P95 / P99 | {p.get('avg', 0)} ms / {p.get('med', 0)} ms / {p.get('p95', 0)} ms / {p.get('p99', 0)} ms |",
-              f"| K6 Error Rate | {p.get('errPct', 0)}% |",
-              '',
-              '## Category & Job Breakdown',
-              '| Job / Category | CI Job Result | Inventory | Passed | Failed | Blocked | Pass % |',
-              '|---|---|---|---|---|---|---|',
           ]
           job_map = {
               'Selenium — Website Tests': os.environ['J_SEL'],
@@ -620,6 +605,33 @@ jobs:
               'Deployment Status': os.environ['J_DEP'],
               'Load Testing — Performance': os.environ['J_PERF'],
           }
+          short_labels = {
+              'Selenium — Website Tests': 'Selenium',
+              'Appium — Android Tests': 'Appium',
+              'Unit Tests — API': 'Unit/API',
+              'Validation Tests': 'Validation',
+              'Deployment Status': 'Deployment',
+              'Load Testing — Performance': 'Performance',
+          }
+          for c in s.get('categories', []):
+              lbl = short_labels.get(c['name'], c['name'])
+              lines.append(f"| {lbl} | **{c['passed']} / {c['total']}** (`{c['passPct']}%`) |")
+          lines.extend([
+              f"| **Total Passed / 1800** | **{s.get('passedCases', 0)} / {s.get('totalCases', 1800)}** |",
+              f"| Total Failed | {s.get('failedCases', 0)} |",
+              f"| Total Blocked | {s.get('blockedCases', 0)} |",
+              f"| Total Excluded | {s.get('excludedCases', 0)} |",
+              f"| Actual Pass Percentage | **{s.get('passPercentage', 0)}%** |",
+              f"| Vitest Statement Coverage | {s.get('coveragePct', 0)}% |",
+              f"| Requests Per Second (RPS) | {p.get('rps', 0)} req/sec ({p.get('totalReqs', 0)} total reqs) |",
+              f"| Average Response Time | {p.get('avg', 0)} ms |",
+              f"| P95 Response Time | {p.get('p95', 0)} ms |",
+              f"| Performance Threshold Status | `{s.get('perfThresholdStatus', 'UNKNOWN')}` (Avg <= 300 ms, Err={p.get('errPct', 0)}%) |",
+              '',
+              '## Category & Job Breakdown',
+              '| Job / Category | CI Job Result | Inventory | Passed | Failed | Blocked | Pass % |',
+              '|---|---|---|---|---|---|---|',
+          ])
           for c in s.get('categories', []):
               lines.append(f"| {c['name']} | `{job_map.get(c['name'], '-')}` | {c['total']} | {c['passed']} | {c['failed']} | {c['blocked'] + c['notExecuted']} | {c['passPct']}% |")
 

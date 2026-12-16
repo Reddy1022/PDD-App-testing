@@ -8,46 +8,50 @@ exports.getDashboardStats = async (req, res, next) => {
     const userId = req.user._id;
 
     const [
-      totalProjects,
       recentProjects,
       memberships,
       unreadNotifications,
       projectsForLangs,
     ] = await Promise.all([
-      Project.countDocuments({
-        $or: [{ owner: userId }, { collaborators: userId }],
-      }),
       Project.find({
         $or: [{ owner: userId }, { collaborators: userId }],
       })
+        .select('-code')
         .populate('owner', 'name username avatar')
         .sort({ updatedAt: -1 })
-        .limit(5),
-      RoomMember.find({ user: userId }).select('room'),
+        .limit(5)
+        .lean(),
+      RoomMember.find({ user: userId }).select('room').lean(),
       Notification.countDocuments({ recipient: userId, isRead: false }),
       Project.find({
         $or: [{ owner: userId }, { collaborators: userId }],
-      }).select('language'),
+      })
+        .select('language')
+        .lean(),
     ]);
 
+    const totalProjects = projectsForLangs.length;
     const memberRoomIds = memberships.map((m) => m.room);
 
-    const accessibleRooms = await CodingRoom.find({
-      isActive: true,
-      $or: [
-        { creator: userId },
-        { _id: { $in: memberRoomIds } },
-        { visibility: 'public' },
-      ],
-    })
-      .populate('creator', 'name username avatar')
-      .sort({ updatedAt: -1 })
-      .limit(12);
-
-    const myRoomsCount = await CodingRoom.countDocuments({
-      isActive: true,
-      $or: [{ creator: userId }, { _id: { $in: memberRoomIds } }],
-    });
+    const [accessibleRooms, myRoomsCount] = await Promise.all([
+      CodingRoom.find({
+        isActive: true,
+        $or: [
+          { creator: userId },
+          { _id: { $in: memberRoomIds } },
+          { visibility: 'public' },
+        ],
+      })
+        .select('-code')
+        .populate('creator', 'name username avatar')
+        .sort({ updatedAt: -1 })
+        .limit(12)
+        .lean(),
+      CodingRoom.countDocuments({
+        isActive: true,
+        $or: [{ creator: userId }, { _id: { $in: memberRoomIds } }],
+      }),
+    ]);
 
     const onlineMembers = await RoomMember.countDocuments({
       room: { $in: accessibleRooms.map((r) => r._id) },

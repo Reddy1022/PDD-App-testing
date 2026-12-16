@@ -21,7 +21,8 @@ exports.getProjects = async (req, res, next) => {
     const projects = await Project.find(filter)
       .populate('owner', 'name username avatar')
       .populate('lastModifiedBy', 'name username')
-      .sort({ updatedAt: -1 });
+      .sort({ updatedAt: -1 })
+      .lean();
 
     res.json({ projects });
   } catch (err) {
