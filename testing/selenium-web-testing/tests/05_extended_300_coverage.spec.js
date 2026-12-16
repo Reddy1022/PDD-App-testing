@@ -242,7 +242,7 @@ describe('Module 5: Extended 300-Case Selenium Coverage (SEL-171 .. SEL-300)', f
     });
 
     it(t271(277), async function () {
-      await page.jsClick('//button[contains(.,"Invite Link")]');
+      await page.jsClick('//button[@title="Invite Developer"]');
       await page.waitForText('Invite Developer to Room');
       expect(await page.getBodyText()).to.include(extRoomCode);
     });
@@ -414,10 +414,10 @@ describe('Module 5: Extended 300-Case Selenium Coverage (SEL-171 .. SEL-300)', f
         const msg = String(l.message || '');
         return (
           l.level?.name === 'SEVERE' &&
-          !/(400|401|403|404|409|503|favicon)/.test(msg)
+          /Uncaught\s+(TypeError|ReferenceError|SyntaxError|RangeError)/.test(msg)
         );
       });
-      expect(fatalJs.length).to.be.at.most(3);
+      expect(fatalJs.length, JSON.stringify(fatalJs.slice(0, 5))).to.equal(0);
     });
   });
 });
