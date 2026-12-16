@@ -17,6 +17,7 @@ describe('Mobile Suite 3: Android Hardware Back, Keyboard, Rotation, Network & B
     'TC-MOB-085': async () => {
       await basePage.switchToNative();
       await state.driver.back();
+      await state.driver.activateApp('com.codeconnect.app');
     },
     'TC-MOB-087': async () => {
       await basePage.switchToNative();
