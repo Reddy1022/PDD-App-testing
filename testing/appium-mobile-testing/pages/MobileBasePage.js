@@ -34,17 +34,24 @@ class MobileBasePage {
 
   async tapSelector(selector) {
     const el = await this.driver.$(selector);
-    await el.scrollIntoView().catch(() => {});
+    await el.scrollIntoView({ block: 'center' }).catch(() => {});
     await el.waitForDisplayed({ timeout: 10000 });
-    await el.click();
+    try {
+      await el.click();
+    } catch {
+      await this.driver.hideKeyboard().catch(() => {});
+      await el.scrollIntoView({ block: 'center' }).catch(() => {});
+      await this.driver.execute((node) => node.click(), el);
+    }
   }
 
   async typeSelector(selector, text) {
     const el = await this.driver.$(selector);
-    await el.scrollIntoView().catch(() => {});
+    await el.scrollIntoView({ block: 'center' }).catch(() => {});
     await el.waitForDisplayed({ timeout: 10000 });
     await el.clearValue();
     await el.setValue(text);
+    await this.driver.hideKeyboard().catch(() => {});
   }
 
   async waitForBodyText(fragment, timeout = 12000) {

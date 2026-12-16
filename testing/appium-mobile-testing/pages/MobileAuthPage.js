@@ -8,9 +8,29 @@ class MobileAuthPage extends MobileBasePage {
       '//button[contains(.,"Configure Backend Server URL") or contains(.,"Tap to configure URL")]'
     );
     await this.typeSelector('input[type="url"]', cleanUrl);
-    await this.tapSelector('//button[contains(.,"Test & Save")]');
-    await this.waitForBodyText('Connected to');
-    await this.tapSelector('//button[normalize-space()="Close"]');
+    // Ensure React controlled <input type="url"> reflects cleanUrl verbatim even if Chrome 109 partial-cleared default
+    const curVal = await (await this.driver.$('input[type="url"]')).getValue().catch(() => '');
+    if (curVal !== cleanUrl) {
+      await this.driver.execute((val) => {
+        const el = document.querySelector('input[type="url"]');
+        if (!el) return;
+        const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')?.set;
+        if (setter) setter.call(el, val);
+        else el.value = val;
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+        el.dispatchEvent(new Event('change', { bubbles: true }));
+      }, cleanUrl);
+    }
+    try {
+      await this.tapSelector('//button[contains(.,"Test & Save")]');
+      await this.waitForBodyText('Connected to', 20000);
+    } finally {
+      const closeBtns = await this.driver.$$('//button[normalize-space()="Close"]');
+      if (closeBtns.length > 0) {
+        await this.tapSelector('//button[normalize-space()="Close"]').catch(() => {});
+      }
+      await this.driver.hideKeyboard().catch(() => {});
+    }
   }
 
   async register({ name, email, password, confirmPassword }) {
