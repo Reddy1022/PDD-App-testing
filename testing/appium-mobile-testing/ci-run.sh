@@ -8,10 +8,9 @@ adb devices || true
 REPO_ROOT="$(pwd)"
 APPIUM_PID=""
 cleanup() {
-  if [ -n "$APPIUM_PID" ]; then
+  if [ -n "${APPIUM_PID:-}" ]; then
     kill "$APPIUM_PID" >/dev/null 2>&1 || true
   fi
-  pkill -f "appium" >/dev/null 2>&1 || true
 }
 trap cleanup EXIT
 
