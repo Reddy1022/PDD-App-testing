@@ -1,0 +1,13 @@
+{
+  "name": "codeconnect-load-tests",
+  "version": "1.0.0",
+  "description": "Baseline & Load Testing suite (100 concurrent virtual users x 1 minute) for CodeConnect API",
+  "main": "run-load-test.js",
+  "scripts": {
+    "test": "node run-load-test.js --vus 100 --duration 60",
+    "test:quick": "node run-load-test.js --vus 100 --duration 15"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0"
+  }
+}

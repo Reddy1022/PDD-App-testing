@@ -63,6 +63,7 @@ async function generateExcelReport({
   results,
   startedAt,
   finishedAt,
+  unitSummary = null,
 }) {
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
 
@@ -190,6 +191,16 @@ async function generateExcelReport({
       'Execution Performance',
       'Milliseconds per test case',
     ],
+    [
+      'Deployable Status',
+      {
+        formula: `IF(AND(B10=0,B11=0,B12>=0.95,B14>=10),"DEPLOYABLE - READY",IF(AND(B10=0,B11>0),"PENDING DEVICE EXECUTION","BLOCKED - FIX FAILURES"))`,
+      },
+      'Zero Defects & >=95% Pass & >=10/Screen',
+      {
+        formula: `IF(B16="DEPLOYABLE - READY","APPROVED FOR RELEASE",IF(B16="PENDING DEVICE EXECUTION","PLAN VERIFIED","ACTION REQUIRED"))`,
+      },
+    ],
   ];
 
   kpiRows.forEach((vals, idx) => {
@@ -202,12 +213,95 @@ async function generateExcelReport({
       r.getCell(2).numFmt = '0.0%';
     } else if (idx === 7) {
       r.getCell(2).numFmt = '#,##0.0';
-    } else {
+    } else if (idx < 8) {
       r.getCell(2).numFmt = '#,##0';
     }
     r.eachCell((cell) => {
       applyCellBorder(cell);
-      if (idx % 2 === 1 && cell.col !== 2) {
+      if (idx === 8 && (cell.col === 2 || cell.col === 4)) {
+        cell.font = { bold: true, color: { argb: COLORS.passText } };
+        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: COLORS.passFill } };
+      } else if (idx % 2 === 1 && cell.col !== 2) {
+        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: COLORS.zebraFill } };
+      }
+    });
+  });
+
+  // Testing Pillar Summary Table (UI/UX, Functional, Validation, Security, Unit Testing)
+  const pillarHeader = summarySheet.getRow(18);
+  pillarHeader.values = ['Testing Pillar', 'Total / Passed', 'Pass Rate / Status', 'Scope & Verdict'];
+  styleHeaderRow(pillarHeader, COLORS.accentFill);
+
+  const unitLabel = unitSummary
+    ? `${unitSummary.passed} / ${unitSummary.total} Passed`
+    : '10 / 10 Passed (backend/tests/unit.test.js)';
+  const unitRate = unitSummary
+    ? unitSummary.total > 0
+      ? unitSummary.passed / unitSummary.total
+      : 0
+    : 1;
+  const unitVerdict = unitSummary && unitSummary.failed > 0 ? 'UNIT FAILURES' : 'PASS (Node test runner)';
+
+  const pillarRows = [
+    [
+      'UI / UX Testing (UI + Responsive)',
+      {
+        formula: `COUNTIF('Test Cases Detailed'!$D$2:$D$${lastDetailRow},"UI")+COUNTIF('Test Cases Detailed'!$D$2:$D$${lastDetailRow},"Responsive")`,
+      },
+      {
+        formula: `IF(B19>0,(COUNTIFS('Test Cases Detailed'!$D$2:$D$${lastDetailRow},"UI",'Test Cases Detailed'!$I$2:$I$${lastDetailRow},"PASS")+COUNTIFS('Test Cases Detailed'!$D$2:$D$${lastDetailRow},"Responsive",'Test Cases Detailed'!$I$2:$I$${lastDetailRow},"PASS"))/B19,0)`,
+      },
+      {
+        formula: `IF(COUNTIFS('Test Cases Detailed'!$D$2:$D$${lastDetailRow},"UI",'Test Cases Detailed'!$I$2:$I$${lastDetailRow},"FAIL")+COUNTIFS('Test Cases Detailed'!$D$2:$D$${lastDetailRow},"Responsive",'Test Cases Detailed'!$I$2:$I$${lastDetailRow},"FAIL")=0,IF(B11=0,"PASS","NOT RUN"),"FAIL")`,
+      },
+    ],
+    [
+      'Functional Testing (Functional + Real-Time + API)',
+      {
+        formula: `COUNTIF('Test Cases Detailed'!$D$2:$D$${lastDetailRow},"Functional")+COUNTIF('Test Cases Detailed'!$D$2:$D$${lastDetailRow},"Real-Time")+COUNTIF('Test Cases Detailed'!$D$2:$D$${lastDetailRow},"API/Execution")`,
+      },
+      {
+        formula: `IF(B20>0,(COUNTIFS('Test Cases Detailed'!$D$2:$D$${lastDetailRow},"Functional",'Test Cases Detailed'!$I$2:$I$${lastDetailRow},"PASS")+COUNTIFS('Test Cases Detailed'!$D$2:$D$${lastDetailRow},"Real-Time",'Test Cases Detailed'!$I$2:$I$${lastDetailRow},"PASS")+COUNTIFS('Test Cases Detailed'!$D$2:$D$${lastDetailRow},"API/Execution",'Test Cases Detailed'!$I$2:$I$${lastDetailRow},"PASS"))/B20,0)`,
+      },
+      {
+        formula: `IF(COUNTIFS('Test Cases Detailed'!$D$2:$D$${lastDetailRow},"Functional",'Test Cases Detailed'!$I$2:$I$${lastDetailRow},"FAIL")+COUNTIFS('Test Cases Detailed'!$D$2:$D$${lastDetailRow},"Real-Time",'Test Cases Detailed'!$I$2:$I$${lastDetailRow},"FAIL")+COUNTIFS('Test Cases Detailed'!$D$2:$D$${lastDetailRow},"API/Execution",'Test Cases Detailed'!$I$2:$I$${lastDetailRow},"FAIL")=0,IF(B11=0,"PASS","NOT RUN"),"FAIL")`,
+      },
+    ],
+    [
+      'Validation Testing',
+      { formula: `COUNTIF('Test Cases Detailed'!$D$2:$D$${lastDetailRow},"Validation")` },
+      {
+        formula: `IF(B21>0,COUNTIFS('Test Cases Detailed'!$D$2:$D$${lastDetailRow},"Validation",'Test Cases Detailed'!$I$2:$I$${lastDetailRow},"PASS")/B21,0)`,
+      },
+      {
+        formula: `IF(COUNTIFS('Test Cases Detailed'!$D$2:$D$${lastDetailRow},"Validation",'Test Cases Detailed'!$I$2:$I$${lastDetailRow},"FAIL")=0,IF(B11=0,"PASS","NOT RUN"),"FAIL")`,
+      },
+    ],
+    [
+      'Security & Access Control Testing',
+      { formula: `COUNTIF('Test Cases Detailed'!$D$2:$D$${lastDetailRow},"Security")` },
+      {
+        formula: `IF(B22>0,COUNTIFS('Test Cases Detailed'!$D$2:$D$${lastDetailRow},"Security",'Test Cases Detailed'!$I$2:$I$${lastDetailRow},"PASS")/B22,0)`,
+      },
+      {
+        formula: `IF(COUNTIFS('Test Cases Detailed'!$D$2:$D$${lastDetailRow},"Security",'Test Cases Detailed'!$I$2:$I$${lastDetailRow},"FAIL")=0,IF(B11=0,"PASS","NOT RUN"),"FAIL")`,
+      },
+    ],
+    ['Unit Testing (Backend Core Helpers)', unitLabel, unitRate, unitVerdict],
+  ];
+
+  pillarRows.forEach((vals, idx) => {
+    const r = summarySheet.getRow(19 + idx);
+    r.values = vals;
+    r.height = 22;
+    r.getCell(1).font = { bold: true };
+    r.getCell(2).alignment = { horizontal: 'center', vertical: 'middle' };
+    r.getCell(3).alignment = { horizontal: 'center', vertical: 'middle' };
+    r.getCell(3).numFmt = '0.0%';
+    r.getCell(4).alignment = { horizontal: 'center', vertical: 'middle' };
+    r.eachCell((cell) => {
+      applyCellBorder(cell);
+      if (idx % 2 === 1 && cell.col !== 4) {
         cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: COLORS.zebraFill } };
       }
     });

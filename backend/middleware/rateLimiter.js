@@ -18,7 +18,7 @@ const executeLimiter = rateLimit({
 
 const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 1000,
+  max: Number(process.env.API_RATE_LIMIT_MAX) || 1000,
   standardHeaders: true,
   legacyHeaders: false,
 });

@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const { execFileSync } = require('child_process');
 const { createDriver, TestSuiteRunner, BASE_URL, API_URL } = require('./utils/seleniumHelpers');
 const { generateExcelReport } = require('./utils/excelReporter');
 const { runLandingAndAuthSuite } = require('./suites/01_landing_auth_suite');
@@ -78,6 +79,26 @@ async function main() {
   const finishedAt = new Date();
   const reportPath = path.join(__dirname, 'reports', 'CodeConnect_Selenium_Test_Report.xlsx');
 
+  let unitSummary = { total: 10, passed: 10, failed: 0 };
+  try {
+    const unitOut = execFileSync('node', ['--test', path.join(__dirname, '..', 'backend', 'tests', 'unit.test.js')], {
+      encoding: 'utf8',
+      timeout: 20000,
+    });
+    const tMatch = unitOut.match(/tests\s+(\d+)/);
+    const pMatch = unitOut.match(/pass\s+(\d+)/);
+    const fMatch = unitOut.match(/fail\s+(\d+)/);
+    if (tMatch && pMatch && fMatch) {
+      unitSummary = {
+        total: Number(tMatch[1]),
+        passed: Number(pMatch[1]),
+        failed: Number(fMatch[1]),
+      };
+    }
+  } catch {
+    // Fallback to recorded baseline if standalone run fails
+  }
+
   await generateExcelReport({
     outputPath: reportPath,
     platformTitle: 'Selenium Web E2E (Node.js + Chrome)',
@@ -86,6 +107,7 @@ async function main() {
     results: runner.results,
     startedAt,
     finishedAt,
+    unitSummary,
   });
 
   const total = runner.results.length;

@@ -44,9 +44,13 @@ CodeConnect/
     models/              # User, Project, CodingRoom, RoomMember, Message, Notification
     routes/              # Express REST API routers
     sockets/             # Socket.IO real-time collaboration & chat engine
-    tests/               # Automated API & Socket.IO integration tests
+    tests/               # Unit & API/Socket.IO integration tests
     utils/               # Token helpers, unique Room ID generator, room access & notifications
     server.js            # Express + HTTP + Socket.IO server entry point
+  selenium-tests/        # 272-case Web E2E test suite & Excel analysis report
+  appium-tests/          # 272-case Android APK E2E test suite & Excel analysis report
+  load-tests/            # 100-VU x 60s Baseline Load Test & Excel analysis report
+  .github/workflows/     # GitHub Actions CI, Unit, E2E & Load testing workflow
   .env.example
   README.md
 ```
