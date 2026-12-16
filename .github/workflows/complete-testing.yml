@@ -155,21 +155,24 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Configure Android SDK (Pre-installed Ubuntu Runner SDK)
+      - name: Free up disk space & configure Android SDK / AVD environment
         run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android/sdk/ndk /usr/share/swift /opt/hostedtoolcache/CodeQL || true
           SDK_DIR="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
-          echo "Using ANDROID_HOME=$SDK_DIR"
+          AVD_DIR="$HOME/.android/avd"
+          mkdir -p "$AVD_DIR"
+          echo "Using ANDROID_HOME=$SDK_DIR and ANDROID_AVD_HOME=$AVD_DIR"
           ls -la "$SDK_DIR"
           echo "ANDROID_HOME=$SDK_DIR" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$SDK_DIR" >> "$GITHUB_ENV"
+          echo "ANDROID_AVD_HOME=$AVD_DIR" >> "$GITHUB_ENV"
           echo "$SDK_DIR/platform-tools" >> "$GITHUB_PATH"
           echo "$SDK_DIR/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
           echo "$SDK_DIR/emulator" >> "$GITHUB_PATH"
           yes | "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
 
-      - name: Enable KVM hardware acceleration & AVD directory for Android Emulator
+      - name: Enable KVM hardware acceleration for Android Emulator
         run: |
-          mkdir -p ~/.android/avd
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
@@ -213,34 +216,7 @@ jobs:
           arch: x86_64
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
-          script: |
-            echo "Mobile application type: Hybrid Capacitor 6 Android APK (CodeConnect.apk / com.codeconnect.app)"
-            adb devices
-            nohup ./testing/appium-mobile-testing/node_modules/.bin/appium --allow-insecure chromedriver_autodownload > appium.log 2>&1 &
-            APPIUM_UP=0
-            for i in $(seq 1 20); do
-              if curl -fsS http://127.0.0.1:4723/status; then
-                echo "Appium 2 server online"
-                APPIUM_UP=1
-                break
-              fi
-              sleep 2
-            done
-            if [ "$APPIUM_UP" -ne 1 ]; then
-              ERR_MSG=$(tail -n 15 appium.log 2>/dev/null | tr '\n' ' ')
-              echo "::error::Appium failed to start: $ERR_MSG"
-              cat appium.log || true
-              exit 1
-            fi
-            cd testing/appium-mobile-testing
-            npm test > mocha-appium.log 2>&1 || {
-              cat mocha-appium.log || true
-              tail -n 100 ../../appium.log ../../backend-appium.log || true
-              SUMMARY=$(grep -E "failing|Error:|AssertionError|Timeout|SessionNotCreated|chromedriver" mocha-appium.log ../../appium.log | tail -n 15 | tr '\n' ' ')
-              echo "::error::Appium tests failed: $SUMMARY"
-              exit 1
-            }
-            cat mocha-appium.log
+          script: bash testing/appium-mobile-testing/ci-run.sh
 
       - name: Upload Appium Mochawesome reports, screenshots & logs
         if: always()
