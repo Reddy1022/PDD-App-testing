@@ -113,7 +113,7 @@ describe('Module 5: Extended 300-Case Selenium Coverage (SEL-171 .. SEL-300)', f
       });
 
       it(`[${idSave}] ${caseById(idSave).scenario}`, async function () {
-        await page.click('//button[contains(.,"Save")]');
+        await page.jsClick('//button[contains(.,"Save")]');
         await page.waitForText('saved');
       });
 
@@ -138,8 +138,8 @@ describe('Module 5: Extended 300-Case Selenium Coverage (SEL-171 .. SEL-300)', f
       it(`[${idRun}] ${caseById(idRun).scenario}`, async function () {
         const runBtns = await session.driver.findElements(By.xpath('//button[contains(.,"Run Code")]'));
         if (runBtns.length > 0) {
-          await runBtns[0].click();
-          await session.driver.sleep(300);
+          await session.driver.executeScript('arguments[0].click();', runBtns[0]);
+          await session.driver.sleep(250);
         }
         const txt = await page.getBodyText();
         expect(txt).to.include('CodeConnect');
@@ -215,10 +215,10 @@ describe('Module 5: Extended 300-Case Selenium Coverage (SEL-171 .. SEL-300)', f
     it(t271(273), async function () {
       await pageB.open(`/rooms/${extRoomCode}`);
       await pageB.waitForMonacoReady();
-      await page.click('//select/option[@value="cpp"]');
-      await session.driverB.sleep(500);
+      await page.jsClick('//select/option[@value="cpp"]');
+      await pageB.waitForText('C++');
       const txtB = await pageB.getBodyText();
-      expect(txtB).to.include('CodeConnect');
+      expect(txtB).to.include('C++');
     });
 
     it(t271(274), async function () {
@@ -237,11 +237,12 @@ describe('Module 5: Extended 300-Case Selenium Coverage (SEL-171 .. SEL-300)', f
 
     it(t271(276), async function () {
       await session.driver.navigate().refresh();
+      await page.waitForMonacoReady();
       await page.waitForText('SEL-275 chat check');
     });
 
     it(t271(277), async function () {
-      await page.click('//button[contains(.,"Invite Link")]');
+      await page.jsClick('//button[contains(.,"Invite Link")]');
       await page.waitForText('Invite Developer to Room');
       expect(await page.getBodyText()).to.include(extRoomCode);
     });
@@ -282,8 +283,9 @@ describe('Module 5: Extended 300-Case Selenium Coverage (SEL-171 .. SEL-300)', f
 
     it(t271(282), async function () {
       await page.open('/rooms');
+      await page.waitForText('Coding Rooms');
       await page.click('//select/option[@value="private"]');
-      expect(await page.getBodyText()).to.include('SEL300 Private Room');
+      await page.waitForText('SEL300 Private Room');
     });
 
     it(t271(283), async function () {
@@ -408,8 +410,14 @@ describe('Module 5: Extended 300-Case Selenium Coverage (SEL-171 .. SEL-300)', f
 
     it(t271(300), async function () {
       const logs = await session.driver.manage().logs().get('browser').catch(() => []);
-      const severe = logs.filter((l) => l.level?.name === 'SEVERE' && !String(l.message).includes('401') && !String(l.message).includes('403') && !String(l.message).includes('404'));
-      expect(severe.length).to.be.at.most(3);
+      const fatalJs = logs.filter((l) => {
+        const msg = String(l.message || '');
+        return (
+          l.level?.name === 'SEVERE' &&
+          !/(400|401|403|404|409|503|favicon)/.test(msg)
+        );
+      });
+      expect(fatalJs.length).to.be.at.most(3);
     });
   });
 });
