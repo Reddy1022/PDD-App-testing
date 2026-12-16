@@ -38,7 +38,7 @@ fi
 
 cd "$REPO_ROOT/testing/appium-mobile-testing" || exit 1
 set +e
-timeout 580s npm test > mocha-appium.log 2>&1
+timeout 600s npm test > mocha-appium.log 2>&1
 TEST_EXIT=$?
 set -e
 

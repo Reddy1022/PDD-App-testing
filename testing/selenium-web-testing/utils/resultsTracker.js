@@ -11,21 +11,31 @@ const state = {
   defectCounter: 0,
 };
 
+function recordLogLine(msg) {
+  fs.mkdirSync(REPORTS_DIR, { recursive: true });
+  fs.appendFileSync(
+    path.join(REPORTS_DIR, 'browser-execution.log'),
+    `[${new Date().toISOString()}] ${msg}\n`
+  );
+}
+
 function resetArtifacts() {
   fs.mkdirSync(REPORTS_DIR, { recursive: true });
   fs.mkdirSync(SCREENSHOTS_DIR, { recursive: true });
   state.startedAt = new Date().toISOString();
   state.results = [];
   state.defectCounter = 0;
+  fs.writeFileSync(path.join(REPORTS_DIR, 'browser-execution.log'), `Selenium Run Started: ${state.startedAt}\n`);
   fs.writeFileSync(RESULTS_FILE, JSON.stringify({ startedAt: state.startedAt, cases: [] }, null, 2));
 }
 
 async function recordMochaHookResult(currentTest, driver) {
   if (!currentTest) return;
-  const match = currentTest.title.match(/\[(TC-WEB-\d+)\]/);
+  const match = currentTest.title.match(/\[((?:TC-WEB|SEL)-\d+)\]/);
   if (!match) return;
 
-  const testCaseId = match[1];
+  const rawId = match[1];
+  const testCaseId = rawId.startsWith('TC-WEB-') ? rawId.replace('TC-WEB-', 'SEL-') : rawId;
   const passed = currentTest.state === 'passed';
   let screenshotPath = '';
 
@@ -68,6 +78,8 @@ async function recordMochaHookResult(currentTest, driver) {
   } else {
     state.results.push(entry);
   }
+
+  recordLogLine(`${testCaseId} | ${entry.status} | ${entry.durationMs}ms | ${currentTest.title}`);
 
   fs.writeFileSync(
     RESULTS_FILE,

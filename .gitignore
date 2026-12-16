@@ -29,6 +29,8 @@ appium-tests/reports/screenshots/
 
 # Logs & OS files
 *.log
+artifacts/
+.ci-artifacts/
 npm-debug.log*
 .DS_Store
 Thumbs.db

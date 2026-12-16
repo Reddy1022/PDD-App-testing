@@ -7,6 +7,7 @@ const cfg = require('../config/wdioCaps');
 const REPORTS_DIR = path.join(__dirname, '..', 'reports');
 const SCREENSHOTS_DIR = path.join(__dirname, '..', 'screenshots');
 const RESULTS_FILE = path.join(REPORTS_DIR, 'appium-results.json');
+const LOG_FILE = path.join(REPORTS_DIR, 'android-execution.log');
 
 const state = {
   driver: null,
@@ -36,6 +37,7 @@ function checkDeviceAndAppium() {
 async function initMobileSession() {
   fs.mkdirSync(REPORTS_DIR, { recursive: true });
   fs.mkdirSync(SCREENSHOTS_DIR, { recursive: true });
+  fs.writeFileSync(LOG_FILE, `Appium 300-Case Run Started: ${new Date().toISOString()}\n`);
   state.cases = [];
   state.defectCounter = 0;
 
@@ -82,6 +84,8 @@ function recordBlockedOrResult({ id, status, actual, errMessage, durationMs = 0 
   };
   if (idx >= 0) state.cases[idx] = entry;
   else state.cases.push(entry);
+
+  fs.appendFileSync(LOG_FILE, `[${entry.executedAt}] ${id} | ${status} | ${durationMs}ms\n`);
 
   fs.writeFileSync(
     RESULTS_FILE,

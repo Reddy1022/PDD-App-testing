@@ -1,0 +1,99 @@
+{
+  "generatedAt": "2026-12-16 17:52 UTC",
+  "totalCases": 1800,
+  "executedCases": 1285,
+  "passedCases": 1160,
+  "failedCases": 125,
+  "blockedCases": 515,
+  "excludedCases": 0,
+  "passPercentage": 90.27,
+  "coveragePct": 78.55,
+  "performance": {
+    "vus": 100,
+    "totalReqs": 1373,
+    "rps": 22.39,
+    "errPct": 0,
+    "avg": 3891.45,
+    "min": 20.4,
+    "med": 3955.57,
+    "max": 9752.1,
+    "p90": 6040.84,
+    "p95": 6513.04,
+    "p99": 7742.57
+  },
+  "categories": [
+    {
+      "name": "Selenium \u2014 Website Tests",
+      "sheet": "Selenium Summary",
+      "total": 300,
+      "executed": 85,
+      "passed": 59,
+      "failed": 26,
+      "blocked": 0,
+      "excluded": 0,
+      "notExecuted": 215,
+      "passPct": 69.41
+    },
+    {
+      "name": "Appium \u2014 Android Tests",
+      "sheet": "Appium Summary",
+      "total": 300,
+      "executed": 0,
+      "passed": 0,
+      "failed": 0,
+      "blocked": 105,
+      "excluded": 0,
+      "notExecuted": 195,
+      "passPct": 0.0
+    },
+    {
+      "name": "Unit Tests \u2014 API",
+      "sheet": "Unit_API Summary",
+      "total": 300,
+      "executed": 300,
+      "passed": 300,
+      "failed": 0,
+      "blocked": 0,
+      "excluded": 0,
+      "notExecuted": 0,
+      "passPct": 100.0
+    },
+    {
+      "name": "Validation Tests",
+      "sheet": "Validation Summary",
+      "total": 300,
+      "executed": 300,
+      "passed": 300,
+      "failed": 0,
+      "blocked": 0,
+      "excluded": 0,
+      "notExecuted": 0,
+      "passPct": 100.0
+    },
+    {
+      "name": "Deployment Status",
+      "sheet": "Deployment Summary",
+      "total": 300,
+      "executed": 300,
+      "passed": 300,
+      "failed": 0,
+      "blocked": 0,
+      "excluded": 0,
+      "notExecuted": 0,
+      "passPct": 100.0
+    },
+    {
+      "name": "Load Testing \u2014 Performance",
+      "sheet": "Performance Summary",
+      "total": 300,
+      "executed": 300,
+      "passed": 201,
+      "failed": 99,
+      "blocked": 0,
+      "excluded": 0,
+      "notExecuted": 0,
+      "passPct": 67.0
+    }
+  ],
+  "deploymentReadiness": "NOT DEPLOYMENT READY (CRITICAL FAILURES DETECTED)"
+}

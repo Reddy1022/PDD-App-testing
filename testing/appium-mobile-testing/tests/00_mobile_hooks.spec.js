@@ -16,9 +16,10 @@ before(async function () {
 afterEach(async function () {
   const test = this.currentTest;
   if (!test) return;
-  const match = test.title.match(/\[(TC-MOB-\d+)\]/);
+  const match = test.title.match(/\[((?:TC-MOB|APP)-\d+)\]/);
   if (!match) return;
-  const id = match[1];
+  const rawId = match[1];
+  const id = rawId.startsWith('TC-MOB-') ? rawId.replace('TC-MOB-', 'APP-') : rawId;
 
   if (test.state === 'pending') {
     recordBlockedOrResult({

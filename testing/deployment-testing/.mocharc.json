@@ -1,0 +1,14 @@
+{
+  "spec": ["tests/**/*.spec.js"],
+  "timeout": 45000,
+  "bail": false,
+  "reporter": "mochawesome",
+  "reporter-options": [
+    "reportDir=reports",
+    "reportFilename=deployment-smoke-report",
+    "overwrite=true",
+    "html=true",
+    "json=true",
+    "quiet=true"
+  ]
+}

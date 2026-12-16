@@ -1,0 +1,14 @@
+{
+  "name": "codeconnect-deployment-tests",
+  "version": "1.0.0",
+  "description": "CodeConnect 300-Case Build, Environment, Database, Security Config & Production Smoke Suite",
+  "scripts": {
+    "test": "mocha"
+  },
+  "dependencies": {
+    "chai": "^4.5.0",
+    "mocha": "^10.8.2",
+    "mochawesome": "^7.1.3",
+    "supertest": "^7.0.0"
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "generatedAt": "2026-12-16T17:31:30.030Z",
+  "screens": {
+    "/": {
+      "btnCount": 5,
+      "fsBody": 16,
+      "minBtnH": 36,
+      "rgb": [
+        6,
+        9,
+        19
+      ],
+      "textLen": 1696
+    },
+    "/register": {
+      "btnCount": 5,
+      "fsBody": 16,
+      "minBtnH": 16,
+      "rgb": [
+        6,
+        9,
+        19
+      ],
+      "textLen": 223
+    },
+    "/login": {
+      "btnCount": 6,
+      "fsBody": 16,
+      "minBtnH": 16,
+      "rgb": [
+        6,
+        9,
+        19
+      ],
+      "textLen": 183
+    },
+    "/forgot-password": {
+      "btnCount": 4,
+      "fsBody": 16,
+      "minBtnH": 16,
+      "rgb": [
+        6,
+        9,
+        19
+      ],
+      "textLen": 153
+    },
+    "/dashboard": {
+      "btnCount": 28,
+      "fsBody": 16,
+      "minBtnH": 16,
+      "rgb": [
+        6,
+        9,
+        19
+      ],
+      "textLen": 1540
+    },
+    "/projects": {
+      "btnCount": 11,
+      "fsBody": 16,
+      "minBtnH": 39,
+      "rgb": [
+        6,
+        9,
+        19
+      ],
+      "textLen": 366
+    },
+    "/projects/6b22cac417d109e314b079d7": {
+      "btnCount": 18,
+      "fsBody": 16,
+      "minBtnH": 28,
+      "rgb": [
+        6,
+        9,
+        19
+      ],
+      "textLen": 510
+    },
+    "/rooms": {
+      "btnCount": 14,
+      "fsBody": 16,
+      "minBtnH": 28,
+      "rgb": [
+        6,
+        9,
+        19
+      ],
+      "textLen": 409
+    },
+    "/rooms/CC-5DNE4E": {
+      "btnCount": 26,
+      "fsBody": 16,
+      "minBtnH": 22,
+      "rgb": [
+        6,
+        9,
+        19
+      ],
+      "textLen": 598
+    },
+    "/developers": {
+      "btnCount": 18,
+      "fsBody": 16,
+      "minBtnH": 24,
+      "rgb": [
+        6,
+        9,
+        19
+      ],
+      "textLen": 401
+    },
+    "/messages": {
+      "btnCount": 13,
+      "fsBody": 16,
+      "minBtnH": 30,
+      "rgb": [
+        6,
+        9,
+        19
+      ],
+      "textLen": 399
+    },
+    "/profile": {
+      "btnCount": 14,
+      "fsBody": 16,
+      "minBtnH": 14,
+      "rgb": [
+        6,
+        9,
+        19
+      ],
+      "textLen": 601
+    },
+    "/settings": {
+      "btnCount": 13,
+      "fsBody": 16,
+      "minBtnH": 39,
+      "rgb": [
+        6,
+        9,
+        19
+      ],
+      "textLen": 716
+    }
+  }
+}

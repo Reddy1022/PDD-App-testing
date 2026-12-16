@@ -1,5 +1,5 @@
 {
-  "spec": ["tests/**/*.spec.js"],
+  "spec": ["tests/api_300.spec.js"],
   "timeout": 30000,
   "reporter": "mochawesome",
   "reporter-options": [

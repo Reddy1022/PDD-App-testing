@@ -245,6 +245,7 @@ async function main() {
     };
 
     fs.writeFileSync(RESULTS_FILE, JSON.stringify(out, null, 2));
+    fs.writeFileSync(path.join(REPORTS_DIR, 'node-load-summary.json'), JSON.stringify(out, null, 2));
     console.log('\n================ PERFORMANCE TEST RESULTS ================');
     console.log(`Virtual Users        : ${out.virtualUsers} (Ramp-up: ${out.rampUpSeconds}s, Total: ${out.durationSeconds}s)`);
     console.log(`Total Requests       : ${out.totalRequests} (OK: ${out.successfulRequests}, Fail: ${out.failedRequests})`);

@@ -4,6 +4,7 @@
   "description": "CodeConnect Baseline & Load Testing (100 VUs, 1-Minute Gradual Ramp-Up, k6 + JMeter + Node Runner)",
   "scripts": {
     "test": "node run-performance-test.js --vus 100 --duration 60",
-    "test:k6": "k6 run k6-load-test.js"
+    "test:k6": "k6 run k6-load-test.js",
+    "test:eval": "node evaluate-perf-300.js"
   }
 }

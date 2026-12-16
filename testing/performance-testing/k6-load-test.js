@@ -1,5 +1,16 @@
 import http from 'k6/http';
 import { check, sleep } from 'k6';
+import { Trend } from 'k6/metrics';
+
+const loginTrend = new Trend('login_duration', true);
+const dashboardTrend = new Trend('dashboard_duration', true);
+const projectsTrend = new Trend('projects_duration', true);
+const projectsCreateTrend = new Trend('projects_create_duration', true);
+const roomsListTrend = new Trend('rooms_list_duration', true);
+const roomsJoinTrend = new Trend('rooms_join_duration', true);
+const messageSendTrend = new Trend('message_send_duration', true);
+const messageListTrend = new Trend('message_list_duration', true);
+const healthTrend = new Trend('health_duration', true);
 
 export const options = {
   vus: 100,
@@ -38,32 +49,55 @@ export function setup() {
 export default function (data) {
   const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${data.token}` };
 
-  // 1. Login API
-  check(
-    http.post(`${BASE}/auth/login`, JSON.stringify({ email: data.email, password: data.password }), {
-      headers: { 'Content-Type': 'application/json' },
-    }),
-    { 'login 200': (r) => r.status === 200 }
+  const rHealth = http.get(`${BASE}/health`);
+  healthTrend.add(rHealth.timings.duration);
+  check(rHealth, { 'health 200': (r) => r.status === 200 });
+
+  const rLogin = http.post(
+    `${BASE}/auth/login`,
+    JSON.stringify({ email: data.email, password: data.password }),
+    { headers: { 'Content-Type': 'application/json' } }
   );
+  loginTrend.add(rLogin.timings.duration);
+  check(rLogin, { 'login 200': (r) => r.status === 200 });
 
-  // 2. Dashboard API
-  check(http.get(`${BASE}/dashboard/stats`, { headers }), { 'dashboard 200': (r) => r.status === 200 });
+  const rDash = http.get(`${BASE}/dashboard/stats`, { headers });
+  dashboardTrend.add(rDash.timings.duration);
+  check(rDash, { 'dashboard 200': (r) => r.status === 200 });
 
-  // 3. Projects API (List + Create)
-  check(http.get(`${BASE}/projects`, { headers }), { 'projects list 200': (r) => r.status === 200 });
+  const rProj = http.get(`${BASE}/projects`, { headers });
+  projectsTrend.add(rProj.timings.duration);
+  check(rProj, { 'projects list 200': (r) => r.status === 200 });
 
-  // 4. Coding Rooms API (List + Join)
-  check(http.get(`${BASE}/rooms`, { headers }), { 'rooms list 200': (r) => r.status === 200 });
-  check(http.post(`${BASE}/rooms/join`, JSON.stringify({ roomId: data.roomId }), { headers }), {
-    'rooms join 200': (r) => r.status === 200,
-  });
+  if (__ITER % 4 === 0) {
+    const rCreate = http.post(
+      `${BASE}/projects`,
+      JSON.stringify({ name: `K6Proj_${__VU}_${__ITER}`, language: 'python', code: 'print(1)' }),
+      { headers }
+    );
+    projectsCreateTrend.add(rCreate.timings.duration);
+    check(rCreate, { 'project create 201': (r) => r.status === 201 });
+  }
 
-  // 5. Messaging API (Send + Retrieve)
-  check(
-    http.post(`${BASE}/messages`, JSON.stringify({ roomId: data.roomId, content: 'k6 ping' }), { headers }),
-    { 'message send 201': (r) => r.status === 201 }
+  const rRooms = http.get(`${BASE}/rooms`, { headers });
+  roomsListTrend.add(rRooms.timings.duration);
+  check(rRooms, { 'rooms list 200': (r) => r.status === 200 });
+
+  const rJoin = http.post(`${BASE}/rooms/join`, JSON.stringify({ roomId: data.roomId }), { headers });
+  roomsJoinTrend.add(rJoin.timings.duration);
+  check(rJoin, { 'rooms join 200': (r) => r.status === 200 });
+
+  const rMsgSend = http.post(
+    `${BASE}/messages`,
+    JSON.stringify({ roomId: data.roomId, content: 'k6 ping' }),
+    { headers }
   );
-  check(http.get(`${BASE}/messages/${data.roomId}`, { headers }), { 'message list 200': (r) => r.status === 200 });
+  messageSendTrend.add(rMsgSend.timings.duration);
+  check(rMsgSend, { 'message send 201': (r) => r.status === 201 });
+
+  const rMsgList = http.get(`${BASE}/messages/${data.roomId}`, { headers });
+  messageListTrend.add(rMsgList.timings.duration);
+  check(rMsgList, { 'message list 200': (r) => r.status === 200 });
 
   sleep(0.1);
 }

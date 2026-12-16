@@ -1,4 +1,4 @@
-name: Complete Testing, Security Audit & DevSecOps Pipeline
+name: CodeConnect Complete QA, Validation & Performance Testing Pipeline
 
 on:
   push:
@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       run_load_test:
-        description: 'Execute 100-VU x 60s K6 Baseline Load Testing job'
+        description: 'Execute 100-VU x 60s K6 Load Testing — Performance (300) job'
         required: false
         type: boolean
         default: true
@@ -21,53 +21,14 @@ permissions:
   contents: read
 
 concurrency:
-  group: complete-testing-${{ github.ref }}
+  group: codeconnect-qa-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  repository-inspection:
-    name: Repository Inspection
+  selenium-website:
+    name: Selenium — Website Tests (300)
     runs-on: ubuntu-latest
-    steps:
-      - name: Checkout CodeConnect repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js 20
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
-      - name: Inspect frontend, backend, database config & discovered screens
-        run: |
-          echo "=== Frontend Framework & Routes ==="
-          cat frontend/package.json
-          grep -n "<Route " frontend/src/App.jsx
-          echo "=== Backend Framework & Database Config ==="
-          cat backend/package.json
-          ls -la backend/models/ backend/routes/ backend/config/
-          cat frontend/capacitor.config.json
-          echo "=== Project Analysis Document ==="
-          head -n 40 testing/PROJECT_ANALYSIS_AND_SCREEN_INVENTORY.md
-
-      - name: Validate testing folder structure, dependencies & test catalog
-        run: |
-          test -d testing/selenium-web-testing/pages
-          test -d testing/selenium-web-testing/tests
-          test -d testing/appium-mobile-testing/pages
-          test -d testing/appium-mobile-testing/tests
-          test -d testing/unit-testing/tests
-          test -d testing/api-testing/tests
-          test -d testing/security-testing/tests
-          test -d testing/performance-testing
-          test -f testing/excel-report/generate_report.py
-          node testing/test-data/build_master_catalog.js
-          node -e "const pkg=['backend','frontend','testing/selenium-web-testing','testing/appium-mobile-testing','testing/unit-testing','testing/api-testing','testing/security-testing']; pkg.forEach(p=>{const j=require('./'+p+'/package.json'); console.log('Validated package:', p, Object.keys(j.scripts||{}));});"
-
-  selenium-web-e2e:
-    name: Selenium Web E2E Testing
-    runs-on: ubuntu-latest
-    needs:
-      - repository-inspection
+    timeout-minutes: 15
     services:
       mongodb:
         image: mongo:7
@@ -82,34 +43,41 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js 20
+      - name: Setup Node.js 20 & Python openpyxl
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
+      - name: Setup Python 3.12 & openpyxl
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
       - name: Configure Chrome & Selenium WebDriver
         uses: browser-actions/setup-chrome@v1
 
-      - name: Install application & Selenium E2E dependencies
+      - name: Install application & Selenium dependencies
         run: |
-          npm --prefix backend ci
-          npm --prefix frontend ci
-          npm --prefix testing/selenium-web-testing ci
+          pip install openpyxl
+          npm --prefix backend ci --no-audit --no-fund
+          npm --prefix frontend ci --no-audit --no-fund
+          npm --prefix testing/selenium-web-testing ci --no-audit --no-fund
+          node testing/test-data/build_1800_catalog.js
 
       - name: Start CodeConnect Backend & Frontend servers
         env:
           MONGODB_URI: mongodb://127.0.0.1:27017/codeconnect_selenium_ci
-          JWT_SECRET: ci_selenium_secret_2026
+          JWT_SECRET: ci_selenium_300_secret
           NODE_ENV: test
           DEV_RESET_PREVIEW: 'true'
-          API_RATE_LIMIT_MAX: '5000'
-          AUTH_RATE_LIMIT_MAX: '500'
+          API_RATE_LIMIT_MAX: '20000'
+          AUTH_RATE_LIMIT_MAX: '2000'
         run: |
           nohup node backend/server.js > backend-selenium.log 2>&1 &
           nohup npm --prefix frontend run dev -- --host 127.0.0.1 --port 5173 > frontend-selenium.log 2>&1 &
           for i in $(seq 1 30); do
             if curl -fsS http://127.0.0.1:5000/api/health && curl -fsS http://127.0.0.1:5173; then
-              echo "Frontend & Backend healthy"
+              echo "Backend & Frontend ready"
               exit 0
             fi
             sleep 2
@@ -118,28 +86,31 @@ jobs:
           cat frontend-selenium.log
           exit 1
 
-      - name: Run all Selenium Web E2E test cases (Auth, Dashboard, Projects, Rooms, Editor, Chat, Execution, Profile)
+      - name: Execute 300 Selenium Website E2E test cases (SEL-001..SEL-300)
         working-directory: testing/selenium-web-testing
         run: npm run test:headless
 
-      - name: Upload Selenium HTML reports, failure screenshots & logs
+      - name: Generate Selenium_Website_300_Test_Cases.xlsx & stage selenium-web-report
+        if: always()
+        run: |
+          python testing/excel-report/generate_all_reports.py --only selenium
+          mkdir -p artifacts/selenium-web-report/reports artifacts/selenium-web-report/screenshots
+          cp -f testing/excel-report/Selenium_Website_300_Test_Cases.xlsx artifacts/selenium-web-report/ || true
+          cp -rf testing/selenium-web-testing/reports/* artifacts/selenium-web-report/reports/ 2>/dev/null || true
+          cp -rf testing/selenium-web-testing/screenshots/* artifacts/selenium-web-report/screenshots/ 2>/dev/null || true
+          cp -f backend-selenium.log frontend-selenium.log artifacts/selenium-web-report/ 2>/dev/null || true
+
+      - name: Upload selenium-web-report artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: selenium-web-artifacts
-          if-no-files-found: warn
-          path: |
-            testing/selenium-web-testing/reports/
-            testing/selenium-web-testing/screenshots/
-            backend-selenium.log
-            frontend-selenium.log
+          name: selenium-web-report
+          path: artifacts/selenium-web-report/
 
-  appium-mobile-e2e:
-    name: Appium Mobile E2E Testing
+  appium-android:
+    name: Appium — Android Tests (300)
     runs-on: ubuntu-22.04
-    timeout-minutes: 18
-    needs:
-      - repository-inspection
+    timeout-minutes: 20
     services:
       mongodb:
         image: mongo:7
@@ -154,20 +125,23 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Setup Python 3.12 & openpyxl
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
       - name: Setup Java JDK 17
         uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Free up disk space & configure Android SDK / AVD environment
+      - name: Free disk space & configure Android SDK / AVD
         run: |
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android/sdk/ndk /usr/share/swift /opt/hostedtoolcache/CodeQL || true
           SDK_DIR="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
           AVD_DIR="$HOME/.android/avd"
           mkdir -p "$AVD_DIR"
-          echo "Using ANDROID_HOME=$SDK_DIR and ANDROID_AVD_HOME=$AVD_DIR"
-          ls -la "$SDK_DIR"
           echo "ANDROID_HOME=$SDK_DIR" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$SDK_DIR" >> "$GITHUB_ENV"
           echo "ANDROID_AVD_HOME=$AVD_DIR" >> "$GITHUB_ENV"
@@ -176,45 +150,42 @@ jobs:
           echo "$SDK_DIR/emulator" >> "$GITHUB_PATH"
           yes | "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
 
-      - name: Enable KVM hardware acceleration for Android Emulator
+      - name: Enable KVM hardware acceleration
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
-      - name: Install backend & Appium WebdriverIO dependencies
+      - name: Install backend, catalog, openpyxl & Appium dependencies
         run: |
+          pip install openpyxl
           npm --prefix backend ci --no-audit --no-fund
           npm --prefix testing/appium-mobile-testing ci --no-audit --no-fund
-
-      - name: Install Appium UiAutomator2 driver (Appium 2 compatible 4.2.9)
-        run: |
+          node testing/test-data/build_1800_catalog.js
           APPIUM_DIR="${{ runner.temp }}/appium-home"
           mkdir -p "$APPIUM_DIR"
           echo "APPIUM_HOME=$APPIUM_DIR" >> "$GITHUB_ENV"
           APPIUM_HOME="$APPIUM_DIR" ./testing/appium-mobile-testing/node_modules/.bin/appium driver install uiautomator2@4.2.9
-          APPIUM_HOME="$APPIUM_DIR" ./testing/appium-mobile-testing/node_modules/.bin/appium driver list --installed
 
       - name: Start CodeConnect Backend for Android Emulator (10.0.2.2:5000)
         env:
           MONGODB_URI: mongodb://127.0.0.1:27017/codeconnect_appium_ci
-          JWT_SECRET: ci_appium_secret_2026
+          JWT_SECRET: ci_appium_300_secret
           DEV_RESET_PREVIEW: 'true'
-          API_RATE_LIMIT_MAX: '5000'
-          AUTH_RATE_LIMIT_MAX: '500'
+          API_RATE_LIMIT_MAX: '20000'
+          AUTH_RATE_LIMIT_MAX: '2000'
         run: |
           nohup node backend/server.js > backend-appium.log 2>&1 &
           for i in $(seq 1 20); do
             if curl -fsS http://127.0.0.1:5000/api/health; then
-              echo "Backend ready for Emulator"
               exit 0
             fi
             sleep 2
           done
           exit 1
 
-      - name: Boot Android Emulator, start Appium Server & execute Mobile APK E2E tests
-        timeout-minutes: 15
+      - name: Boot Android Emulator & execute 300 Appium Android tests (APP-001..APP-300)
+        timeout-minutes: 16
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 33
@@ -224,24 +195,27 @@ jobs:
           disable-animations: true
           script: bash testing/appium-mobile-testing/ci-run.sh
 
-      - name: Upload Appium Mochawesome reports, screenshots & logs
+      - name: Generate Appium_Android_300_Test_Cases.xlsx & stage appium-android-report
+        if: always()
+        run: |
+          python testing/excel-report/generate_all_reports.py --only appium
+          mkdir -p artifacts/appium-android-report/reports artifacts/appium-android-report/screenshots
+          cp -f testing/excel-report/Appium_Android_300_Test_Cases.xlsx artifacts/appium-android-report/ || true
+          cp -rf testing/appium-mobile-testing/reports/* artifacts/appium-android-report/reports/ 2>/dev/null || true
+          cp -rf testing/appium-mobile-testing/screenshots/* artifacts/appium-android-report/screenshots/ 2>/dev/null || true
+          cp -f appium.log backend-appium.log testing/appium-mobile-testing/mocha-appium.log artifacts/appium-android-report/ 2>/dev/null || true
+
+      - name: Upload appium-android-report artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: appium-mobile-artifacts
-          if-no-files-found: warn
-          path: |
-            testing/appium-mobile-testing/reports/
-            testing/appium-mobile-testing/screenshots/
-            testing/appium-mobile-testing/mocha-appium.log
-            appium.log
-            backend-appium.log
+          name: appium-android-report
+          path: artifacts/appium-android-report/
 
-  backend-unit-api-security:
-    name: Backend, Unit, API & Security Audit
+  unit-api:
+    name: Unit Tests — API (300)
     runs-on: ubuntu-latest
-    needs:
-      - repository-inspection
+    timeout-minutes: 12
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -251,47 +225,52 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Install application, Unit, API & Security test dependencies
+      - name: Setup Python 3.12 & openpyxl
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install application, Vitest & Supertest API dependencies
         run: |
-          npm --prefix backend ci
-          npm --prefix frontend ci
-          npm --prefix testing/unit-testing ci
-          npm --prefix testing/api-testing ci
-          npm --prefix testing/security-testing ci
+          pip install openpyxl
+          npm --prefix backend ci --no-audit --no-fund
+          npm --prefix frontend ci --no-audit --no-fund
+          npm --prefix testing/unit-testing ci --no-audit --no-fund
+          npm --prefix testing/api-testing ci --no-audit --no-fund
+          node testing/test-data/build_1800_catalog.js
 
       - name: Run Backend Pure Unit Tests
         working-directory: backend
         run: npm run test:unit
 
-      - name: Run Frontend React Testing Library Unit Tests & Generate V8 Coverage Report
+      - name: Run Frontend React Testing Library Unit Tests & V8 Coverage
         working-directory: testing/unit-testing
         run: npm run test:coverage
 
-      - name: Run Supertest API & MongoDB Integration Tests
+      - name: Execute 300-Case Unit, REST API, Socket.IO & Security Suite (API-001..API-300)
         working-directory: testing/api-testing
         run: npm test
 
-      - name: Run Security Audit Suite (JWT, Authorization, Validation, XSS, NoSQLi, CORS, Rate Limit)
-        working-directory: testing/security-testing
-        run: npm test
+      - name: Generate Unit_API_300_Test_Cases.xlsx & stage unit-test-report
+        if: always()
+        run: |
+          python testing/excel-report/generate_all_reports.py --only unit_api
+          mkdir -p artifacts/unit-test-report/unit-reports artifacts/unit-test-report/api-reports
+          cp -f testing/excel-report/Unit_API_300_Test_Cases.xlsx artifacts/unit-test-report/ || true
+          cp -rf testing/unit-testing/reports/* artifacts/unit-test-report/unit-reports/ 2>/dev/null || true
+          cp -rf testing/api-testing/reports/* artifacts/unit-test-report/api-reports/ 2>/dev/null || true
 
-      - name: Upload Unit Coverage, API & Security Reports
+      - name: Upload unit-test-report artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: backend-unit-api-security-artifacts
-          if-no-files-found: warn
-          path: |
-            testing/unit-testing/reports/
-            testing/api-testing/reports/
-            testing/security-testing/reports/
+          name: unit-test-report
+          path: artifacts/unit-test-report/
 
-  k6-load-testing:
-    name: K6 Baseline Load Testing
+  validation-tests:
+    name: Validation Tests (300)
     runs-on: ubuntu-latest
-    needs:
-      - repository-inspection
-    if: github.event_name == 'push' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_load_test)
+    timeout-minutes: 15
     services:
       mongodb:
         image: mongo:7
@@ -311,25 +290,156 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Setup Python 3.12 & openpyxl
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Configure Chrome for Validation Suite
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Install application & Validation suite dependencies
+        run: |
+          pip install openpyxl
+          npm --prefix backend ci --no-audit --no-fund
+          npm --prefix frontend ci --no-audit --no-fund
+          npm --prefix testing/validation-testing ci --no-audit --no-fund
+          node testing/test-data/build_1800_catalog.js
+
+      - name: Start CodeConnect Backend & Frontend servers
+        env:
+          MONGODB_URI: mongodb://127.0.0.1:27017/codeconnect_validation_ci
+          JWT_SECRET: ci_validation_300_secret
+          NODE_ENV: test
+          API_RATE_LIMIT_MAX: '20000'
+          AUTH_RATE_LIMIT_MAX: '2000'
+        run: |
+          nohup node backend/server.js > backend-validation.log 2>&1 &
+          nohup npm --prefix frontend run dev -- --host 127.0.0.1 --port 5173 > frontend-validation.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:5000/api/health && curl -fsS http://127.0.0.1:5173; then
+              exit 0
+            fi
+            sleep 2
+          done
+          exit 1
+
+      - name: Execute 300 UI/UX, Form, Responsive & Accessibility Validation Cases (VAL-001..VAL-300)
+        working-directory: testing/validation-testing
+        run: npm run test:headless
+
+      - name: Generate Validation_300_Test_Cases.xlsx & stage validation-test-report
+        if: always()
+        run: |
+          python testing/excel-report/generate_all_reports.py --only validation
+          mkdir -p artifacts/validation-test-report/reports
+          cp -f testing/excel-report/Validation_300_Test_Cases.xlsx artifacts/validation-test-report/ || true
+          cp -rf testing/validation-testing/reports/* artifacts/validation-test-report/reports/ 2>/dev/null || true
+          cp -f backend-validation.log frontend-validation.log artifacts/validation-test-report/ 2>/dev/null || true
+
+      - name: Upload validation-test-report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: validation-test-report
+          path: artifacts/validation-test-report/
+
+  deployment-status:
+    name: Deployment Status (300)
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Python 3.12 & openpyxl
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies & build Vite production bundle
+        run: |
+          pip install openpyxl
+          npm --prefix backend ci --no-audit --no-fund
+          npm --prefix frontend ci --no-audit --no-fund
+          npm --prefix frontend run build
+          npm --prefix testing/deployment-testing ci --no-audit --no-fund
+          node testing/test-data/build_1800_catalog.js
+
+      - name: Execute 300 Deployment, Environment, Bundle, DB & Smoke Tests (DEP-001..DEP-300)
+        working-directory: testing/deployment-testing
+        run: npm test
+
+      - name: Generate Deployment_300_Test_Cases.xlsx & stage deployment-test-report
+        if: always()
+        run: |
+          python testing/excel-report/generate_all_reports.py --only deployment
+          mkdir -p artifacts/deployment-test-report/reports
+          cp -f testing/excel-report/Deployment_300_Test_Cases.xlsx artifacts/deployment-test-report/ || true
+          cp -rf testing/deployment-testing/reports/* artifacts/deployment-test-report/reports/ 2>/dev/null || true
+
+      - name: Upload deployment-test-report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deployment-test-report
+          path: artifacts/deployment-test-report/
+
+  load-performance:
+    name: Load Testing — Performance (300)
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    if: github.event_name != 'pull_request' || github.event_inputs.run_load_test == 'true'
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd="mongosh --eval 'db.runCommand({ ping: 1 })'"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Python 3.12 & openpyxl
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
       - name: Install k6 CLI
         uses: grafana/setup-k6-action@v1
 
-      - name: Install backend dependencies
-        working-directory: backend
-        run: npm ci
+      - name: Install backend & catalog dependencies
+        run: |
+          pip install openpyxl
+          npm --prefix backend ci --no-audit --no-fund
+          npm --prefix frontend ci --no-audit --no-fund
+          node testing/test-data/build_1800_catalog.js
 
-      - name: Start isolated CodeConnect benchmark server & test database
+      - name: Start isolated CodeConnect benchmark server
         env:
           MONGODB_URI: mongodb://127.0.0.1:27017/codeconnect_k6_ci
-          JWT_SECRET: ci_k6_secret_2026
+          JWT_SECRET: ci_k6_300_secret
           NODE_ENV: test
-          API_RATE_LIMIT_MAX: '1000000'
-          AUTH_RATE_LIMIT_MAX: '1000000'
+          API_RATE_LIMIT_MAX: '2000000'
+          AUTH_RATE_LIMIT_MAX: '2000000'
         run: |
           nohup node backend/server.js > k6-backend.log 2>&1 &
           for i in $(seq 1 25); do
             if curl -fsS http://127.0.0.1:5000/api/health; then
-              echo "Benchmark backend ready"
               exit 0
             fi
             sleep 2
@@ -337,7 +447,7 @@ jobs:
           cat k6-backend.log
           exit 1
 
-      - name: Execute k6 load test (100 VUs x 60s across Login, Dashboard, Projects, Rooms & Messaging)
+      - name: Execute K6 100-VU x 60s baseline load test & evaluate 300 PERF cases (PERF-001..PERF-300)
         working-directory: testing/performance-testing
         env:
           API_URL: http://127.0.0.1:5000/api
@@ -345,190 +455,163 @@ jobs:
         run: |
           mkdir -p reports
           npm run test:k6
+          npm run test:eval
 
-      - name: Upload K6 Performance Results & Logs
+      - name: Generate Performance_300_Test_Cases.xlsx & stage load-test-report
+        if: always()
+        run: |
+          python testing/excel-report/generate_all_reports.py --only performance
+          mkdir -p artifacts/load-test-report/reports
+          cp -f testing/excel-report/Performance_300_Test_Cases.xlsx artifacts/load-test-report/ || true
+          cp -rf testing/performance-testing/reports/* artifacts/load-test-report/reports/ 2>/dev/null || true
+          cp -f k6-backend.log artifacts/load-test-report/ 2>/dev/null || true
+
+      - name: Upload load-test-report artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: k6-load-testing-artifacts
-          if-no-files-found: warn
-          path: |
-            testing/performance-testing/reports/
-            k6-backend.log
+          name: load-test-report
+          path: artifacts/load-test-report/
 
-  collect-all-reports:
-    name: Collect All Testing Reports
+  compile-master-report:
+    name: Compile Master Report & Deploy
     runs-on: ubuntu-latest
     needs:
-      - repository-inspection
-      - selenium-web-e2e
-      - appium-mobile-e2e
-      - backend-unit-api-security
-      - k6-load-testing
+      - selenium-website
+      - appium-android
+      - unit-api
+      - validation-tests
+      - deployment-status
+      - load-performance
     if: always()
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
 
       - name: Setup Python 3.12 & openpyxl
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      - name: Install Python openpyxl
-        run: python -m pip install openpyxl
+      - name: Build 1,800-case catalog & install openpyxl
+        run: |
+          pip install openpyxl
+          node testing/test-data/build_1800_catalog.js
 
-      - name: Download all job artifacts
+      - name: Download all 6 category report artifacts
         uses: actions/download-artifact@v4
         continue-on-error: true
         with:
           path: .ci-artifacts
 
-      - name: Stage downloaded JSON & HTML reports into testing/*/reports/
+      - name: Stage category JSON, coverage & K6 telemetry into testing/*/reports/
         run: |
           python - << 'EOF'
           import shutil
           from pathlib import Path
 
-          testing_suites = {
-              'selenium-web-testing',
-              'appium-mobile-testing',
-              'unit-testing',
-              'api-testing',
-              'security-testing',
-              'performance-testing',
-              'excel-report',
+          root = Path('.ci-artifacts')
+          routes = {
+              'selenium-results.json': Path('testing/selenium-web-testing/reports/selenium-results.json'),
+              'appium-results.json': Path('testing/appium-mobile-testing/reports/appium-results.json'),
+              'api-results.json': Path('testing/api-testing/reports/api-results.json'),
+              'unit-results.json': Path('testing/unit-testing/reports/unit-results.json'),
+              'coverage-summary.json': Path('testing/unit-testing/reports/coverage/coverage-summary.json'),
+              'validation-results.json': Path('testing/validation-testing/reports/validation-results.json'),
+              'deployment-results.json': Path('testing/deployment-testing/reports/deployment-results.json'),
+              'performance-results.json': Path('testing/performance-testing/reports/performance-results.json'),
+              'k6-summary.json': Path('testing/performance-testing/reports/k6-summary.json'),
           }
-          art_root = Path('.ci-artifacts')
-          if art_root.exists():
-              for src in art_root.rglob('*'):
-                  if not src.is_file():
-                      continue
-                  rel = src.relative_to(art_root)
-                  parts = rel.parts
-                  # Strip artifact wrapper directory name and restore testing/ prefix if upload-artifact trimmed it
-                  sub_parts = parts[1:] if len(parts) > 1 else parts
-                  if sub_parts and sub_parts[0] == 'testing':
-                      dst = Path(*sub_parts)
-                  elif sub_parts and sub_parts[0] in testing_suites:
-                      dst = Path('testing', *sub_parts)
-                  else:
-                      continue
-                  dst.parent.mkdir(parents=True, exist_ok=True)
-                  shutil.copy2(src, dst)
+          if root.exists():
+              for src in root.rglob('*.json'):
+                  if src.name in routes:
+                      dst = routes[src.name]
+                      dst.parent.mkdir(parents=True, exist_ok=True)
+                      shutil.copy2(src, dst)
           EOF
 
-      - name: Generate complete 12-sheet CodeConnect_Complete_Test_Report.xlsx from actual execution results
-        run: |
-          cd testing/excel-report
-          python generate_report.py
+      - name: Generate CodeConnect_Master_Test_Report.xlsx (1800 cases) & GitHub Pages HTML Dashboard
+        run: python testing/excel-report/generate_all_reports.py
 
-      - name: Upload consolidated Excel workbook, HTML reports, coverage, screenshots & logs
+      - name: Stage full-e2e-report bundle
+        run: |
+          mkdir -p artifacts/full-e2e-report
+          cp -f testing/excel-report/*.xlsx testing/excel-report/master-summary.json artifacts/full-e2e-report/
+
+      - name: Upload full-e2e-report artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: codeconnect-complete-test-reports-bundle
-          path: |
-            testing/excel-report/CodeConnect_Complete_Test_Report.xlsx
-            testing/excel-report/report-summary.json
-            testing/selenium-web-testing/reports/
-            testing/selenium-web-testing/screenshots/
-            testing/appium-mobile-testing/reports/
-            testing/appium-mobile-testing/screenshots/
-            testing/unit-testing/reports/
-            testing/api-testing/reports/
-            testing/security-testing/reports/
-            testing/performance-testing/reports/
+          name: full-e2e-report
+          path: artifacts/full-e2e-report/
 
-  publish-github-summary:
-    name: Publish GitHub Actions Summary
-    runs-on: ubuntu-latest
-    needs:
-      - repository-inspection
-      - selenium-web-e2e
-      - appium-mobile-e2e
-      - backend-unit-api-security
-      - k6-load-testing
-      - collect-all-reports
-    if: always()
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Download consolidated report summary
-        uses: actions/download-artifact@v4
-        continue-on-error: true
+      - name: Upload github-pages artifact
+        if: always()
+        uses: actions/upload-artifact@v4
         with:
-          name: codeconnect-complete-test-reports-bundle
-          path: .summary-bundle
+          name: github-pages
+          path: testing/github-pages/
 
-      - name: Write CodeConnect Complete QA, Security & Load Testing Summary
+      - name: Publish CodeConnect Complete QA, Validation & Performance Summary
         env:
-          JOB_INSPECT: ${{ needs.repository-inspection.result }}
-          JOB_SELENIUM: ${{ needs.selenium-web-e2e.result }}
-          JOB_APPIUM: ${{ needs.appium-mobile-e2e.result }}
-          JOB_BACKEND: ${{ needs.backend-unit-api-security.result }}
-          JOB_K6: ${{ needs.k6-load-testing.result }}
-          JOB_COLLECT: ${{ needs.collect-all-reports.result }}
+          J_SEL: ${{ needs.selenium-website.result }}
+          J_APP: ${{ needs.appium-android.result }}
+          J_API: ${{ needs.unit-api.result }}
+          J_VAL: ${{ needs.validation-tests.result }}
+          J_DEP: ${{ needs.deployment-status.result }}
+          J_PERF: ${{ needs.load-performance.result }}
         run: |
           python - << 'EOF'
           import json, os
           from pathlib import Path
 
-          bundle_root = Path('.summary-bundle')
-          found = list(bundle_root.rglob('report-summary.json')) if bundle_root.exists() else []
-          summary_path = found[0] if found else Path('testing/excel-report/report-summary.json')
-          data = json.loads(summary_path.read_text(encoding='utf-8')) if summary_path.exists() else {}
-
-          inspect_r = os.environ['JOB_INSPECT']
-          sel_r = os.environ['JOB_SELENIUM']
-          app_r = os.environ['JOB_APPIUM']
-          bak_r = os.environ['JOB_BACKEND']
-          k6_r = os.environ['JOB_K6']
-          col_r = os.environ['JOB_COLLECT']
-
-          critical_fail = any(s in ('failure', 'cancelled', 'timed_out') for s in (inspect_r, sel_r, bak_r))
-          mobile_blocked = data.get('blockedTests', 0) > 0 or app_r != 'success'
-          overall = (
-              'DEPLOYABLE'
-              if (not critical_fail and not mobile_blocked and data.get('failedTests', 0) == 0)
-              else ('FAILURES DETECTED - NOT DEPLOYMENT READY' if critical_fail or data.get('failedTests', 0) > 0 else 'CONDITIONAL / NOT DEPLOYMENT READY (MOBILE TESTING BLOCKED OR SKIPPED)')
-          )
-
+          s = json.loads(Path('testing/excel-report/master-summary.json').read_text(encoding='utf-8'))
+          p = s.get('performance', {})
           lines = [
-              '# CodeConnect Complete QA, Security & Load Testing Summary',
+              '# CodeConnect Complete QA, Validation & Performance Summary',
               '',
-              f'**Overall Result:** `{overall}`',
+              f"**Deployment Readiness:** `{s.get('deploymentReadiness')}`",
               '',
-              '## Pipeline Job Execution Graph Status',
-              '| Pipeline Job | GitHub Actions Status |',
-              '|---|---|',
-              f'| 1. Repository Inspection | `{inspect_r}` |',
-              f'| 2. Selenium Web E2E Testing | `{sel_r}` |',
-              f'| 3. Appium Mobile E2E Testing | `{app_r}` |',
-              f'| 4. Backend, Unit, API & Security Audit | `{bak_r}` |',
-              f'| 5. K6 Baseline Load Testing | `{k6_r}` |',
-              f'| 6. Collect All Testing Reports | `{col_r}` |',
-              '',
-              '## Quality & Execution Metrics',
+              '## 1,800 Test Case Execution Summary (6 Categories × 300 Cases)',
               '| Metric | Value |',
               '|---|---|',
-              f"| Total Test Cases | {data.get('totalCases', 275)} |",
-              f"| Executed Tests | {data.get('executedTests', 0)} |",
-              f"| Passed Tests | {data.get('passedTests', 0)} |",
-              f"| Failed Tests | {data.get('failedTests', 0)} |",
-              f"| Blocked Tests | {data.get('blockedTests', 0)} |",
-              f"| Skipped Tests | {data.get('skippedTests', 0)} |",
-              f"| Selenium Status | {data.get('seleniumStatus', sel_r)} |",
-              f"| Appium Status | {data.get('appiumStatus', app_r)} |",
-              f"| Unit Testing Status | {data.get('unitStatus', bak_r)} |",
-              f"| API Testing Status | {data.get('apiStatus', bak_r)} |",
-              f"| Security Testing Status | {data.get('securityStatus', bak_r)} |",
-              f"| Performance Testing Status | {data.get('performanceStatus', k6_r)} |",
-              f"| Average Response Time | {data.get('avgResponseMs', 0)} ms |",
-              f"| Requests Per Second (RPS) | {data.get('rps', 0)} req/sec |",
-              f"| Deployment Readiness | **{overall}** |",
+              '| Selenium — Website Tests | 300 cases |',
+              '| Appium — Android Tests | 300 cases |',
+              '| Unit Tests — API | 300 cases |',
+              '| Validation Tests | 300 cases |',
+              '| Deployment Status | 300 cases |',
+              '| Load Testing — Performance | 300 cases |',
+              f"| **Total Inventory** | **{s.get('totalCases', 1800)} cases** |",
+              f"| Executed Cases | {s.get('executedCases', 0)} |",
+              f"| Passed Cases | {s.get('passedCases', 0)} |",
+              f"| Failed Cases | {s.get('failedCases', 0)} |",
+              f"| Blocked / Pending Cases | {s.get('blockedCases', 0)} |",
+              f"| Excluded Cases | {s.get('excludedCases', 0)} |",
+              f"| Actual Pass Percentage | **{s.get('passPercentage', 0)}%** |",
+              f"| Vitest Statement Coverage | {s.get('coveragePct', 0)}% |",
+              f"| K6 Throughput (100 VUs x 60s) | {p.get('rps', 0)} req/sec ({p.get('totalReqs', 0)} total reqs) |",
+              f"| K6 Latency Avg / Med / P95 / P99 | {p.get('avg', 0)} ms / {p.get('med', 0)} ms / {p.get('p95', 0)} ms / {p.get('p99', 0)} ms |",
+              f"| K6 Error Rate | {p.get('errPct', 0)}% |",
+              '',
+              '## Category & Job Breakdown',
+              '| Job / Category | CI Job Result | Inventory | Passed | Failed | Blocked | Pass % |',
+              '|---|---|---|---|---|---|---|',
           ]
+          job_map = {
+              'Selenium — Website Tests': os.environ['J_SEL'],
+              'Appium — Android Tests': os.environ['J_APP'],
+              'Unit Tests — API': os.environ['J_API'],
+              'Validation Tests': os.environ['J_VAL'],
+              'Deployment Status': os.environ['J_DEP'],
+              'Load Testing — Performance': os.environ['J_PERF'],
+          }
+          for c in s.get('categories', []):
+              lines.append(f"| {c['name']} | `{job_map.get(c['name'], '-')}` | {c['total']} | {c['passed']} | {c['failed']} | {c['blocked'] + c['notExecuted']} | {c['passPct']}% |")
 
           out_file = os.environ.get('GITHUB_STEP_SUMMARY')
           if out_file:
