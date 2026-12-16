@@ -464,12 +464,16 @@ jobs:
           REPORT_DIR: reports
         run: |
           mkdir -p reports
+          set +e
           npm run test:k6
+          K6_EXIT=$?
           npm run test:eval
-          SUMMARY=$(node -e "const r=require('./reports/performance-results.json'); console.log('passed='+r.passed+'/'+r.total+' failed='+r.failed+' rps='+r.rps+' avg='+r.latencyMs.avg+'ms p95='+r.latencyMs.p95+'ms err='+r.errorRatePct+'%');")
-          echo "Performance Summary: $SUMMARY"
-          if [ "$(node -e "console.log(require('./reports/performance-results.json').failed)")" -gt 0 ]; then
-            echo "::error::Performance SLA breaches remain: $SUMMARY"
+          EVAL_EXIT=$?
+          set -e
+          SUMMARY=$(node -e "const r=require('./reports/performance-results.json'); const fails=r.cases.filter(c=>c.status==='FAIL').slice(0,5).map(c=>c.testCaseId+':'+c.actualResult); console.log('k6Exit=$K6_EXIT passed='+r.passed+'/'+r.total+' failed='+r.failed+' rps='+r.rps+' totalReqs='+r.totalRequests+' avg='+r.latencyMs.avg+'ms p95='+r.latencyMs.p95+'ms err='+r.errorRatePct+'% fails='+JSON.stringify(fails));" 2>/dev/null || echo "k6Exit=$K6_EXIT evalExit=$EVAL_EXIT")
+          echo "::notice::$SUMMARY"
+          if [ "$K6_EXIT" -ne 0 ] || [ "$EVAL_EXIT" -ne 0 ] || [ "$(node -e "console.log(require('./reports/performance-results.json').failed)")" -gt 0 ]; then
+            echo "::error::$SUMMARY"
             exit 1
           fi
 

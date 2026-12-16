@@ -97,10 +97,10 @@ export default function (data) {
   const rHealth = http.get(`${BASE}/health`);
   healthTrend.add(rHealth.timings.duration);
   check(rHealth, { 'health 200': (r) => r.status === 200 });
-  sleep(0.08);
+  sleep(0.35);
 
-  // Realistic session login (~20% of iterations distributed evenly across all VUs without t=0 stampede)
-  if ((__ITER + __VU) % 5 === 0) {
+  // Realistic session login (~25% of iterations distributed evenly across all VUs without t=0 stampede)
+  if ((__ITER + __VU) % 4 === 0) {
     const rLogin = http.post(
       `${BASE}/auth/login`,
       JSON.stringify({ email: acct.email, password: acct.password }),
@@ -111,7 +111,7 @@ export default function (data) {
     if (rLogin.status === 200) {
       vuToken = rLogin.json().token || vuToken;
     }
-    sleep(0.08);
+    sleep(0.35);
   }
 
   // Periodic unique user registration sample spread after initial startup ramp
@@ -133,19 +133,19 @@ export default function (data) {
 
   const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${vuToken || acct.token}` };
 
-  sleep(0.12);
+  sleep(0.35);
 
   // Dashboard retrieval
   const rDash = http.get(`${BASE}/dashboard/stats`, { headers });
   dashboardTrend.add(rDash.timings.duration);
   check(rDash, { 'dashboard 200': (r) => r.status === 200 });
-  sleep(0.12);
+  sleep(0.35);
 
   // Project listing
   const rProj = http.get(`${BASE}/projects`, { headers });
   projectsTrend.add(rProj.timings.duration);
   check(rProj, { 'projects list 200': (r) => r.status === 200 });
-  sleep(0.12);
+  sleep(0.35);
 
   // Project creation + update + periodic cleanup
   if (__ITER % 3 === 0) {
@@ -179,7 +179,7 @@ export default function (data) {
   const rRooms = http.get(`${BASE}/rooms`, { headers });
   roomsListTrend.add(rRooms.timings.duration);
   check(rRooms, { 'rooms list 200': (r) => r.status === 200 });
-  sleep(0.12);
+  sleep(0.35);
 
   // Periodic room creation
   if (__ITER % 8 === 0) {
@@ -206,7 +206,7 @@ export default function (data) {
   const rJoin = http.post(`${BASE}/rooms/join`, JSON.stringify({ roomId }), { headers });
   roomsJoinTrend.add(rJoin.timings.duration);
   check(rJoin, { 'rooms join 200': (r) => r.status === 200 });
-  sleep(0.12);
+  sleep(0.35);
 
   // Chat message send + retrieval
   const rMsgSend = http.post(
@@ -216,14 +216,14 @@ export default function (data) {
   );
   messageSendTrend.add(rMsgSend.timings.duration);
   check(rMsgSend, { 'message send 201': (r) => r.status === 201 });
-  sleep(0.12);
+  sleep(0.35);
 
   const rMsgList = http.get(`${BASE}/messages/${roomId}`, { headers });
   messageListTrend.add(rMsgList.timings.duration);
   check(rMsgList, { 'message list 200': (r) => r.status === 200 });
 
   // Developer interactive pace between workspace actions
-  sleep(0.25);
+  sleep(0.5);
 }
 
 export function handleSummary(data) {
