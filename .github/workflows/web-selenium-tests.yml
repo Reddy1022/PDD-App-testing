@@ -1,0 +1,54 @@
+name: Web Selenium E2E Tests
+
+on:
+  push:
+    branches: [main, development]
+  pull_request:
+    branches: [main, development]
+
+jobs:
+  selenium-web-e2e:
+    runs-on: ubuntu-latest
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: browser-actions/setup-chrome@v1
+      - name: Install application and Selenium dependencies
+        run: |
+          cd backend && npm ci && cd ..
+          cd frontend && npm ci && cd ..
+          cd testing/selenium-web-testing && npm ci && cd ../..
+      - name: Start CodeConnect servers
+        env:
+          MONGODB_URI: mongodb://127.0.0.1:27017/codeconnect_ci
+          JWT_SECRET: ci_selenium_secret_2026
+          DEV_RESET_PREVIEW: 'true'
+        run: |
+          nohup node backend/server.js > backend.log 2>&1 &
+          nohup npm --prefix frontend run dev -- --host 127.0.0.1 --port 5173 > frontend.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:5000/api/health && curl -fsS http://127.0.0.1:5173; then
+              break
+            fi
+            sleep 2
+          done
+      - name: Run Selenium Mocha POM Suite (170 Cases)
+        working-directory: testing/selenium-web-testing
+        run: npm run test:headless
+      - name: Upload Mochawesome HTML, Screenshots & Logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selenium-web-artifacts
+          path: |
+            testing/selenium-web-testing/reports/
+            testing/selenium-web-testing/screenshots/
+            backend.log
+            frontend.log

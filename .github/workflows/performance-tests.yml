@@ -1,0 +1,27 @@
+name: Performance & Load Testing (100 VUs x 1 Min)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 2 * * 0'
+
+jobs:
+  baseline-load-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm ci
+      - name: Execute 100-VU Gradual Ramp-Up 60s Load Test
+        working-directory: testing/performance-testing
+        run: npm test
+      - name: Upload Performance JSON Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: performance-load-results
+          path: testing/performance-testing/reports/

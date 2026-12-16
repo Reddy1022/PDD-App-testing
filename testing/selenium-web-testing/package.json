@@ -1,0 +1,16 @@
+{
+  "name": "codeconnect-selenium-pom-suite",
+  "version": "1.0.0",
+  "description": "CodeConnect Selenium WebDriver + Mocha + Chai + Page Object Model + Mochawesome E2E Suite (170 Cases)",
+  "scripts": {
+    "test": "mocha",
+    "test:headless": "cross-env HEADLESS=true mocha"
+  },
+  "dependencies": {
+    "chai": "^4.5.0",
+    "cross-env": "^7.0.3",
+    "mocha": "^10.8.2",
+    "mochawesome": "^7.1.3",
+    "selenium-webdriver": "^4.27.0"
+  }
+}

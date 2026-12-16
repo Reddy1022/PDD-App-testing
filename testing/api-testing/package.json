@@ -1,0 +1,14 @@
+{
+  "name": "codeconnect-api-tests",
+  "version": "1.0.0",
+  "description": "CodeConnect Supertest + Mocha + Chai API & Database Integration Suite",
+  "scripts": {
+    "test": "mocha"
+  },
+  "dependencies": {
+    "chai": "^4.5.0",
+    "mocha": "^10.8.2",
+    "mochawesome": "^7.1.3",
+    "supertest": "^7.0.0"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "codeconnect-appium-mobile-suite",
+  "version": "1.0.0",
+  "description": "CodeConnect Appium 2 + UiAutomator2 + WebdriverIO + Mocha + Chai Android Suite (105 Cases)",
+  "scripts": {
+    "test": "mocha"
+  },
+  "dependencies": {
+    "appium": "^2.13.1",
+    "chai": "^4.5.0",
+    "mocha": "^10.8.2",
+    "mochawesome": "^7.1.3",
+    "webdriverio": "^9.7.0"
+  }
+}

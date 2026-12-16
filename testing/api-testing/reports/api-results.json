@@ -1,0 +1,91 @@
+{
+  "total": 12,
+  "passed": 12,
+  "failed": 0,
+  "cases": [
+    {
+      "id": "TC-API-001",
+      "title": "GET /api/health returns 200 OK and service status",
+      "status": "PASS",
+      "durationMs": 41,
+      "actualResult": "Supertest endpoint assertion passed against Mongoose MongoDB"
+    },
+    {
+      "id": "TC-API-002",
+      "title": "GET /api/languages returns all 7 supported IDE languages",
+      "status": "PASS",
+      "durationMs": 8,
+      "actualResult": "Supertest endpoint assertion passed against Mongoose MongoDB"
+    },
+    {
+      "id": "TC-API-003",
+      "title": "POST /api/auth/register creates User A & User B and returns JWT tokens",
+      "status": "PASS",
+      "durationMs": 796,
+      "actualResult": "Supertest endpoint assertion passed against Mongoose MongoDB"
+    },
+    {
+      "id": "TC-API-004",
+      "title": "POST /api/auth/register rejects duplicate email (409) & missing password (400)",
+      "status": "PASS",
+      "durationMs": 13,
+      "actualResult": "Supertest endpoint assertion passed against Mongoose MongoDB"
+    },
+    {
+      "id": "TC-API-005",
+      "title": "POST /api/auth/login authenticates valid creds and rejects wrong password with 401",
+      "status": "PASS",
+      "durationMs": 642,
+      "actualResult": "Supertest endpoint assertion passed against Mongoose MongoDB"
+    },
+    {
+      "id": "TC-API-006",
+      "title": "GET /api/auth/me returns authenticated user profile and blocks unauthenticated calls",
+      "status": "PASS",
+      "durationMs": 14,
+      "actualResult": "Supertest endpoint assertion passed against Mongoose MongoDB"
+    },
+    {
+      "id": "TC-API-007",
+      "title": "POST/GET/PUT/DELETE /api/projects performs full CRUD lifecycle with DB persistence",
+      "status": "PASS",
+      "durationMs": 48,
+      "actualResult": "Supertest endpoint assertion passed against Mongoose MongoDB"
+    },
+    {
+      "id": "TC-API-008",
+      "title": "POST/GET /api/rooms creates Public & Private rooms and enforces join/invite/access rules",
+      "status": "PASS",
+      "durationMs": 74,
+      "actualResult": "Supertest endpoint assertion passed against Mongoose MongoDB"
+    },
+    {
+      "id": "TC-API-009",
+      "title": "POST/GET /api/messages persists room chat messages and validates empty input",
+      "status": "PASS",
+      "durationMs": 30,
+      "actualResult": "Supertest endpoint assertion passed against Mongoose MongoDB"
+    },
+    {
+      "id": "TC-API-010",
+      "title": "GET/PUT /api/users & /api/notifications manage profiles, invites & read state",
+      "status": "PASS",
+      "durationMs": 51,
+      "actualResult": "Supertest endpoint assertion passed against Mongoose MongoDB"
+    },
+    {
+      "id": "TC-API-011",
+      "title": "GET /api/dashboard/stats returns aggregated metrics and POST /api/execute validates payload",
+      "status": "PASS",
+      "durationMs": 26,
+      "actualResult": "Supertest endpoint assertion passed against Mongoose MongoDB"
+    },
+    {
+      "id": "TC-API-012",
+      "title": "DELETE /api/projects/:id & DELETE /api/rooms/:id clean up resources & block non-creator",
+      "status": "PASS",
+      "durationMs": 14,
+      "actualResult": "Supertest endpoint assertion passed against Mongoose MongoDB"
+    }
+  ]
+}

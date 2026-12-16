@@ -1,0 +1,38 @@
+name: Mobile Appium Android E2E Tests (Manual)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  appium-android-e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - name: Install Appium test dependencies
+        working-directory: testing/appium-mobile-testing
+        run: npm ci
+      - name: Run Appium Mobile Suite on Android Emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          script: |
+            npx --prefix testing/appium-mobile-testing appium driver install uiautomator2
+            nohup npx --prefix testing/appium-mobile-testing appium > appium.log 2>&1 &
+            sleep 5
+            npm --prefix testing/appium-mobile-testing test
+      - name: Upload Appium Reports & Screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: appium-mobile-artifacts
+          path: |
+            testing/appium-mobile-testing/reports/
+            testing/appium-mobile-testing/screenshots/
+            appium.log

@@ -1,0 +1,13 @@
+{
+  "spec": ["tests/**/*.spec.js"],
+  "timeout": 30000,
+  "reporter": "mochawesome",
+  "reporter-options": [
+    "reportDir=reports",
+    "reportFilename=security-mochawesome-report",
+    "overwrite=true",
+    "html=true",
+    "json=true",
+    "quiet=true"
+  ]
+}

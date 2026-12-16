@@ -1,0 +1,35 @@
+name: API & Security Tests
+
+on:
+  push:
+    branches: [main, development]
+  pull_request:
+    branches: [main, development]
+
+jobs:
+  api-and-security-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install backend, API & Security test dependencies
+        run: |
+          cd backend && npm ci && cd ..
+          cd testing/api-testing && npm ci && cd ../..
+          cd testing/security-testing && npm ci && cd ../..
+      - name: Run Supertest API Integration Suite
+        working-directory: testing/api-testing
+        run: npm test
+      - name: Run Supertest Security Suite
+        working-directory: testing/security-testing
+        run: npm test
+      - name: Upload API & Security Mochawesome Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-and-security-reports
+          path: |
+            testing/api-testing/reports/
+            testing/security-testing/reports/

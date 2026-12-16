@@ -1,0 +1,77 @@
+{
+  "total": 10,
+  "passed": 10,
+  "failed": 0,
+  "cases": [
+    {
+      "id": "TC-SEC-001",
+      "title": "SEC-01: Blocks unauthenticated access across all protected REST API groups with HTTP 401",
+      "status": "PASS",
+      "durationMs": 17,
+      "actualResult": "Security control enforced properly"
+    },
+    {
+      "id": "TC-SEC-002",
+      "title": "SEC-02: Rejects invalid / malformed JWT Bearer tokens with HTTP 401",
+      "status": "PASS",
+      "durationMs": 6,
+      "actualResult": "Security control enforced properly"
+    },
+    {
+      "id": "TC-SEC-003",
+      "title": "SEC-03: Rejects expired JWT tokens with HTTP 401",
+      "status": "PASS",
+      "durationMs": 4,
+      "actualResult": "Security control enforced properly"
+    },
+    {
+      "id": "TC-SEC-004",
+      "title": "SEC-04: Prevents IDOR cross-user access & deletion of User A projects by User B",
+      "status": "PASS",
+      "durationMs": 17,
+      "actualResult": "Security control enforced properly"
+    },
+    {
+      "id": "TC-SEC-005",
+      "title": "SEC-05: Hashes passwords with bcrypt in MongoDB and never returns password hash in API payloads",
+      "status": "PASS",
+      "durationMs": 9,
+      "actualResult": "Security control enforced properly"
+    },
+    {
+      "id": "TC-SEC-006",
+      "title": "SEC-06: Hides private email address when querying public developer profile (/api/users/:id)",
+      "status": "PASS",
+      "durationMs": 9,
+      "actualResult": "Security control enforced properly"
+    },
+    {
+      "id": "TC-SEC-007",
+      "title": "SEC-07: Resists NoSQL $ne / $gt operator injection on login endpoint safely",
+      "status": "PASS",
+      "durationMs": 6,
+      "actualResult": "Security control enforced properly"
+    },
+    {
+      "id": "TC-SEC-008",
+      "title": "SEC-08: Enforces private room access authorization (403 Forbidden for uninvited User B)",
+      "status": "PASS",
+      "durationMs": 10,
+      "actualResult": "Security control enforced properly"
+    },
+    {
+      "id": "TC-SEC-009",
+      "title": "SEC-09: Emits Helmet security headers & Express rate-limit headers",
+      "status": "PASS",
+      "durationMs": 8,
+      "actualResult": "Security control enforced properly"
+    },
+    {
+      "id": "TC-SEC-010",
+      "title": "SEC-10: Rejects disallowed CORS origin when NODE_ENV=production",
+      "status": "PASS",
+      "durationMs": 6,
+      "actualResult": "Security control enforced properly"
+    }
+  ]
+}
