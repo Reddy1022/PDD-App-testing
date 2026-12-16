@@ -1,0 +1,14 @@
+{
+  "name": "codeconnect-selenium-tests",
+  "version": "1.0.0",
+  "description": "End-to-End Selenium WebDriver test suite (272 test cases across 17 screens) with Excel analysis reporting for CodeConnect Web Application",
+  "main": "runner.js",
+  "scripts": {
+    "test": "node runner.js",
+    "test:headless": "node runner.js --headless"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "selenium-webdriver": "^4.27.0"
+  }
+}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">CodeConnect</string>
+    <string name="title_activity_main">CodeConnect</string>
+    <string name="package_name">com.codeconnect.app</string>
+    <string name="custom_url_scheme">com.codeconnect.app</string>
+</resources>

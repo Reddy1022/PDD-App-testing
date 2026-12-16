@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-navy-950 text-slate-100 font-sans;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #27355e #0b1021;
+  }
+
+  *::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: #0b1021;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #27355e;
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: #4c3b8d;
+  }
+}
+
+@layer components {
+  .cc-card {
+    @apply bg-navy-900/90 border border-navy-700/80 rounded-2xl backdrop-blur-sm transition-all duration-200;
+  }
+
+  .cc-card-hover {
+    @apply cc-card hover:border-violet-500/40 hover:shadow-glow-sm;
+  }
+
+  .cc-input {
+    @apply w-full bg-navy-950/80 border border-navy-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 transition-all;
+  }
+
+  .cc-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-500 hover:to-purple-500 shadow-glow-sm active:scale-[0.99] transition-all disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .cc-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 bg-navy-800 border border-navy-700 hover:bg-navy-700 hover:border-navy-600 active:scale-[0.99] transition-all disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .cc-btn-danger {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium text-rose-200 bg-rose-500/15 border border-rose-500/30 hover:bg-rose-500/25 active:scale-[0.99] transition-all disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .cc-badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+}
