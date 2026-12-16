@@ -216,7 +216,7 @@ jobs:
           script: |
             echo "Mobile application type: Hybrid Capacitor 6 Android APK (CodeConnect.apk / com.codeconnect.app)"
             adb devices
-            nohup ./testing/appium-mobile-testing/node_modules/.bin/appium --allow-insecure uiautomator2:chromedriver_autodownload > appium.log 2>&1 &
+            nohup ./testing/appium-mobile-testing/node_modules/.bin/appium --allow-insecure chromedriver_autodownload > appium.log 2>&1 &
             APPIUM_UP=0
             for i in $(seq 1 20); do
               if curl -fsS http://127.0.0.1:4723/status; then
@@ -227,11 +227,20 @@ jobs:
               sleep 2
             done
             if [ "$APPIUM_UP" -ne 1 ]; then
+              ERR_MSG=$(tail -n 15 appium.log 2>/dev/null | tr '\n' ' ')
+              echo "::error::Appium failed to start: $ERR_MSG"
               cat appium.log || true
               exit 1
             fi
             cd testing/appium-mobile-testing
-            npm test || { tail -n 100 ../../appium.log ../../backend-appium.log || true; exit 1; }
+            npm test > mocha-appium.log 2>&1 || {
+              cat mocha-appium.log || true
+              tail -n 100 ../../appium.log ../../backend-appium.log || true
+              SUMMARY=$(grep -E "failing|Error:|AssertionError|Timeout|SessionNotCreated|chromedriver" mocha-appium.log ../../appium.log | tail -n 15 | tr '\n' ' ')
+              echo "::error::Appium tests failed: $SUMMARY"
+              exit 1
+            }
+            cat mocha-appium.log
 
       - name: Upload Appium Mochawesome reports, screenshots & logs
         if: always()

@@ -9,7 +9,7 @@ const {
 } = require('../utils/mobileDriver');
 
 before(async function () {
-  this.timeout(60000);
+  this.timeout(180000);
   await initMobileSession();
 });
 

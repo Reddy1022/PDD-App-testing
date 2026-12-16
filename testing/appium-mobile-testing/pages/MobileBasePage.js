@@ -3,18 +3,33 @@ class MobileBasePage {
     this.driver = driver;
   }
 
-  async switchToWebView() {
-    const contexts = await this.driver.getContexts();
-    const webview = contexts.find((c) => c.startsWith('WEBVIEW_'));
-    if (!webview) {
-      throw new Error(`No Capacitor WebView context found in [${contexts.join(', ')}]`);
+  async switchToWebView(timeout = 25000) {
+    const current = await this.driver.getContext().catch(() => '');
+    if (typeof current === 'string' && current.startsWith('WEBVIEW_')) {
+      return current;
     }
-    await this.driver.switchContext(webview);
-    return webview;
+    let foundWebview = null;
+    await this.driver.waitUntil(
+      async () => {
+        const contexts = await this.driver.getContexts();
+        const wv = contexts.find((c) => c.startsWith('WEBVIEW_'));
+        if (wv) {
+          foundWebview = wv;
+          return true;
+        }
+        return false;
+      },
+      { timeout, interval: 500, timeoutMsg: 'Timed out waiting for Capacitor WEBVIEW_ context' }
+    );
+    await this.driver.switchContext(foundWebview);
+    return foundWebview;
   }
 
   async switchToNative() {
-    await this.driver.switchContext('NATIVE_APP');
+    const current = await this.driver.getContext().catch(() => '');
+    if (current !== 'NATIVE_APP') {
+      await this.driver.switchContext('NATIVE_APP');
+    }
   }
 
   async tapSelector(selector) {
