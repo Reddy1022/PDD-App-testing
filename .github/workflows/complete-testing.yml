@@ -174,14 +174,17 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
-      - name: Install backend & Appium WebdriverIO dependencies + UiAutomator2 driver
+      - name: Install backend & Appium WebdriverIO dependencies
         run: |
           npm --prefix backend ci --no-audit --no-fund
           npm --prefix testing/appium-mobile-testing ci --no-audit --no-fund
+
+      - name: Install Appium UiAutomator2 driver (Appium 2 compatible 4.2.9)
+        run: |
           APPIUM_DIR="${{ runner.temp }}/appium-home"
           mkdir -p "$APPIUM_DIR"
           echo "APPIUM_HOME=$APPIUM_DIR" >> "$GITHUB_ENV"
-          APPIUM_HOME="$APPIUM_DIR" ./testing/appium-mobile-testing/node_modules/.bin/appium driver install uiautomator2
+          APPIUM_HOME="$APPIUM_DIR" ./testing/appium-mobile-testing/node_modules/.bin/appium driver install uiautomator2@4.2.9
           APPIUM_HOME="$APPIUM_DIR" ./testing/appium-mobile-testing/node_modules/.bin/appium driver list --installed
 
       - name: Start CodeConnect Backend for Android Emulator (10.0.2.2:5000)
