@@ -2,7 +2,13 @@ const MobileBasePage = require('./MobileBasePage');
 
 class MobileWorkspacePage extends MobileBasePage {
   async openDrawer() {
+    await this.switchToWebView();
     await this.tapSelector('//button[@aria-label="Open menu"]');
+  }
+
+  async openNavLink(label) {
+    await this.openDrawer();
+    await this.tapSelector(`//nav//a[contains(., "${label}")]`);
   }
 
   async createProject(title, language = 'python') {
@@ -22,8 +28,13 @@ class MobileWorkspacePage extends MobileBasePage {
   }
 
   async sendChat(msg) {
-    await this.typeSelector('input[placeholder="Type a message..."]', msg);
-    await this.tapSelector('//aside//form//button[@type="submit"]');
+    const input = await this.driver.$('input[placeholder="Type a message..."]');
+    await input.scrollIntoView();
+    await input.waitForDisplayed({ timeout: 10000 });
+    await input.setValue(msg);
+    const submitBtn = await this.driver.$('//aside//form//button[@type="submit"]');
+    await submitBtn.scrollIntoView();
+    await submitBtn.click();
   }
 }
 

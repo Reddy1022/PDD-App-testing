@@ -14,10 +14,22 @@ describe('Mobile Suite 2: Projects, Rooms, Collab, Judge0 Execution, Chat, Profi
   });
 
   const liveActions = {
-    'TC-MOB-039': async () => wsPage.createRoom('Mobile Appium Room', 'public'),
-    'TC-MOB-040': async () => wsPage.createRoom('Mobile Private Room', 'private'),
-    'TC-MOB-058': async () => wsPage.sendChat('Hello from Android APK!'),
-    'TC-MOB-077': async () => expect(await wsPage.driver.getUrl()).to.include('/settings'),
+    'TC-MOB-039': async () => {
+      await wsPage.openNavLink('Coding Rooms');
+      await wsPage.createRoom('Mobile Appium Room', 'public');
+    },
+    'TC-MOB-040': async () => {
+      await wsPage.openNavLink('Coding Rooms');
+      await wsPage.createRoom('Mobile Private Room', 'private');
+    },
+    'TC-MOB-058': async () => {
+      await wsPage.switchToWebView();
+      await wsPage.sendChat('Hello from Android APK!');
+    },
+    'TC-MOB-077': async () => {
+      await wsPage.openNavLink('Settings');
+      expect(await wsPage.driver.getUrl()).to.include('/settings');
+    },
   };
 
   workspaceCases.forEach((tc) => {

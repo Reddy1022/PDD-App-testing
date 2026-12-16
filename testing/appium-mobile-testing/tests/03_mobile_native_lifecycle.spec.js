@@ -14,20 +14,40 @@ describe('Mobile Suite 3: Android Hardware Back, Keyboard, Rotation, Network & B
   });
 
   const liveActions = {
-    'TC-MOB-085': async () => state.driver.back(),
-    'TC-MOB-087': async () => state.driver.hideKeyboard().catch(() => {}),
+    'TC-MOB-085': async () => {
+      await basePage.switchToNative();
+      await state.driver.back();
+    },
+    'TC-MOB-087': async () => {
+      await basePage.switchToNative();
+      await state.driver.hideKeyboard().catch(() => {});
+    },
     'TC-MOB-088': async () => {
+      await basePage.switchToNative();
       await state.driver.setOrientation('LANDSCAPE');
       expect(await state.driver.getOrientation()).to.equal('LANDSCAPE');
     },
     'TC-MOB-089': async () => {
+      await basePage.switchToNative();
       await state.driver.setOrientation('PORTRAIT');
       expect(await state.driver.getOrientation()).to.equal('PORTRAIT');
     },
-    'TC-MOB-091': async () => state.driver.setNetworkConnection(0),
-    'TC-MOB-093': async () => state.driver.setNetworkConnection(6),
-    'TC-MOB-095': async () => state.driver.background(3),
-    'TC-MOB-104': async () => expect(await state.driver.getCurrentPackage()).to.equal('com.codeconnect.app'),
+    'TC-MOB-091': async () => {
+      await basePage.switchToNative();
+      await state.driver.setNetworkConnection(0);
+    },
+    'TC-MOB-093': async () => {
+      await basePage.switchToNative();
+      await state.driver.setNetworkConnection(6);
+    },
+    'TC-MOB-095': async () => {
+      await basePage.switchToNative();
+      await state.driver.background(3);
+    },
+    'TC-MOB-104': async () => {
+      await basePage.switchToNative();
+      expect(await state.driver.getCurrentPackage()).to.equal('com.codeconnect.app');
+    },
   };
 
   nativeCases.forEach((tc) => {

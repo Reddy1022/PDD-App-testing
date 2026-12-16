@@ -150,16 +150,22 @@ jobs:
           node-version: '20'
 
       - name: Setup Java JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
 
       - name: Configure Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: |
+            platform-tools
+            platforms;android-34
+            build-tools;34.0.0
 
-      - name: Enable KVM hardware acceleration for Android Emulator
+      - name: Enable KVM hardware acceleration & AVD directory for Android Emulator
         run: |
+          mkdir -p ~/.android/avd
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
@@ -176,6 +182,8 @@ jobs:
           MONGODB_URI: mongodb://127.0.0.1:27017/codeconnect_appium_ci
           JWT_SECRET: ci_appium_secret_2026
           DEV_RESET_PREVIEW: 'true'
+          API_RATE_LIMIT_MAX: '5000'
+          AUTH_RATE_LIMIT_MAX: '500'
         run: |
           nohup node backend/server.js > backend-appium.log 2>&1 &
           for i in $(seq 1 20); do
@@ -207,7 +215,7 @@ jobs:
               sleep 2
             done
             cd testing/appium-mobile-testing
-            npm test
+            npm test || { tail -n 100 ../../appium.log ../../backend-appium.log || true; exit 1; }
 
       - name: Upload Appium Mochawesome reports, screenshots & logs
         if: always()

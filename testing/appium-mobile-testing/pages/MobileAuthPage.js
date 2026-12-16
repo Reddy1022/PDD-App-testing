@@ -2,9 +2,15 @@ const MobileBasePage = require('./MobileBasePage');
 
 class MobileAuthPage extends MobileBasePage {
   async configureServer(apiUrl) {
-    await this.tapSelector('//button[contains(.,"Configure Backend Server URL")]');
-    await this.typeSelector('input[placeholder*="http://"]', apiUrl);
+    const cleanUrl = String(apiUrl || '').replace(/\/api\/?$/, '');
+    await this.switchToWebView();
+    await this.tapSelector(
+      '//button[contains(.,"Configure Backend Server URL") or contains(.,"Tap to configure URL")]'
+    );
+    await this.typeSelector('input[type="url"]', cleanUrl);
     await this.tapSelector('//button[contains(.,"Test & Save")]');
+    await this.waitForBodyText('Connected to');
+    await this.tapSelector('//button[normalize-space()="Close"]');
   }
 
   async register({ name, email, password, confirmPassword }) {
