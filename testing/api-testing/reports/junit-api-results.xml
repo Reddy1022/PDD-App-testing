@@ -1,62 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="CodeConnect Unit &amp; API Suite" tests="300" failures="0" errors="0" skipped="0" time="5.586">
-  <testcase classname="Frontend Unit" name="API-001 [API-001] Shows LoadingSpinner during auth bootstrap" time="0.0050" />
+<testsuite name="CodeConnect Unit &amp; API Suite" tests="300" failures="0" errors="0" skipped="0" time="5.585">
+  <testcase classname="Frontend Unit" name="API-001 [API-001] Shows LoadingSpinner during auth bootstrap" time="0.0040" />
   <testcase classname="Frontend Unit" name="API-002 [API-002] Redirects unauthenticated visitors to /login" time="0.0030" />
-  <testcase classname="Frontend Unit" name="API-003 [API-003] Renders child page when authenticated" time="0.0030" />
-  <testcase classname="Frontend Unit" name="API-004 [API-004] Renders CodeConnect brand title &amp; CTAs when logged out" time="0.0020" />
+  <testcase classname="Frontend Unit" name="API-003 [API-003] Renders child page when authenticated" time="0.0020" />
+  <testcase classname="Frontend Unit" name="API-004 [API-004] Renders CodeConnect brand title &amp; CTAs when logged out" time="0.0030" />
   <testcase classname="Frontend Unit" name="API-005 [API-005] Shows Open Dashboard CTA when user already signed in" time="0.0030" />
   <testcase classname="Frontend Unit" name="API-006 [API-006] Displays Email/Username &amp; Password inputs cleanly" time="0.0030" />
   <testcase classname="Frontend Unit" name="API-007 [API-007] Prevents API call on empty credentials submit" time="0.0020" />
-  <testcase classname="Frontend Unit" name="API-008 [API-008] Invokes login helper and navigates to /dashboard" time="0.0030" />
-  <testcase classname="Frontend Unit" name="API-009 [API-009] Rejects short password below 6 chars on client" time="0.0030" />
-  <testcase classname="Frontend Unit" name="API-010 [API-010] Rejects mismatched Confirm Password" time="0.0030" />
-  <testcase classname="Frontend Unit" name="API-011 [API-011] Normalizes trailing slashes &amp; appends /api cleanly" time="0.0020" />
-  <testcase classname="Frontend Unit" name="API-012 [API-012] Reads &amp; clears custom server URL from localStorage" time="0.0020" />
-  <testcase classname="Frontend Unit" name="API-013 [API-013] Exports all 7 frontend Monaco languages &amp; extensions" time="0.0030" />
+  <testcase classname="Frontend Unit" name="API-008 [API-008] Invokes login helper and navigates to /dashboard" time="0.0020" />
+  <testcase classname="Frontend Unit" name="API-009 [API-009] Rejects short password below 6 chars on client" time="0.0020" />
+  <testcase classname="Frontend Unit" name="API-010 [API-010] Rejects mismatched Confirm Password" time="0.0020" />
+  <testcase classname="Frontend Unit" name="API-011 [API-011] Normalizes trailing slashes &amp; appends /api cleanly" time="0.0010" />
+  <testcase classname="Frontend Unit" name="API-012 [API-012] Reads &amp; clears custom server URL from localStorage" time="0.0010" />
+  <testcase classname="Frontend Unit" name="API-013 [API-013] Exports all 7 frontend Monaco languages &amp; extensions" time="0.0010" />
   <testcase classname="Frontend Unit" name="API-014 [API-014] Renders user initials fallback when avatar image empty" time="0.0030" />
   <testcase classname="Frontend Unit" name="API-015 [API-015] Renders online/offline status dot correctly" time="0.0020" />
   <testcase classname="Frontend Unit" name="API-016 [API-016] Calls onClose when Escape or Close button clicked" time="0.0020" />
-  <testcase classname="Frontend Unit" name="API-017 [API-017] Returns null cleanly when isOpen=false" time="0.0030" />
-  <testcase classname="Frontend Unit" name="API-018 [API-018] Displays unread badge when unreadCount &gt; 0" time="0.0020" />
-  <testcase classname="Frontend Unit" name="API-019 [API-019] Hides unread badge when unreadCount=0" time="0.0030" />
+  <testcase classname="Frontend Unit" name="API-017 [API-017] Returns null cleanly when isOpen=false" time="0.0020" />
+  <testcase classname="Frontend Unit" name="API-018 [API-018] Displays unread badge when unreadCount &gt; 0" time="0.0010" />
+  <testcase classname="Frontend Unit" name="API-019 [API-019] Hides unread badge when unreadCount=0" time="0.0010" />
   <testcase classname="Frontend Unit" name="API-020 [API-020] Advances from email step to reset token step" time="0.0020" />
-  <testcase classname="Frontend Unit" name="API-021 [API-021] Client helper check #1: python starter &amp; token header attachment" time="0.0020" />
+  <testcase classname="Frontend Unit" name="API-021 [API-021] Client helper check #1: python starter &amp; token header attachment" time="0.0030" />
   <testcase classname="Frontend Unit" name="API-022 [API-022] Client helper check #2: java starter &amp; token header attachment" time="0.0020" />
-  <testcase classname="Frontend Unit" name="API-023 [API-023] Client helper check #3: c starter &amp; token header attachment" time="0.0030" />
-  <testcase classname="Frontend Unit" name="API-024 [API-024] Client helper check #4: cpp starter &amp; token header attachment" time="0.0030" />
-  <testcase classname="Frontend Unit" name="API-025 [API-025] Client helper check #5: html starter &amp; token header attachment" time="0.0030" />
-  <testcase classname="Frontend Unit" name="API-026 [API-026] Client helper check #6: css starter &amp; token header attachment" time="0.0030" />
-  <testcase classname="Frontend Unit" name="API-027 [API-027] Client helper check #7: javascript starter &amp; token header attachment" time="0.0030" />
-  <testcase classname="Frontend Unit" name="API-028 [API-028] Client helper check #8: python starter &amp; token header attachment" time="0.0040" />
-  <testcase classname="Frontend Unit" name="API-029 [API-029] Client helper check #9: java starter &amp; token header attachment" time="0.0030" />
+  <testcase classname="Frontend Unit" name="API-023 [API-023] Client helper check #3: c starter &amp; token header attachment" time="0.0020" />
+  <testcase classname="Frontend Unit" name="API-024 [API-024] Client helper check #4: cpp starter &amp; token header attachment" time="0.0020" />
+  <testcase classname="Frontend Unit" name="API-025 [API-025] Client helper check #5: html starter &amp; token header attachment" time="0.0020" />
+  <testcase classname="Frontend Unit" name="API-026 [API-026] Client helper check #6: css starter &amp; token header attachment" time="0.0020" />
+  <testcase classname="Frontend Unit" name="API-027 [API-027] Client helper check #7: javascript starter &amp; token header attachment" time="0.0020" />
+  <testcase classname="Frontend Unit" name="API-028 [API-028] Client helper check #8: python starter &amp; token header attachment" time="0.0050" />
+  <testcase classname="Frontend Unit" name="API-029 [API-029] Client helper check #9: java starter &amp; token header attachment" time="0.0020" />
   <testcase classname="Frontend Unit" name="API-030 [API-030] Client helper check #10: c starter &amp; token header attachment" time="0.0020" />
   <testcase classname="Frontend Unit" name="API-031 [API-031] Client helper check #11: cpp starter &amp; token header attachment" time="0.0020" />
-  <testcase classname="Frontend Unit" name="API-032 [API-032] Client helper check #12: html starter &amp; token header attachment" time="0.0020" />
-  <testcase classname="Frontend Unit" name="API-033 [API-033] Client helper check #13: css starter &amp; token header attachment" time="0.0020" />
-  <testcase classname="Frontend Unit" name="API-034 [API-034] Client helper check #14: javascript starter &amp; token header attachment" time="0.0020" />
-  <testcase classname="Frontend Unit" name="API-035 [API-035] Client helper check #15: python starter &amp; token header attachment" time="0.0030" />
-  <testcase classname="Frontend Unit" name="API-036 [API-036] Client helper check #16: java starter &amp; token header attachment" time="0.0020" />
+  <testcase classname="Frontend Unit" name="API-032 [API-032] Client helper check #12: html starter &amp; token header attachment" time="0.0030" />
+  <testcase classname="Frontend Unit" name="API-033 [API-033] Client helper check #13: css starter &amp; token header attachment" time="0.0030" />
+  <testcase classname="Frontend Unit" name="API-034 [API-034] Client helper check #14: javascript starter &amp; token header attachment" time="0.0030" />
+  <testcase classname="Frontend Unit" name="API-035 [API-035] Client helper check #15: python starter &amp; token header attachment" time="0.0020" />
+  <testcase classname="Frontend Unit" name="API-036 [API-036] Client helper check #16: java starter &amp; token header attachment" time="0.0030" />
   <testcase classname="Frontend Unit" name="API-037 [API-037] Client helper check #17: c starter &amp; token header attachment" time="0.0020" />
-  <testcase classname="Frontend Unit" name="API-038 [API-038] Client helper check #18: cpp starter &amp; token header attachment" time="0.0020" />
-  <testcase classname="Frontend Unit" name="API-039 [API-039] Client helper check #19: html starter &amp; token header attachment" time="0.0030" />
+  <testcase classname="Frontend Unit" name="API-038 [API-038] Client helper check #18: cpp starter &amp; token header attachment" time="0.0010" />
+  <testcase classname="Frontend Unit" name="API-039 [API-039] Client helper check #19: html starter &amp; token header attachment" time="0.0010" />
   <testcase classname="Frontend Unit" name="API-040 [API-040] Client helper check #20: css starter &amp; token header attachment" time="0.0030" />
   <testcase classname="Backend Unit" name="API-041 [API-041] Sign JWT encodes exact Mongo ObjectId claim" time="0.0020" />
   <testcase classname="Backend Unit" name="API-042 [API-042] Verify JWT rejects altered signature segment" time="0.0010" />
   <testcase classname="Backend Unit" name="API-043 [API-043] Verify JWT rejects expired token claim" time="0.0010" />
   <testcase classname="Backend Unit" name="API-044 [API-044] Verify JWT rejects malformed non-3-part token" time="0.0010" />
-  <testcase classname="Backend Unit" name="API-045 [API-045] Generates uppercase CC-XXXXXX room identifier" time="0.0030" />
-  <testcase classname="Backend Unit" name="API-046 [API-046] Falls back to 8-char hex CC-XXXXXXXX after 10 collisions" time="0.0020" />
+  <testcase classname="Backend Unit" name="API-045 [API-045] Generates uppercase CC-XXXXXX room identifier" time="0.0020" />
+  <testcase classname="Backend Unit" name="API-046 [API-046] Falls back to 8-char hex CC-XXXXXXXX after 10 collisions" time="0.0010" />
   <testcase classname="Backend Unit" name="API-047 [API-047] Judge0 ID mapping matches Python=71 Java=62 C=50 C++=54 JS=63" time="0.0010" />
   <testcase classname="Backend Unit" name="API-048 [API-048] HTML and CSS mark Judge0 ID null for browser preview execution" time="0.0010" />
-  <testcase classname="Backend Unit" name="API-049 [API-049] Grants access to public room for any user" time="0.0050" />
-  <testcase classname="Backend Unit" name="API-050 [API-050] Denies outsider access to private room" time="0.0040" />
+  <testcase classname="Backend Unit" name="API-049 [API-049] Grants access to public room for any user" time="0.0030" />
+  <testcase classname="Backend Unit" name="API-050 [API-050] Denies outsider access to private room" time="0.0030" />
   <testcase classname="Backend Unit" name="API-051 [API-051] Grants private room access to room creator" time="0.0030" />
   <testcase classname="Backend Unit" name="API-052 [API-052] Grants private room access to invited user ObjectId" time="0.0030" />
   <testcase classname="Backend Unit" name="API-053 [API-053] Grants private room access to active RoomMember record" time="0.0030" />
-  <testcase classname="Backend Unit" name="API-054 [API-054] Pre-save hook hashes plaintext password with bcrypt" time="0.0310" />
-  <testcase classname="Backend Unit" name="API-055 [API-055] Rejects missing required name/email/password on User model" time="0.0310" />
+  <testcase classname="Backend Unit" name="API-054 [API-054] Pre-save hook hashes plaintext password with bcrypt" time="0.0300" />
+  <testcase classname="Backend Unit" name="API-055 [API-055] Rejects missing required name/email/password on User model" time="0.0300" />
   <testcase classname="Backend Unit" name="API-056 [API-056] Validates required title, owner, and language enum on Project model" time="0.0020" />
-  <testcase classname="Backend Unit" name="API-057 [API-057] Enforces uppercase roomId &amp; visibility public|private enum" time="0.0020" />
+  <testcase classname="Backend Unit" name="API-057 [API-057] Enforces uppercase roomId &amp; visibility public|private enum" time="0.0010" />
   <testcase classname="Backend Unit" name="API-058 [API-058] Enforces non-empty trimmed message content within limit" time="0.0010" />
   <testcase classname="Backend Unit" name="API-059 [API-059] Defaults read flag to false on Notification creation" time="0.0010" />
   <testcase classname="Backend Unit" name="API-060 [API-060] Returns JSON 404 for unknown Express /api route" time="0.0010" />
@@ -95,209 +95,209 @@
   <testcase classname="Backend Unit" name="API-093 [API-093] Schema &amp; helper edge case #33" time="0.0010" />
   <testcase classname="Backend Unit" name="API-094 [API-094] Schema &amp; helper edge case #34" time="0.0010" />
   <testcase classname="Backend Unit" name="API-095 [API-095] Schema &amp; helper edge case #35" time="0.0010" />
-  <testcase classname="REST API Integration" name="API-096 [API-096] GET /api/health — Health check status 200 when DB connected" time="0.0130" />
-  <testcase classname="REST API Integration" name="API-097 [API-097] GET /api/languages — Returns 7 supported languages catalog" time="0.0060" />
-  <testcase classname="REST API Integration" name="API-098 [API-098] POST /api/auth/register — Creates user returning 201 + JWT token" time="0.0450" />
-  <testcase classname="REST API Integration" name="API-099 [API-099] POST /api/auth/register — Rejects duplicate email with HTTP 409" time="0.0080" />
-  <testcase classname="REST API Integration" name="API-100 [API-100] POST /api/auth/register — Rejects duplicate username with HTTP 409" time="0.0100" />
+  <testcase classname="REST API Integration" name="API-096 [API-096] GET /api/health — Health check status 200 when DB connected" time="0.0110" />
+  <testcase classname="REST API Integration" name="API-097 [API-097] GET /api/languages — Returns 7 supported languages catalog" time="0.0050" />
+  <testcase classname="REST API Integration" name="API-098 [API-098] POST /api/auth/register — Creates user returning 201 + JWT token" time="0.0420" />
+  <testcase classname="REST API Integration" name="API-099 [API-099] POST /api/auth/register — Rejects duplicate email with HTTP 409" time="0.0070" />
+  <testcase classname="REST API Integration" name="API-100 [API-100] POST /api/auth/register — Rejects duplicate username with HTTP 409" time="0.0090" />
   <testcase classname="REST API Integration" name="API-101 [API-101] POST /api/auth/register — Rejects short password &lt; 6 chars with 400" time="0.0050" />
   <testcase classname="REST API Integration" name="API-102 [API-102] POST /api/auth/login — Authenticates valid email returning 200 + JWT" time="0.0480" />
-  <testcase classname="REST API Integration" name="API-103 [API-103] POST /api/auth/login — Authenticates valid @username handle returning 200" time="0.0420" />
-  <testcase classname="REST API Integration" name="API-104 [API-104] POST /api/auth/login — Rejects wrong password with 401" time="0.0340" />
-  <testcase classname="REST API Integration" name="API-105 [API-105] POST /api/auth/login — Rejects missing credentials with 400" time="0.0040" />
-  <testcase classname="REST API Integration" name="API-106 [API-106] GET /api/auth/me — Returns current authenticated user profile" time="0.0100" />
-  <testcase classname="REST API Integration" name="API-107 [API-107] GET /api/auth/me — Rejects missing Authorization Bearer header with 401" time="0.0050" />
-  <testcase classname="REST API Integration" name="API-108 [API-108] POST /api/auth/forgot-password — Issues reset token for existing user cleanly" time="0.0100" />
+  <testcase classname="REST API Integration" name="API-103 [API-103] POST /api/auth/login — Authenticates valid @username handle returning 200" time="0.0410" />
+  <testcase classname="REST API Integration" name="API-104 [API-104] POST /api/auth/login — Rejects wrong password with 401" time="0.0370" />
+  <testcase classname="REST API Integration" name="API-105 [API-105] POST /api/auth/login — Rejects missing credentials with 400" time="0.0050" />
+  <testcase classname="REST API Integration" name="API-106 [API-106] GET /api/auth/me — Returns current authenticated user profile" time="0.0090" />
+  <testcase classname="REST API Integration" name="API-107 [API-107] GET /api/auth/me — Rejects missing Authorization Bearer header with 401" time="0.0040" />
+  <testcase classname="REST API Integration" name="API-108 [API-108] POST /api/auth/forgot-password — Issues reset token for existing user cleanly" time="0.0090" />
   <testcase classname="REST API Integration" name="API-109 [API-109] POST /api/auth/forgot-password — Handles unknown email gracefully without leaking user" time="0.0060" />
-  <testcase classname="REST API Integration" name="API-110 [API-110] POST /api/auth/reset-password — Rejects invalid reset token with 400" time="0.0050" />
-  <testcase classname="REST API Integration" name="API-111 [API-111] POST /api/auth/reset-password — Resets password cleanly with valid token" time="0.0410" />
-  <testcase classname="REST API Integration" name="API-112 [API-112] GET /api/dashboard/stats — Returns user KPI totals, recent projects &amp; activities" time="0.0220" />
-  <testcase classname="REST API Integration" name="API-113 [API-113] GET /api/projects — Lists projects belonging to authenticated user" time="0.0150" />
-  <testcase classname="REST API Integration" name="API-114 [API-114] GET /api/projects — Filters projects by search string &amp; language param" time="0.0110" />
-  <testcase classname="REST API Integration" name="API-115 [API-115] POST /api/projects — Creates new project persisting in MongoDB (201)" time="0.0130" />
-  <testcase classname="REST API Integration" name="API-116 [API-116] POST /api/projects — Rejects empty project name with 400" time="0.0090" />
-  <testcase classname="REST API Integration" name="API-117 [API-117] GET /api/projects/:id — Returns single project owned by requester" time="0.0190" />
-  <testcase classname="REST API Integration" name="API-118 [API-118] GET /api/projects/:id — Denies outsider access to private project with 403/404" time="0.0120" />
-  <testcase classname="REST API Integration" name="API-119 [API-119] PUT /api/projects/:id — Updates project code, name, language &amp; modified timestamp" time="0.0140" />
-  <testcase classname="REST API Integration" name="API-120 [API-120] DELETE /api/projects/:id — Deletes owner project from MongoDB (200)" time="0.0210" />
-  <testcase classname="REST API Integration" name="API-121 [API-121] DELETE /api/projects/:id — Blocks non-owner from deleting another user project (403)" time="0.0070" />
-  <testcase classname="REST API Integration" name="API-122 [API-122] POST /api/rooms — Creates public room generating unique CC-XXXXXX code (201)" time="0.0210" />
+  <testcase classname="REST API Integration" name="API-110 [API-110] POST /api/auth/reset-password — Rejects invalid reset token with 400" time="0.0060" />
+  <testcase classname="REST API Integration" name="API-111 [API-111] POST /api/auth/reset-password — Resets password cleanly with valid token" time="0.0490" />
+  <testcase classname="REST API Integration" name="API-112 [API-112] GET /api/dashboard/stats — Returns user KPI totals, recent projects &amp; activities" time="0.0270" />
+  <testcase classname="REST API Integration" name="API-113 [API-113] GET /api/projects — Lists projects belonging to authenticated user" time="0.0140" />
+  <testcase classname="REST API Integration" name="API-114 [API-114] GET /api/projects — Filters projects by search string &amp; language param" time="0.0120" />
+  <testcase classname="REST API Integration" name="API-115 [API-115] POST /api/projects — Creates new project persisting in MongoDB (201)" time="0.0120" />
+  <testcase classname="REST API Integration" name="API-116 [API-116] POST /api/projects — Rejects empty project name with 400" time="0.0070" />
+  <testcase classname="REST API Integration" name="API-117 [API-117] GET /api/projects/:id — Returns single project owned by requester" time="0.0130" />
+  <testcase classname="REST API Integration" name="API-118 [API-118] GET /api/projects/:id — Denies outsider access to private project with 403/404" time="0.0130" />
+  <testcase classname="REST API Integration" name="API-119 [API-119] PUT /api/projects/:id — Updates project code, name, language &amp; modified timestamp" time="0.0180" />
+  <testcase classname="REST API Integration" name="API-120 [API-120] DELETE /api/projects/:id — Deletes owner project from MongoDB (200)" time="0.0220" />
+  <testcase classname="REST API Integration" name="API-121 [API-121] DELETE /api/projects/:id — Blocks non-owner from deleting another user project (403)" time="0.0080" />
+  <testcase classname="REST API Integration" name="API-122 [API-122] POST /api/rooms — Creates public room generating unique CC-XXXXXX code (201)" time="0.0220" />
   <testcase classname="REST API Integration" name="API-123 [API-123] POST /api/rooms — Creates private room setting visibility=private (201)" time="0.0220" />
-  <testcase classname="REST API Integration" name="API-124 [API-124] GET /api/rooms — Lists accessible rooms filtered by search &amp; visibility" time="0.0200" />
-  <testcase classname="REST API Integration" name="API-125 [API-125] POST /api/rooms/join — Joins public room via normalized roomId code" time="0.0180" />
+  <testcase classname="REST API Integration" name="API-124 [API-124] GET /api/rooms — Lists accessible rooms filtered by search &amp; visibility" time="0.0150" />
+  <testcase classname="REST API Integration" name="API-125 [API-125] POST /api/rooms/join — Joins public room via normalized roomId code" time="0.0170" />
   <testcase classname="REST API Integration" name="API-126 [API-126] POST /api/rooms/join — Returns 404 when room code does not exist" time="0.0080" />
-  <testcase classname="REST API Integration" name="API-127 [API-127] GET /api/rooms/:id — Returns room details, code, members &amp; activity log" time="0.0190" />
-  <testcase classname="REST API Integration" name="API-128 [API-128] PUT /api/rooms/:id — Updates synced room code, language &amp; saved timestamp" time="0.0120" />
-  <testcase classname="REST API Integration" name="API-129 [API-129] POST /api/rooms/:id/invite — Invites target user by email or username creating Notification" time="0.0190" />
-  <testcase classname="REST API Integration" name="API-130 [API-130] POST /api/rooms/:id/leave — Removes participant membership cleanly" time="0.0460" />
-  <testcase classname="REST API Integration" name="API-131 [API-131] DELETE /api/rooms/:id — Allows creator to delete room (200) and blocks non-creator (403)" time="0.0460" />
-  <testcase classname="REST API Integration" name="API-132 [API-132] GET /api/messages/:roomId — Retrieves persisted chat history ordered chronologically" time="0.0140" />
-  <testcase classname="REST API Integration" name="API-133 [API-133] POST /api/messages — Persists new room chat message in MongoDB (201)" time="0.0240" />
-  <testcase classname="REST API Integration" name="API-134 [API-134] POST /api/messages — Rejects blank whitespace chat message with 400" time="0.0080" />
-  <testcase classname="REST API Integration" name="API-135 [API-135] GET /api/users — Lists searchable developer profiles &amp; supports skill filter" time="0.0150" />
-  <testcase classname="REST API Integration" name="API-136 [API-136] GET /api/users/:id — Returns public developer profile excluding password &amp; private fields" time="0.0100" />
+  <testcase classname="REST API Integration" name="API-127 [API-127] GET /api/rooms/:id — Returns room details, code, members &amp; activity log" time="0.0170" />
+  <testcase classname="REST API Integration" name="API-128 [API-128] PUT /api/rooms/:id — Updates synced room code, language &amp; saved timestamp" time="0.0170" />
+  <testcase classname="REST API Integration" name="API-129 [API-129] POST /api/rooms/:id/invite — Invites target user by email or username creating Notification" time="0.0210" />
+  <testcase classname="REST API Integration" name="API-130 [API-130] POST /api/rooms/:id/leave — Removes participant membership cleanly" time="0.0480" />
+  <testcase classname="REST API Integration" name="API-131 [API-131] DELETE /api/rooms/:id — Allows creator to delete room (200) and blocks non-creator (403)" time="0.0430" />
+  <testcase classname="REST API Integration" name="API-132 [API-132] GET /api/messages/:roomId — Retrieves persisted chat history ordered chronologically" time="0.0110" />
+  <testcase classname="REST API Integration" name="API-133 [API-133] POST /api/messages — Persists new room chat message in MongoDB (201)" time="0.0220" />
+  <testcase classname="REST API Integration" name="API-134 [API-134] POST /api/messages — Rejects blank whitespace chat message with 400" time="0.0060" />
+  <testcase classname="REST API Integration" name="API-135 [API-135] GET /api/users — Lists searchable developer profiles &amp; supports skill filter" time="0.0110" />
+  <testcase classname="REST API Integration" name="API-136 [API-136] GET /api/users/:id — Returns public developer profile excluding password &amp; private fields" time="0.0110" />
   <testcase classname="REST API Integration" name="API-137 [API-137] PUT /api/users/profile — Updates developer full name, bio &amp; programming skills" time="0.0140" />
-  <testcase classname="REST API Integration" name="API-138 [API-138] PUT /api/auth/change-password — Changes password after verifying current password" time="0.0660" />
-  <testcase classname="REST API Integration" name="API-139 [API-139] GET /api/notifications — Lists user notifications with unread count summary" time="0.0160" />
+  <testcase classname="REST API Integration" name="API-138 [API-138] PUT /api/auth/change-password — Changes password after verifying current password" time="0.0740" />
+  <testcase classname="REST API Integration" name="API-139 [API-139] GET /api/notifications — Lists user notifications with unread count summary" time="0.0130" />
   <testcase classname="REST API Integration" name="API-140 [API-140] PUT /api/notifications/:id/read — Marks specific notification as read" time="0.0130" />
-  <testcase classname="REST API Integration" name="API-141 [API-141] PUT /api/notifications/read-all — Marks all user notifications as read cleanly" time="0.0100" />
-  <testcase classname="REST API Integration" name="API-142 [API-142] POST /api/execute — Handles code execution validation (missing source/invalid language/Judge0 key status)" time="0.0080" />
+  <testcase classname="REST API Integration" name="API-141 [API-141] PUT /api/notifications/read-all — Marks all user notifications as read cleanly" time="0.0080" />
+  <testcase classname="REST API Integration" name="API-142 [API-142] POST /api/execute — Handles code execution validation (missing source/invalid language/Judge0 key status)" time="0.0090" />
   <testcase classname="REST API Integration" name="API-143 [API-143] POST /api/execute — Rejects unauthenticated code execution calls with 401" time="0.0050" />
-  <testcase classname="REST API Integration" name="API-144 [API-144] GET /api/health — Health check status 200 when DB connected (Case v2)" time="0.0100" />
+  <testcase classname="REST API Integration" name="API-144 [API-144] GET /api/health — Health check status 200 when DB connected (Case v2)" time="0.0090" />
   <testcase classname="REST API Integration" name="API-145 [API-145] GET /api/languages — Returns 7 supported languages catalog (Case v2)" time="0.0040" />
-  <testcase classname="REST API Integration" name="API-146 [API-146] POST /api/auth/register — Creates user returning 201 + JWT token (Case v2)" time="0.0420" />
-  <testcase classname="REST API Integration" name="API-147 [API-147] POST /api/auth/register — Rejects duplicate email with HTTP 409 (Case v2)" time="0.0070" />
-  <testcase classname="REST API Integration" name="API-148 [API-148] POST /api/auth/register — Rejects duplicate username with HTTP 409 (Case v2)" time="0.0080" />
+  <testcase classname="REST API Integration" name="API-146 [API-146] POST /api/auth/register — Creates user returning 201 + JWT token (Case v2)" time="0.0470" />
+  <testcase classname="REST API Integration" name="API-147 [API-147] POST /api/auth/register — Rejects duplicate email with HTTP 409 (Case v2)" time="0.0060" />
+  <testcase classname="REST API Integration" name="API-148 [API-148] POST /api/auth/register — Rejects duplicate username with HTTP 409 (Case v2)" time="0.0070" />
   <testcase classname="REST API Integration" name="API-149 [API-149] POST /api/auth/register — Rejects short password &lt; 6 chars with 400 (Case v2)" time="0.0030" />
-  <testcase classname="REST API Integration" name="API-150 [API-150] POST /api/auth/login — Authenticates valid email returning 200 + JWT (Case v2)" time="0.0350" />
-  <testcase classname="REST API Integration" name="API-151 [API-151] POST /api/auth/login — Authenticates valid @username handle returning 200 (Case v2)" time="0.0380" />
-  <testcase classname="REST API Integration" name="API-152 [API-152] POST /api/auth/login — Rejects wrong password with 401 (Case v2)" time="0.0390" />
-  <testcase classname="REST API Integration" name="API-153 [API-153] POST /api/auth/login — Rejects missing credentials with 400 (Case v2)" time="0.0040" />
-  <testcase classname="REST API Integration" name="API-154 [API-154] GET /api/auth/me — Returns current authenticated user profile (Case v2)" time="0.0090" />
+  <testcase classname="REST API Integration" name="API-150 [API-150] POST /api/auth/login — Authenticates valid email returning 200 + JWT (Case v2)" time="0.0360" />
+  <testcase classname="REST API Integration" name="API-151 [API-151] POST /api/auth/login — Authenticates valid @username handle returning 200 (Case v2)" time="0.0400" />
+  <testcase classname="REST API Integration" name="API-152 [API-152] POST /api/auth/login — Rejects wrong password with 401 (Case v2)" time="0.0350" />
+  <testcase classname="REST API Integration" name="API-153 [API-153] POST /api/auth/login — Rejects missing credentials with 400 (Case v2)" time="0.0050" />
+  <testcase classname="REST API Integration" name="API-154 [API-154] GET /api/auth/me — Returns current authenticated user profile (Case v2)" time="0.0080" />
   <testcase classname="REST API Integration" name="API-155 [API-155] GET /api/auth/me — Rejects missing Authorization Bearer header with 401 (Case v2)" time="0.0040" />
-  <testcase classname="REST API Integration" name="API-156 [API-156] POST /api/auth/forgot-password — Issues reset token for existing user cleanly (Case v2)" time="0.0090" />
-  <testcase classname="REST API Integration" name="API-157 [API-157] POST /api/auth/forgot-password — Handles unknown email gracefully without leaking user (Case v2)" time="0.0050" />
+  <testcase classname="REST API Integration" name="API-156 [API-156] POST /api/auth/forgot-password — Issues reset token for existing user cleanly (Case v2)" time="0.0080" />
+  <testcase classname="REST API Integration" name="API-157 [API-157] POST /api/auth/forgot-password — Handles unknown email gracefully without leaking user (Case v2)" time="0.0070" />
   <testcase classname="REST API Integration" name="API-158 [API-158] POST /api/auth/reset-password — Rejects invalid reset token with 400 (Case v2)" time="0.0050" />
-  <testcase classname="REST API Integration" name="API-159 [API-159] POST /api/auth/reset-password — Resets password cleanly with valid token (Case v2)" time="0.0450" />
-  <testcase classname="REST API Integration" name="API-160 [API-160] GET /api/dashboard/stats — Returns user KPI totals, recent projects &amp; activities (Case v2)" time="0.0190" />
-  <testcase classname="REST API Integration" name="API-161 [API-161] GET /api/projects — Lists projects belonging to authenticated user (Case v2)" time="0.0090" />
-  <testcase classname="REST API Integration" name="API-162 [API-162] GET /api/projects — Filters projects by search string &amp; language param (Case v2)" time="0.0090" />
-  <testcase classname="REST API Integration" name="API-163 [API-163] POST /api/projects — Creates new project persisting in MongoDB (201) (Case v2)" time="0.0090" />
+  <testcase classname="REST API Integration" name="API-159 [API-159] POST /api/auth/reset-password — Resets password cleanly with valid token (Case v2)" time="0.0440" />
+  <testcase classname="REST API Integration" name="API-160 [API-160] GET /api/dashboard/stats — Returns user KPI totals, recent projects &amp; activities (Case v2)" time="0.0230" />
+  <testcase classname="REST API Integration" name="API-161 [API-161] GET /api/projects — Lists projects belonging to authenticated user (Case v2)" time="0.0110" />
+  <testcase classname="REST API Integration" name="API-162 [API-162] GET /api/projects — Filters projects by search string &amp; language param (Case v2)" time="0.0110" />
+  <testcase classname="REST API Integration" name="API-163 [API-163] POST /api/projects — Creates new project persisting in MongoDB (201) (Case v2)" time="0.0110" />
   <testcase classname="REST API Integration" name="API-164 [API-164] POST /api/projects — Rejects empty project name with 400 (Case v2)" time="0.0060" />
-  <testcase classname="REST API Integration" name="API-165 [API-165] GET /api/projects/:id — Returns single project owned by requester (Case v2)" time="0.0110" />
-  <testcase classname="REST API Integration" name="API-166 [API-166] GET /api/projects/:id — Denies outsider access to private project with 403/404 (Case v2)" time="0.0100" />
-  <testcase classname="REST API Integration" name="API-167 [API-167] PUT /api/projects/:id — Updates project code, name, language &amp; modified timestamp (Case v2)" time="0.0130" />
-  <testcase classname="REST API Integration" name="API-168 [API-168] DELETE /api/projects/:id — Deletes owner project from MongoDB (200) (Case v2)" time="0.0390" />
-  <testcase classname="REST API Integration" name="API-169 [API-169] DELETE /api/projects/:id — Blocks non-owner from deleting another user project (403) (Case v2)" time="0.0080" />
-  <testcase classname="REST API Integration" name="API-170 [API-170] POST /api/rooms — Creates public room generating unique CC-XXXXXX code (201) (Case v2)" time="0.0180" />
-  <testcase classname="REST API Integration" name="API-171 [API-171] POST /api/rooms — Creates private room setting visibility=private (201) (Case v2)" time="0.0160" />
+  <testcase classname="REST API Integration" name="API-165 [API-165] GET /api/projects/:id — Returns single project owned by requester (Case v2)" time="0.0100" />
+  <testcase classname="REST API Integration" name="API-166 [API-166] GET /api/projects/:id — Denies outsider access to private project with 403/404 (Case v2)" time="0.0110" />
+  <testcase classname="REST API Integration" name="API-167 [API-167] PUT /api/projects/:id — Updates project code, name, language &amp; modified timestamp (Case v2)" time="0.0150" />
+  <testcase classname="REST API Integration" name="API-168 [API-168] DELETE /api/projects/:id — Deletes owner project from MongoDB (200) (Case v2)" time="0.0230" />
+  <testcase classname="REST API Integration" name="API-169 [API-169] DELETE /api/projects/:id — Blocks non-owner from deleting another user project (403) (Case v2)" time="0.0100" />
+  <testcase classname="REST API Integration" name="API-170 [API-170] POST /api/rooms — Creates public room generating unique CC-XXXXXX code (201) (Case v2)" time="0.0260" />
+  <testcase classname="REST API Integration" name="API-171 [API-171] POST /api/rooms — Creates private room setting visibility=private (201) (Case v2)" time="0.0190" />
   <testcase classname="REST API Integration" name="API-172 [API-172] GET /api/rooms — Lists accessible rooms filtered by search &amp; visibility (Case v2)" time="0.0140" />
-  <testcase classname="REST API Integration" name="API-173 [API-173] POST /api/rooms/join — Joins public room via normalized roomId code (Case v2)" time="0.0150" />
+  <testcase classname="REST API Integration" name="API-173 [API-173] POST /api/rooms/join — Joins public room via normalized roomId code (Case v2)" time="0.0170" />
   <testcase classname="REST API Integration" name="API-174 [API-174] POST /api/rooms/join — Returns 404 when room code does not exist (Case v2)" time="0.0070" />
-  <testcase classname="REST API Integration" name="API-175 [API-175] GET /api/rooms/:id — Returns room details, code, members &amp; activity log (Case v2)" time="0.0150" />
+  <testcase classname="REST API Integration" name="API-175 [API-175] GET /api/rooms/:id — Returns room details, code, members &amp; activity log (Case v2)" time="0.0160" />
   <testcase classname="REST API Integration" name="API-176 [API-176] PUT /api/rooms/:id — Updates synced room code, language &amp; saved timestamp (Case v2)" time="0.0110" />
-  <testcase classname="REST API Integration" name="API-177 [API-177] POST /api/rooms/:id/invite — Invites target user by email or username creating Notification (Case v2)" time="0.0170" />
-  <testcase classname="REST API Integration" name="API-178 [API-178] POST /api/rooms/:id/leave — Removes participant membership cleanly (Case v2)" time="0.0390" />
-  <testcase classname="REST API Integration" name="API-179 [API-179] DELETE /api/rooms/:id — Allows creator to delete room (200) and blocks non-creator (403) (Case v2)" time="0.0350" />
-  <testcase classname="REST API Integration" name="API-180 [API-180] GET /api/messages/:roomId — Retrieves persisted chat history ordered chronologically (Case v2)" time="0.0140" />
-  <testcase classname="REST API Integration" name="API-181 [API-181] POST /api/messages — Persists new room chat message in MongoDB (201) (Case v2)" time="0.0240" />
-  <testcase classname="REST API Integration" name="API-182 [API-182] POST /api/messages — Rejects blank whitespace chat message with 400 (Case v2)" time="0.0060" />
-  <testcase classname="REST API Integration" name="API-183 [API-183] GET /api/users — Lists searchable developer profiles &amp; supports skill filter (Case v2)" time="0.0080" />
-  <testcase classname="REST API Integration" name="API-184 [API-184] GET /api/users/:id — Returns public developer profile excluding password &amp; private fields (Case v2)" time="0.0070" />
-  <testcase classname="REST API Integration" name="API-185 [API-185] PUT /api/users/profile — Updates developer full name, bio &amp; programming skills (Case v2)" time="0.0100" />
-  <testcase classname="REST API Integration" name="API-186 [API-186] PUT /api/auth/change-password — Changes password after verifying current password (Case v2)" time="0.0780" />
-  <testcase classname="REST API Integration" name="API-187 [API-187] GET /api/notifications — Lists user notifications with unread count summary (Case v2)" time="0.0120" />
-  <testcase classname="REST API Integration" name="API-188 [API-188] PUT /api/notifications/:id/read — Marks specific notification as read (Case v2)" time="0.0080" />
-  <testcase classname="REST API Integration" name="API-189 [API-189] PUT /api/notifications/read-all — Marks all user notifications as read cleanly (Case v2)" time="0.0070" />
-  <testcase classname="REST API Integration" name="API-190 [API-190] POST /api/execute — Handles code execution validation (missing source/invalid language/Judge0 key status) (Case v2)" time="0.0050" />
-  <testcase classname="REST API Integration" name="API-191 [API-191] POST /api/execute — Rejects unauthenticated code execution calls with 401 (Case v2)" time="0.0030" />
-  <testcase classname="REST API Integration" name="API-192 [API-192] GET /api/health — Health check status 200 when DB connected (Case v3)" time="0.0080" />
-  <testcase classname="REST API Integration" name="API-193 [API-193] GET /api/languages — Returns 7 supported languages catalog (Case v3)" time="0.0030" />
-  <testcase classname="REST API Integration" name="API-194 [API-194] POST /api/auth/register — Creates user returning 201 + JWT token (Case v3)" time="0.0420" />
-  <testcase classname="REST API Integration" name="API-195 [API-195] POST /api/auth/register — Rejects duplicate email with HTTP 409 (Case v3)" time="0.0070" />
-  <testcase classname="REST API Integration" name="API-196 [API-196] POST /api/auth/register — Rejects duplicate username with HTTP 409 (Case v3)" time="0.0090" />
+  <testcase classname="REST API Integration" name="API-177 [API-177] POST /api/rooms/:id/invite — Invites target user by email or username creating Notification (Case v2)" time="0.0160" />
+  <testcase classname="REST API Integration" name="API-178 [API-178] POST /api/rooms/:id/leave — Removes participant membership cleanly (Case v2)" time="0.0460" />
+  <testcase classname="REST API Integration" name="API-179 [API-179] DELETE /api/rooms/:id — Allows creator to delete room (200) and blocks non-creator (403) (Case v2)" time="0.0370" />
+  <testcase classname="REST API Integration" name="API-180 [API-180] GET /api/messages/:roomId — Retrieves persisted chat history ordered chronologically (Case v2)" time="0.0130" />
+  <testcase classname="REST API Integration" name="API-181 [API-181] POST /api/messages — Persists new room chat message in MongoDB (201) (Case v2)" time="0.0190" />
+  <testcase classname="REST API Integration" name="API-182 [API-182] POST /api/messages — Rejects blank whitespace chat message with 400 (Case v2)" time="0.0050" />
+  <testcase classname="REST API Integration" name="API-183 [API-183] GET /api/users — Lists searchable developer profiles &amp; supports skill filter (Case v2)" time="0.0110" />
+  <testcase classname="REST API Integration" name="API-184 [API-184] GET /api/users/:id — Returns public developer profile excluding password &amp; private fields (Case v2)" time="0.0120" />
+  <testcase classname="REST API Integration" name="API-185 [API-185] PUT /api/users/profile — Updates developer full name, bio &amp; programming skills (Case v2)" time="0.0120" />
+  <testcase classname="REST API Integration" name="API-186 [API-186] PUT /api/auth/change-password — Changes password after verifying current password (Case v2)" time="0.0660" />
+  <testcase classname="REST API Integration" name="API-187 [API-187] GET /api/notifications — Lists user notifications with unread count summary (Case v2)" time="0.0150" />
+  <testcase classname="REST API Integration" name="API-188 [API-188] PUT /api/notifications/:id/read — Marks specific notification as read (Case v2)" time="0.0120" />
+  <testcase classname="REST API Integration" name="API-189 [API-189] PUT /api/notifications/read-all — Marks all user notifications as read cleanly (Case v2)" time="0.0090" />
+  <testcase classname="REST API Integration" name="API-190 [API-190] POST /api/execute — Handles code execution validation (missing source/invalid language/Judge0 key status) (Case v2)" time="0.0070" />
+  <testcase classname="REST API Integration" name="API-191 [API-191] POST /api/execute — Rejects unauthenticated code execution calls with 401 (Case v2)" time="0.0050" />
+  <testcase classname="REST API Integration" name="API-192 [API-192] GET /api/health — Health check status 200 when DB connected (Case v3)" time="0.0100" />
+  <testcase classname="REST API Integration" name="API-193 [API-193] GET /api/languages — Returns 7 supported languages catalog (Case v3)" time="0.0050" />
+  <testcase classname="REST API Integration" name="API-194 [API-194] POST /api/auth/register — Creates user returning 201 + JWT token (Case v3)" time="0.0450" />
+  <testcase classname="REST API Integration" name="API-195 [API-195] POST /api/auth/register — Rejects duplicate email with HTTP 409 (Case v3)" time="0.0080" />
+  <testcase classname="REST API Integration" name="API-196 [API-196] POST /api/auth/register — Rejects duplicate username with HTTP 409 (Case v3)" time="0.0080" />
   <testcase classname="REST API Integration" name="API-197 [API-197] POST /api/auth/register — Rejects short password &lt; 6 chars with 400 (Case v3)" time="0.0050" />
-  <testcase classname="REST API Integration" name="API-198 [API-198] POST /api/auth/login — Authenticates valid email returning 200 + JWT (Case v3)" time="0.0380" />
-  <testcase classname="REST API Integration" name="API-199 [API-199] POST /api/auth/login — Authenticates valid @username handle returning 200 (Case v3)" time="0.0340" />
-  <testcase classname="REST API Integration" name="API-200 [API-200] POST /api/auth/login — Rejects wrong password with 401 (Case v3)" time="0.0310" />
-  <testcase classname="REST API Integration" name="API-201 [API-201] POST /api/auth/login — Rejects missing credentials with 400 (Case v3)" time="0.0040" />
-  <testcase classname="REST API Integration" name="API-202 [API-202] GET /api/auth/me — Returns current authenticated user profile (Case v3)" time="0.0080" />
-  <testcase classname="REST API Integration" name="API-203 [API-203] GET /api/auth/me — Rejects missing Authorization Bearer header with 401 (Case v3)" time="0.0040" />
+  <testcase classname="REST API Integration" name="API-198 [API-198] POST /api/auth/login — Authenticates valid email returning 200 + JWT (Case v3)" time="0.0420" />
+  <testcase classname="REST API Integration" name="API-199 [API-199] POST /api/auth/login — Authenticates valid @username handle returning 200 (Case v3)" time="0.0420" />
+  <testcase classname="REST API Integration" name="API-200 [API-200] POST /api/auth/login — Rejects wrong password with 401 (Case v3)" time="0.0380" />
+  <testcase classname="REST API Integration" name="API-201 [API-201] POST /api/auth/login — Rejects missing credentials with 400 (Case v3)" time="0.0070" />
+  <testcase classname="REST API Integration" name="API-202 [API-202] GET /api/auth/me — Returns current authenticated user profile (Case v3)" time="0.0090" />
+  <testcase classname="REST API Integration" name="API-203 [API-203] GET /api/auth/me — Rejects missing Authorization Bearer header with 401 (Case v3)" time="0.0030" />
   <testcase classname="REST API Integration" name="API-204 [API-204] POST /api/auth/forgot-password — Issues reset token for existing user cleanly (Case v3)" time="0.0090" />
   <testcase classname="REST API Integration" name="API-205 [API-205] POST /api/auth/forgot-password — Handles unknown email gracefully without leaking user (Case v3)" time="0.0070" />
   <testcase classname="REST API Integration" name="API-206 [API-206] POST /api/auth/reset-password — Rejects invalid reset token with 400 (Case v3)" time="0.0070" />
-  <testcase classname="REST API Integration" name="API-207 [API-207] POST /api/auth/reset-password — Resets password cleanly with valid token (Case v3)" time="0.0430" />
-  <testcase classname="REST API Integration" name="API-208 [API-208] GET /api/dashboard/stats — Returns user KPI totals, recent projects &amp; activities (Case v3)" time="0.0220" />
-  <testcase classname="REST API Integration" name="API-209 [API-209] GET /api/projects — Lists projects belonging to authenticated user (Case v3)" time="0.0120" />
-  <testcase classname="REST API Integration" name="API-210 [API-210] GET /api/projects — Filters projects by search string &amp; language param (Case v3)" time="0.0120" />
-  <testcase classname="REST API Integration" name="API-211 [API-211] POST /api/projects — Creates new project persisting in MongoDB (201) (Case v3)" time="0.0130" />
+  <testcase classname="REST API Integration" name="API-207 [API-207] POST /api/auth/reset-password — Resets password cleanly with valid token (Case v3)" time="0.0460" />
+  <testcase classname="REST API Integration" name="API-208 [API-208] GET /api/dashboard/stats — Returns user KPI totals, recent projects &amp; activities (Case v3)" time="0.0210" />
+  <testcase classname="REST API Integration" name="API-209 [API-209] GET /api/projects — Lists projects belonging to authenticated user (Case v3)" time="0.0130" />
+  <testcase classname="REST API Integration" name="API-210 [API-210] GET /api/projects — Filters projects by search string &amp; language param (Case v3)" time="0.0140" />
+  <testcase classname="REST API Integration" name="API-211 [API-211] POST /api/projects — Creates new project persisting in MongoDB (201) (Case v3)" time="0.0170" />
   <testcase classname="REST API Integration" name="API-212 [API-212] POST /api/projects — Rejects empty project name with 400 (Case v3)" time="0.0070" />
-  <testcase classname="REST API Integration" name="API-213 [API-213] GET /api/projects/:id — Returns single project owned by requester (Case v3)" time="0.0120" />
-  <testcase classname="REST API Integration" name="API-214 [API-214] GET /api/projects/:id — Denies outsider access to private project with 403/404 (Case v3)" time="0.0120" />
-  <testcase classname="REST API Integration" name="API-215 [API-215] PUT /api/projects/:id — Updates project code, name, language &amp; modified timestamp (Case v3)" time="0.0180" />
-  <testcase classname="Socket.IO Events" name="API-216 [API-216] Socket.IO Handshake — Connects cleanly with valid Bearer JWT auth token #1" time="0.0750" />
-  <testcase classname="Socket.IO Events" name="API-217 [API-217] Socket.IO Handshake — Rejects anonymous socket connection lacking JWT token #1" time="0.0090" />
-  <testcase classname="Socket.IO Events" name="API-218 [API-218] Socket.IO room:join — Joins room namespace and emits active online member presence #1" time="0.0630" />
-  <testcase classname="Socket.IO Events" name="API-219 [API-219] Socket.IO code:change — Broadcasts editor code updates exclusively to peers in same room #1" time="0.0680" />
-  <testcase classname="Socket.IO Events" name="API-220 [API-220] Socket.IO code:change — Isolates unrelated rooms from receiving cross-room code payloads #1" time="0.1600" />
-  <testcase classname="Socket.IO Events" name="API-221 [API-221] Socket.IO code:language-change — Broadcasts selected language switch to connected room collaborators #1" time="0.0720" />
+  <testcase classname="REST API Integration" name="API-213 [API-213] GET /api/projects/:id — Returns single project owned by requester (Case v3)" time="0.0130" />
+  <testcase classname="REST API Integration" name="API-214 [API-214] GET /api/projects/:id — Denies outsider access to private project with 403/404 (Case v3)" time="0.0100" />
+  <testcase classname="REST API Integration" name="API-215 [API-215] PUT /api/projects/:id — Updates project code, name, language &amp; modified timestamp (Case v3)" time="0.0110" />
+  <testcase classname="Socket.IO Events" name="API-216 [API-216] Socket.IO Handshake — Connects cleanly with valid Bearer JWT auth token #1" time="0.0720" />
+  <testcase classname="Socket.IO Events" name="API-217 [API-217] Socket.IO Handshake — Rejects anonymous socket connection lacking JWT token #1" time="0.0160" />
+  <testcase classname="Socket.IO Events" name="API-218 [API-218] Socket.IO room:join — Joins room namespace and emits active online member presence #1" time="0.0660" />
+  <testcase classname="Socket.IO Events" name="API-219 [API-219] Socket.IO code:change — Broadcasts editor code updates exclusively to peers in same room #1" time="0.0670" />
+  <testcase classname="Socket.IO Events" name="API-220 [API-220] Socket.IO code:change — Isolates unrelated rooms from receiving cross-room code payloads #1" time="0.1620" />
+  <testcase classname="Socket.IO Events" name="API-221 [API-221] Socket.IO code:language-change — Broadcasts selected language switch to connected room collaborators #1" time="0.0700" />
   <testcase classname="Socket.IO Events" name="API-222 [API-222] Socket.IO chat:message — Broadcasts chat bubble to room peers and returns sender metadata #1" time="0.0700" />
   <testcase classname="Socket.IO Events" name="API-223 [API-223] Socket.IO typing:start — Broadcasts editor/chat typing indicator cleanly inside room #1" time="0.0630" />
-  <testcase classname="Socket.IO Events" name="API-224 [API-224] Socket.IO typing:stop — Clears typing indicator state on stop event or timeout #1" time="0.0680" />
-  <testcase classname="Socket.IO Events" name="API-225 [API-225] Socket.IO room:leave — Updates room member online status offline on leave/disconnect #1" time="0.0690" />
-  <testcase classname="Socket.IO Events" name="API-226 [API-226] Socket.IO Handshake — Connects cleanly with valid Bearer JWT auth token #2" time="0.0680" />
-  <testcase classname="Socket.IO Events" name="API-227 [API-227] Socket.IO Handshake — Rejects anonymous socket connection lacking JWT token #2" time="0.0090" />
-  <testcase classname="Socket.IO Events" name="API-228 [API-228] Socket.IO room:join — Joins room namespace and emits active online member presence #2" time="0.0770" />
-  <testcase classname="Socket.IO Events" name="API-229 [API-229] Socket.IO code:change — Broadcasts editor code updates exclusively to peers in same room #2" time="0.0630" />
-  <testcase classname="Socket.IO Events" name="API-230 [API-230] Socket.IO code:change — Isolates unrelated rooms from receiving cross-room code payloads #2" time="0.1630" />
-  <testcase classname="Socket.IO Events" name="API-231 [API-231] Socket.IO code:language-change — Broadcasts selected language switch to connected room collaborators #2" time="0.0730" />
+  <testcase classname="Socket.IO Events" name="API-224 [API-224] Socket.IO typing:stop — Clears typing indicator state on stop event or timeout #1" time="0.0830" />
+  <testcase classname="Socket.IO Events" name="API-225 [API-225] Socket.IO room:leave — Updates room member online status offline on leave/disconnect #1" time="0.0670" />
+  <testcase classname="Socket.IO Events" name="API-226 [API-226] Socket.IO Handshake — Connects cleanly with valid Bearer JWT auth token #2" time="0.0790" />
+  <testcase classname="Socket.IO Events" name="API-227 [API-227] Socket.IO Handshake — Rejects anonymous socket connection lacking JWT token #2" time="0.0190" />
+  <testcase classname="Socket.IO Events" name="API-228 [API-228] Socket.IO room:join — Joins room namespace and emits active online member presence #2" time="0.0580" />
+  <testcase classname="Socket.IO Events" name="API-229 [API-229] Socket.IO code:change — Broadcasts editor code updates exclusively to peers in same room #2" time="0.0540" />
+  <testcase classname="Socket.IO Events" name="API-230 [API-230] Socket.IO code:change — Isolates unrelated rooms from receiving cross-room code payloads #2" time="0.1490" />
+  <testcase classname="Socket.IO Events" name="API-231 [API-231] Socket.IO code:language-change — Broadcasts selected language switch to connected room collaborators #2" time="0.0630" />
   <testcase classname="Socket.IO Events" name="API-232 [API-232] Socket.IO chat:message — Broadcasts chat bubble to room peers and returns sender metadata #2" time="0.0740" />
-  <testcase classname="Socket.IO Events" name="API-233 [API-233] Socket.IO typing:start — Broadcasts editor/chat typing indicator cleanly inside room #2" time="0.0760" />
-  <testcase classname="Socket.IO Events" name="API-234 [API-234] Socket.IO typing:stop — Clears typing indicator state on stop event or timeout #2" time="0.0670" />
+  <testcase classname="Socket.IO Events" name="API-233 [API-233] Socket.IO typing:start — Broadcasts editor/chat typing indicator cleanly inside room #2" time="0.0780" />
+  <testcase classname="Socket.IO Events" name="API-234 [API-234] Socket.IO typing:stop — Clears typing indicator state on stop event or timeout #2" time="0.0720" />
   <testcase classname="Socket.IO Events" name="API-235 [API-235] Socket.IO room:leave — Updates room member online status offline on leave/disconnect #2" time="0.0690" />
-  <testcase classname="Socket.IO Events" name="API-236 [API-236] Socket.IO Handshake — Connects cleanly with valid Bearer JWT auth token #3" time="0.0650" />
-  <testcase classname="Socket.IO Events" name="API-237 [API-237] Socket.IO Handshake — Rejects anonymous socket connection lacking JWT token #3" time="0.0080" />
-  <testcase classname="Socket.IO Events" name="API-238 [API-238] Socket.IO room:join — Joins room namespace and emits active online member presence #3" time="0.0570" />
-  <testcase classname="Socket.IO Events" name="API-239 [API-239] Socket.IO code:change — Broadcasts editor code updates exclusively to peers in same room #3" time="0.0710" />
-  <testcase classname="Socket.IO Events" name="API-240 [API-240] Socket.IO code:change — Isolates unrelated rooms from receiving cross-room code payloads #3" time="0.1630" />
-  <testcase classname="Socket.IO Events" name="API-241 [API-241] Socket.IO code:language-change — Broadcasts selected language switch to connected room collaborators #3" time="0.0620" />
-  <testcase classname="Socket.IO Events" name="API-242 [API-242] Socket.IO chat:message — Broadcasts chat bubble to room peers and returns sender metadata #3" time="0.0900" />
-  <testcase classname="Socket.IO Events" name="API-243 [API-243] Socket.IO typing:start — Broadcasts editor/chat typing indicator cleanly inside room #3" time="0.0640" />
+  <testcase classname="Socket.IO Events" name="API-236 [API-236] Socket.IO Handshake — Connects cleanly with valid Bearer JWT auth token #3" time="0.0660" />
+  <testcase classname="Socket.IO Events" name="API-237 [API-237] Socket.IO Handshake — Rejects anonymous socket connection lacking JWT token #3" time="0.0100" />
+  <testcase classname="Socket.IO Events" name="API-238 [API-238] Socket.IO room:join — Joins room namespace and emits active online member presence #3" time="0.0720" />
+  <testcase classname="Socket.IO Events" name="API-239 [API-239] Socket.IO code:change — Broadcasts editor code updates exclusively to peers in same room #3" time="0.0730" />
+  <testcase classname="Socket.IO Events" name="API-240 [API-240] Socket.IO code:change — Isolates unrelated rooms from receiving cross-room code payloads #3" time="0.1570" />
+  <testcase classname="Socket.IO Events" name="API-241 [API-241] Socket.IO code:language-change — Broadcasts selected language switch to connected room collaborators #3" time="0.0730" />
+  <testcase classname="Socket.IO Events" name="API-242 [API-242] Socket.IO chat:message — Broadcasts chat bubble to room peers and returns sender metadata #3" time="0.0740" />
+  <testcase classname="Socket.IO Events" name="API-243 [API-243] Socket.IO typing:start — Broadcasts editor/chat typing indicator cleanly inside room #3" time="0.0610" />
   <testcase classname="Socket.IO Events" name="API-244 [API-244] Socket.IO typing:stop — Clears typing indicator state on stop event or timeout #3" time="0.0700" />
-  <testcase classname="Socket.IO Events" name="API-245 [API-245] Socket.IO room:leave — Updates room member online status offline on leave/disconnect #3" time="0.0700" />
-  <testcase classname="Socket.IO Events" name="API-246 [API-246] Socket.IO Handshake — Connects cleanly with valid Bearer JWT auth token #4" time="0.0650" />
-  <testcase classname="Socket.IO Events" name="API-247 [API-247] Socket.IO Handshake — Rejects anonymous socket connection lacking JWT token #4" time="0.0090" />
+  <testcase classname="Socket.IO Events" name="API-245 [API-245] Socket.IO room:leave — Updates room member online status offline on leave/disconnect #3" time="0.0540" />
+  <testcase classname="Socket.IO Events" name="API-246 [API-246] Socket.IO Handshake — Connects cleanly with valid Bearer JWT auth token #4" time="0.0700" />
+  <testcase classname="Socket.IO Events" name="API-247 [API-247] Socket.IO Handshake — Rejects anonymous socket connection lacking JWT token #4" time="0.0170" />
   <testcase classname="Socket.IO Events" name="API-248 [API-248] Socket.IO room:join — Joins room namespace and emits active online member presence #4" time="0.0470" />
   <testcase classname="Socket.IO Events" name="API-249 [API-249] Socket.IO code:change — Broadcasts editor code updates exclusively to peers in same room #4" time="0.0720" />
-  <testcase classname="Socket.IO Events" name="API-250 [API-250] Socket.IO code:change — Isolates unrelated rooms from receiving cross-room code payloads #4" time="0.1620" />
-  <testcase classname="Socket.IO Events" name="API-251 [API-251] Socket.IO code:language-change — Broadcasts selected language switch to connected room collaborators #4" time="0.0760" />
-  <testcase classname="Socket.IO Events" name="API-252 [API-252] Socket.IO chat:message — Broadcasts chat bubble to room peers and returns sender metadata #4" time="0.0700" />
-  <testcase classname="Socket.IO Events" name="API-253 [API-253] Socket.IO typing:start — Broadcasts editor/chat typing indicator cleanly inside room #4" time="0.0620" />
-  <testcase classname="Socket.IO Events" name="API-254 [API-254] Socket.IO typing:stop — Clears typing indicator state on stop event or timeout #4" time="0.0710" />
+  <testcase classname="Socket.IO Events" name="API-250 [API-250] Socket.IO code:change — Isolates unrelated rooms from receiving cross-room code payloads #4" time="0.1420" />
+  <testcase classname="Socket.IO Events" name="API-251 [API-251] Socket.IO code:language-change — Broadcasts selected language switch to connected room collaborators #4" time="0.0770" />
+  <testcase classname="Socket.IO Events" name="API-252 [API-252] Socket.IO chat:message — Broadcasts chat bubble to room peers and returns sender metadata #4" time="0.0690" />
+  <testcase classname="Socket.IO Events" name="API-253 [API-253] Socket.IO typing:start — Broadcasts editor/chat typing indicator cleanly inside room #4" time="0.0630" />
+  <testcase classname="Socket.IO Events" name="API-254 [API-254] Socket.IO typing:stop — Clears typing indicator state on stop event or timeout #4" time="0.0700" />
   <testcase classname="Socket.IO Events" name="API-255 [API-255] Socket.IO room:leave — Updates room member online status offline on leave/disconnect #4" time="0.0690" />
-  <testcase classname="Security API" name="API-256 [API-256] JWT Security — Rejects tampered signature across protected routes (401) (Vector 1)" time="0.0100" />
+  <testcase classname="Security API" name="API-256 [API-256] JWT Security — Rejects tampered signature across protected routes (401) (Vector 1)" time="0.0110" />
   <testcase classname="Security API" name="API-257 [API-257] JWT Security — Rejects malformed Bearer header across protected endpoints (401) (Vector 1)" time="0.0040" />
-  <testcase classname="Security API" name="API-258 [API-258] Data Isolation — Prevents User B from reading or modifying User A private project (403/404) (Vector 1)" time="0.0110" />
-  <testcase classname="Security API" name="API-259 [API-259] Room Authorization — Blocks uninvited User B from joining/reading/writing Private Room (403) (Vector 1)" time="0.0300" />
-  <testcase classname="Security API" name="API-260 [API-260] Password Security — Excludes passwordHash/resetToken from all user &amp; developer JSON responses (Vector 1)" time="0.0060" />
+  <testcase classname="Security API" name="API-258 [API-258] Data Isolation — Prevents User B from reading or modifying User A private project (403/404) (Vector 1)" time="0.0100" />
+  <testcase classname="Security API" name="API-259 [API-259] Room Authorization — Blocks uninvited User B from joining/reading/writing Private Room (403) (Vector 1)" time="0.0280" />
+  <testcase classname="Security API" name="API-260 [API-260] Password Security — Excludes passwordHash/resetToken from all user &amp; developer JSON responses (Vector 1)" time="0.0070" />
   <testcase classname="Security API" name="API-261 [API-261] NoSQL Injection — Resists Mongo operator payloads like {&quot;$ne&quot;:&quot;&quot;} on login, register, search (Vector 1)" time="0.0050" />
-  <testcase classname="Security API" name="API-262 [API-262] XSS Sanitization — Handles &lt;script&gt;alert(1)&lt;/script&gt; safely without server execution or crash (Vector 1)" time="0.0090" />
-  <testcase classname="Security API" name="API-263 [API-263] Input Size Limits — Enforces express JSON body limit (2mb) cleanly returning 413 on oversize (Vector 1)" time="0.0180" />
+  <testcase classname="Security API" name="API-262 [API-262] XSS Sanitization — Handles &lt;script&gt;alert(1)&lt;/script&gt; safely without server execution or crash (Vector 1)" time="0.0110" />
+  <testcase classname="Security API" name="API-263 [API-263] Input Size Limits — Enforces express JSON body limit (2mb) cleanly returning 413 on oversize (Vector 1)" time="0.0240" />
   <testcase classname="Security API" name="API-264 [API-264] Rate Limiting — Verifies express-rate-limit headers &amp; throttling policy behavior (Vector 1)" time="0.0080" />
-  <testcase classname="Security API" name="API-265 [API-265] Helmet &amp; CORS — Includes Helmet security headers and rejects disallowed production origin (Vector 1)" time="0.0070" />
+  <testcase classname="Security API" name="API-265 [API-265] Helmet &amp; CORS — Includes Helmet security headers and rejects disallowed production origin (Vector 1)" time="0.0100" />
   <testcase classname="Security API" name="API-266 [API-266] JWT Security — Rejects tampered signature across protected routes (401) (Vector 2)" time="0.0030" />
-  <testcase classname="Security API" name="API-267 [API-267] JWT Security — Rejects malformed Bearer header across protected endpoints (401) (Vector 2)" time="0.0040" />
-  <testcase classname="Security API" name="API-268 [API-268] Data Isolation — Prevents User B from reading or modifying User A private project (403/404) (Vector 2)" time="0.0090" />
-  <testcase classname="Security API" name="API-269 [API-269] Room Authorization — Blocks uninvited User B from joining/reading/writing Private Room (403) (Vector 2)" time="0.0300" />
-  <testcase classname="Security API" name="API-270 [API-270] Password Security — Excludes passwordHash/resetToken from all user &amp; developer JSON responses (Vector 2)" time="0.0080" />
-  <testcase classname="Security API" name="API-271 [API-271] NoSQL Injection — Resists Mongo operator payloads like {&quot;$ne&quot;:&quot;&quot;} on login, register, search (Vector 2)" time="0.0060" />
-  <testcase classname="Security API" name="API-272 [API-272] XSS Sanitization — Handles &lt;script&gt;alert(1)&lt;/script&gt; safely without server execution or crash (Vector 2)" time="0.0090" />
-  <testcase classname="Security API" name="API-273 [API-273] Input Size Limits — Enforces express JSON body limit (2mb) cleanly returning 413 on oversize (Vector 2)" time="0.0150" />
-  <testcase classname="Security API" name="API-274 [API-274] Rate Limiting — Verifies express-rate-limit headers &amp; throttling policy behavior (Vector 2)" time="0.0090" />
-  <testcase classname="Security API" name="API-275 [API-275] Helmet &amp; CORS — Includes Helmet security headers and rejects disallowed production origin (Vector 2)" time="0.0110" />
-  <testcase classname="Security API" name="API-276 [API-276] JWT Security — Rejects tampered signature across protected routes (401) (Vector 3)" time="0.0040" />
-  <testcase classname="Security API" name="API-277 [API-277] JWT Security — Rejects malformed Bearer header across protected endpoints (401) (Vector 3)" time="0.0040" />
-  <testcase classname="Security API" name="API-278 [API-278] Data Isolation — Prevents User B from reading or modifying User A private project (403/404) (Vector 3)" time="0.0100" />
-  <testcase classname="Security API" name="API-279 [API-279] Room Authorization — Blocks uninvited User B from joining/reading/writing Private Room (403) (Vector 3)" time="0.0230" />
-  <testcase classname="Security API" name="API-280 [API-280] Password Security — Excludes passwordHash/resetToken from all user &amp; developer JSON responses (Vector 3)" time="0.0070" />
-  <testcase classname="Security API" name="API-281 [API-281] NoSQL Injection — Resists Mongo operator payloads like {&quot;$ne&quot;:&quot;&quot;} on login, register, search (Vector 3)" time="0.0040" />
-  <testcase classname="Security API" name="API-282 [API-282] XSS Sanitization — Handles &lt;script&gt;alert(1)&lt;/script&gt; safely without server execution or crash (Vector 3)" time="0.0080" />
-  <testcase classname="Security API" name="API-283 [API-283] Input Size Limits — Enforces express JSON body limit (2mb) cleanly returning 413 on oversize (Vector 3)" time="0.0160" />
-  <testcase classname="Security API" name="API-284 [API-284] Rate Limiting — Verifies express-rate-limit headers &amp; throttling policy behavior (Vector 3)" time="0.0090" />
+  <testcase classname="Security API" name="API-267 [API-267] JWT Security — Rejects malformed Bearer header across protected endpoints (401) (Vector 2)" time="0.0030" />
+  <testcase classname="Security API" name="API-268 [API-268] Data Isolation — Prevents User B from reading or modifying User A private project (403/404) (Vector 2)" time="0.0100" />
+  <testcase classname="Security API" name="API-269 [API-269] Room Authorization — Blocks uninvited User B from joining/reading/writing Private Room (403) (Vector 2)" time="0.0230" />
+  <testcase classname="Security API" name="API-270 [API-270] Password Security — Excludes passwordHash/resetToken from all user &amp; developer JSON responses (Vector 2)" time="0.0090" />
+  <testcase classname="Security API" name="API-271 [API-271] NoSQL Injection — Resists Mongo operator payloads like {&quot;$ne&quot;:&quot;&quot;} on login, register, search (Vector 2)" time="0.0050" />
+  <testcase classname="Security API" name="API-272 [API-272] XSS Sanitization — Handles &lt;script&gt;alert(1)&lt;/script&gt; safely without server execution or crash (Vector 2)" time="0.0110" />
+  <testcase classname="Security API" name="API-273 [API-273] Input Size Limits — Enforces express JSON body limit (2mb) cleanly returning 413 on oversize (Vector 2)" time="0.0180" />
+  <testcase classname="Security API" name="API-274 [API-274] Rate Limiting — Verifies express-rate-limit headers &amp; throttling policy behavior (Vector 2)" time="0.0080" />
+  <testcase classname="Security API" name="API-275 [API-275] Helmet &amp; CORS — Includes Helmet security headers and rejects disallowed production origin (Vector 2)" time="0.0120" />
+  <testcase classname="Security API" name="API-276 [API-276] JWT Security — Rejects tampered signature across protected routes (401) (Vector 3)" time="0.0030" />
+  <testcase classname="Security API" name="API-277 [API-277] JWT Security — Rejects malformed Bearer header across protected endpoints (401) (Vector 3)" time="0.0030" />
+  <testcase classname="Security API" name="API-278 [API-278] Data Isolation — Prevents User B from reading or modifying User A private project (403/404) (Vector 3)" time="0.0110" />
+  <testcase classname="Security API" name="API-279 [API-279] Room Authorization — Blocks uninvited User B from joining/reading/writing Private Room (403) (Vector 3)" time="0.0240" />
+  <testcase classname="Security API" name="API-280 [API-280] Password Security — Excludes passwordHash/resetToken from all user &amp; developer JSON responses (Vector 3)" time="0.0080" />
+  <testcase classname="Security API" name="API-281 [API-281] NoSQL Injection — Resists Mongo operator payloads like {&quot;$ne&quot;:&quot;&quot;} on login, register, search (Vector 3)" time="0.0060" />
+  <testcase classname="Security API" name="API-282 [API-282] XSS Sanitization — Handles &lt;script&gt;alert(1)&lt;/script&gt; safely without server execution or crash (Vector 3)" time="0.0090" />
+  <testcase classname="Security API" name="API-283 [API-283] Input Size Limits — Enforces express JSON body limit (2mb) cleanly returning 413 on oversize (Vector 3)" time="0.0170" />
+  <testcase classname="Security API" name="API-284 [API-284] Rate Limiting — Verifies express-rate-limit headers &amp; throttling policy behavior (Vector 3)" time="0.0250" />
   <testcase classname="Security API" name="API-285 [API-285] Helmet &amp; CORS — Includes Helmet security headers and rejects disallowed production origin (Vector 3)" time="0.0080" />
-  <testcase classname="Security API" name="API-286 [API-286] JWT Security — Rejects tampered signature across protected routes (401) (Vector 4)" time="0.0040" />
-  <testcase classname="Security API" name="API-287 [API-287] JWT Security — Rejects malformed Bearer header across protected endpoints (401) (Vector 4)" time="0.0050" />
-  <testcase classname="Security API" name="API-288 [API-288] Data Isolation — Prevents User B from reading or modifying User A private project (403/404) (Vector 4)" time="0.0380" />
-  <testcase classname="Security API" name="API-289 [API-289] Room Authorization — Blocks uninvited User B from joining/reading/writing Private Room (403) (Vector 4)" time="0.0240" />
-  <testcase classname="Security API" name="API-290 [API-290] Password Security — Excludes passwordHash/resetToken from all user &amp; developer JSON responses (Vector 4)" time="0.0060" />
-  <testcase classname="Security API" name="API-291 [API-291] NoSQL Injection — Resists Mongo operator payloads like {&quot;$ne&quot;:&quot;&quot;} on login, register, search (Vector 4)" time="0.0070" />
-  <testcase classname="Security API" name="API-292 [API-292] XSS Sanitization — Handles &lt;script&gt;alert(1)&lt;/script&gt; safely without server execution or crash (Vector 4)" time="0.0100" />
-  <testcase classname="Security API" name="API-293 [API-293] Input Size Limits — Enforces express JSON body limit (2mb) cleanly returning 413 on oversize (Vector 4)" time="0.0210" />
+  <testcase classname="Security API" name="API-286 [API-286] JWT Security — Rejects tampered signature across protected routes (401) (Vector 4)" time="0.0050" />
+  <testcase classname="Security API" name="API-287 [API-287] JWT Security — Rejects malformed Bearer header across protected endpoints (401) (Vector 4)" time="0.0030" />
+  <testcase classname="Security API" name="API-288 [API-288] Data Isolation — Prevents User B from reading or modifying User A private project (403/404) (Vector 4)" time="0.0110" />
+  <testcase classname="Security API" name="API-289 [API-289] Room Authorization — Blocks uninvited User B from joining/reading/writing Private Room (403) (Vector 4)" time="0.0330" />
+  <testcase classname="Security API" name="API-290 [API-290] Password Security — Excludes passwordHash/resetToken from all user &amp; developer JSON responses (Vector 4)" time="0.0070" />
+  <testcase classname="Security API" name="API-291 [API-291] NoSQL Injection — Resists Mongo operator payloads like {&quot;$ne&quot;:&quot;&quot;} on login, register, search (Vector 4)" time="0.0050" />
+  <testcase classname="Security API" name="API-292 [API-292] XSS Sanitization — Handles &lt;script&gt;alert(1)&lt;/script&gt; safely without server execution or crash (Vector 4)" time="0.0090" />
+  <testcase classname="Security API" name="API-293 [API-293] Input Size Limits — Enforces express JSON body limit (2mb) cleanly returning 413 on oversize (Vector 4)" time="0.0190" />
   <testcase classname="Security API" name="API-294 [API-294] Rate Limiting — Verifies express-rate-limit headers &amp; throttling policy behavior (Vector 4)" time="0.0100" />
-  <testcase classname="Security API" name="API-295 [API-295] Helmet &amp; CORS — Includes Helmet security headers and rejects disallowed production origin (Vector 4)" time="0.0110" />
-  <testcase classname="Security API" name="API-296 [API-296] JWT Security — Rejects tampered signature across protected routes (401) (Vector 5)" time="0.0040" />
-  <testcase classname="Security API" name="API-297 [API-297] JWT Security — Rejects malformed Bearer header across protected endpoints (401) (Vector 5)" time="0.0070" />
-  <testcase classname="Security API" name="API-298 [API-298] Data Isolation — Prevents User B from reading or modifying User A private project (403/404) (Vector 5)" time="0.0100" />
-  <testcase classname="Security API" name="API-299 [API-299] Room Authorization — Blocks uninvited User B from joining/reading/writing Private Room (403) (Vector 5)" time="0.0280" />
-  <testcase classname="Security API" name="API-300 [API-300] Password Security — Excludes passwordHash/resetToken from all user &amp; developer JSON responses (Vector 5)" time="0.0080" />
+  <testcase classname="Security API" name="API-295 [API-295] Helmet &amp; CORS — Includes Helmet security headers and rejects disallowed production origin (Vector 4)" time="0.0090" />
+  <testcase classname="Security API" name="API-296 [API-296] JWT Security — Rejects tampered signature across protected routes (401) (Vector 5)" time="0.0030" />
+  <testcase classname="Security API" name="API-297 [API-297] JWT Security — Rejects malformed Bearer header across protected endpoints (401) (Vector 5)" time="0.0040" />
+  <testcase classname="Security API" name="API-298 [API-298] Data Isolation — Prevents User B from reading or modifying User A private project (403/404) (Vector 5)" time="0.0090" />
+  <testcase classname="Security API" name="API-299 [API-299] Room Authorization — Blocks uninvited User B from joining/reading/writing Private Room (403) (Vector 5)" time="0.0250" />
+  <testcase classname="Security API" name="API-300 [API-300] Password Security — Excludes passwordHash/resetToken from all user &amp; developer JSON responses (Vector 5)" time="0.0060" />
 </testsuite>
