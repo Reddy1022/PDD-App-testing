@@ -11,12 +11,11 @@ import {
 } from 'react-native';
 import { useAuth } from '../context/AuthContext';
 import { classifyApiError } from '../services/api';
-import { PRODUCTION_BACKEND_URL } from '../config/env';
-import { ConnectionChip, PrimaryButton } from '../components/CommonUI';
+import { PrimaryButton } from '../components/CommonUI';
 import { COLORS } from '../theme/colors';
 
 const LoginScreen = ({ navigation }) => {
-  const { login, backendStatus, verifyHealth } = useAuth();
+  const { login } = useAuth();
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [showPass, setShowPass] = useState(false);
@@ -57,21 +56,7 @@ const LoginScreen = ({ navigation }) => {
         </View>
 
         <View style={styles.card}>
-          <View style={styles.cardHeaderRow}>
-            <Text style={styles.heading}>Welcome back</Text>
-            <TouchableOpacity onPress={verifyHealth}>
-              <ConnectionChip
-                connected={backendStatus === 'online'}
-                label={
-                  backendStatus === 'online'
-                    ? 'Server Online'
-                    : backendStatus === 'checking'
-                    ? 'Checking...'
-                    : 'Server Offline'
-                }
-              />
-            </TouchableOpacity>
-          </View>
+          <Text style={styles.heading}>Welcome back</Text>
           <Text style={styles.subtext}>
             Sign in to sync coding rooms, projects & chat across web and Android.
           </Text>
@@ -137,8 +122,6 @@ const LoginScreen = ({ navigation }) => {
             </TouchableOpacity>
           </View>
         </View>
-
-        <Text style={styles.serverCaption}>Backend: {PRODUCTION_BACKEND_URL}</Text>
       </ScrollView>
     </KeyboardAvoidingView>
   );
@@ -166,13 +149,7 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     padding: 20,
   },
-  cardHeaderRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 6,
-  },
-  heading: { color: COLORS.text, fontSize: 22, fontWeight: '800' },
+  heading: { color: COLORS.text, fontSize: 22, fontWeight: '800', marginBottom: 6 },
   subtext: { color: COLORS.textMuted, fontSize: 13, marginBottom: 16, lineHeight: 18 },
   errorBox: {
     backgroundColor: COLORS.roseSoft,
@@ -208,7 +185,6 @@ const styles = StyleSheet.create({
   footerRow: { flexDirection: 'row', justifyContent: 'center', marginTop: 18 },
   footerMuted: { color: COLORS.textMuted, fontSize: 13 },
   linkText: { color: COLORS.primary, fontWeight: '700', fontSize: 13 },
-  serverCaption: { textAlign: 'center', color: COLORS.textDim, fontSize: 11, marginTop: 18 },
 });
 
 export default LoginScreen;
