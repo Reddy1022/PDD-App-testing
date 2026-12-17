@@ -69,6 +69,7 @@ const RoomWorkspacePage = () => {
   const [rightTab, setRightTab] = useState('chat'); // 'chat' | 'members' | 'activity'
   const [showSidebar, setShowSidebar] = useState(true);
   const [showRunner, setShowRunner] = useState(true);
+  const [plainEditor, setPlainEditor] = useState(false);
 
   const [chatInput, setChatInput] = useState('');
   const [sendingChat, setSendingChat] = useState(false);
@@ -706,6 +707,17 @@ const RoomWorkspacePage = () => {
               ))}
             </select>
 
+            <button
+              type="button"
+              onClick={() => setPlainEditor((prev) => !prev)}
+              className={`cc-btn-secondary py-1.5 px-2.5 text-xs ${
+                plainEditor ? 'border-violet-500/60 bg-violet-600/20 text-violet-200' : ''
+              }`}
+              title="Switch between Monaco IDE and Plain Text Code Editor"
+            >
+              <span>{plainEditor ? 'Monaco IDE' : 'Simple Editor'}</span>
+            </button>
+
             <button type="button" onClick={handleFormat} className="cc-btn-secondary py-1.5 px-2.5 text-xs" title="Format Code">
               <Wand2 className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Format</span>
@@ -788,29 +800,48 @@ const RoomWorkspacePage = () => {
         <div className="flex-1 flex flex-col lg:flex-row overflow-hidden">
           {/* Left: Monaco Editor + Runner */}
           <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
-            <div className="flex-1 min-h-[240px]">
-              <Editor
-                key={normalizedRoomCode || 'room-editor'}
-                height="100%"
-                theme="vs-dark"
-                language={LANGUAGES[language]?.monacoLanguage || 'javascript'}
-                defaultValue={code}
-                onChange={handleEditorChange}
-                onMount={(editor) => {
-                  editorRef.current = editor;
-                }}
-                options={{
-                  fontSize: prefs.fontSize,
-                  tabSize: prefs.tabSize,
-                  minimap: { enabled: prefs.minimap },
-                  wordWrap: prefs.wordWrap,
-                  lineNumbers: 'on',
-                  fontFamily: "'JetBrains Mono', monospace",
-                  automaticLayout: true,
-                  scrollBeyondLastLine: false,
-                  padding: { top: 12 },
-                }}
-              />
+            <div
+              className="flex-1 min-h-[240px]"
+              onClick={() => {
+                if (!plainEditor) editorRef.current?.focus();
+              }}
+            >
+              {plainEditor ? (
+                <textarea
+                  value={code}
+                  onChange={(e) => handleEditorChange(e.target.value)}
+                  spellCheck={false}
+                  autoCapitalize="off"
+                  autoCorrect="off"
+                  className="w-full h-full min-h-[240px] bg-[#1e1e1e] text-slate-100 font-mono text-sm p-4 resize-none focus:outline-none leading-relaxed"
+                  placeholder="Write your code here..."
+                />
+              ) : (
+                <Editor
+                  key={normalizedRoomCode || 'room-editor'}
+                  height="100%"
+                  theme="vs-dark"
+                  language={LANGUAGES[language]?.monacoLanguage || 'javascript'}
+                  defaultValue={code}
+                  onChange={handleEditorChange}
+                  onMount={(editor) => {
+                    editorRef.current = editor;
+                    editor.focus();
+                  }}
+                  options={{
+                    fontSize: prefs.fontSize,
+                    tabSize: prefs.tabSize,
+                    minimap: { enabled: prefs.minimap },
+                    wordWrap: prefs.wordWrap,
+                    lineNumbers: 'on',
+                    fontFamily: "'JetBrains Mono', monospace",
+                    automaticLayout: true,
+                    scrollBeyondLastLine: false,
+                    padding: { top: 12 },
+                    editContext: false,
+                  }}
+                />
+              )}
             </div>
 
             {showRunner && <CodeExecutionPanel code={code} language={language} compact />}

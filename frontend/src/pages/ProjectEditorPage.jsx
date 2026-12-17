@@ -215,7 +215,10 @@ const ProjectEditorPage = () => {
         </div>
 
         {/* Editor */}
-        <div className="flex-1 min-h-[260px]">
+        <div
+          className="flex-1 min-h-[260px]"
+          onClick={() => editorRef.current?.focus()}
+        >
           <Editor
             height="100%"
             theme="vs-dark"
@@ -224,6 +227,7 @@ const ProjectEditorPage = () => {
             onChange={(val) => setCode(val ?? '')}
             onMount={(editor) => {
               editorRef.current = editor;
+              editor.focus();
             }}
             options={{
               fontSize: prefs.fontSize,
@@ -234,6 +238,7 @@ const ProjectEditorPage = () => {
               automaticLayout: true,
               scrollBeyondLastLine: false,
               padding: { top: 14 },
+              editContext: false,
             }}
           />
         </div>
