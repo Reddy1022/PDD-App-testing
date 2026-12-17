@@ -117,9 +117,6 @@ export default function RoomWorkspaceScreen({ route, navigation }) {
       if (!ydocRef.current) {
         ydocRef.current = new Y.Doc();
       }
-      if (ydocRef.current.getText('code').toString() !== (r.code || '')) {
-        applyLocalTextToYDoc(ydocRef.current, r.code || '', 'bootstrap');
-      }
     } catch (err) {
       showBanner(classifyApiError(err, 'Failed to load coding room.').message, 'error');
       navigation.goBack();
@@ -209,11 +206,14 @@ export default function RoomWorkspaceScreen({ route, navigation }) {
     const onCodeUpdate = (payload) => {
       if (payload?.roomId !== normalizedRoomCode) return;
       if (typeof payload.code === 'string') {
-        applyingRemoteRef.current = true;
-        setCode(payload.code);
-        applyingRemoteRef.current = false;
-        if (ydocRef.current && ydocRef.current.getText('code').toString() !== payload.code) {
-          applyLocalTextToYDoc(ydocRef.current, payload.code, 'bootstrap');
+        const currentYText = ydocRef.current?.getText('code').toString();
+        if (currentYText !== payload.code) {
+          applyingRemoteRef.current = true;
+          setCode(payload.code);
+          applyingRemoteRef.current = false;
+          if (ydocRef.current) {
+            applyLocalTextToYDoc(ydocRef.current, payload.code, 'bootstrap');
+          }
         }
       }
       if (payload.language) setLanguage(payload.language);

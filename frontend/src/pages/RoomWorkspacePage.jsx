@@ -106,27 +106,48 @@ const RoomWorkspacePage = () => {
 
   const normalizedRoomCode = (room?.roomId || roomId || '').toUpperCase();
 
-  // Apply remote code cleanly without resetting local cursor when possible
+  // Apply remote code via minimal diff so local cursor, typing, and undo history stay intact
   const applyRemoteCodeToEditor = useCallback((nextCode) => {
     setCode(nextCode);
     const editor = editorRef.current;
     if (!editor) return;
     const model = editor.getModel();
-    if (!model || model.getValue() === nextCode) return;
+    if (!model) return;
+    const currentVal = model.getValue();
+    if (currentVal === nextCode) return;
 
-    const currentSelection = editor.getSelection();
-    isApplyingRemoteRef.current = true;
-    editor.executeEdits('remote-sync', [
-      {
-        range: model.getFullModelRange(),
-        text: nextCode,
-        forceMoveMarkers: true,
-      },
-    ]);
-    if (currentSelection) {
-      editor.setSelection(currentSelection);
+    let start = 0;
+    const minLen = Math.min(currentVal.length, nextCode.length);
+    while (start < minLen && currentVal[start] === nextCode[start]) start += 1;
+
+    let prevEnd = currentVal.length;
+    let nextEnd = nextCode.length;
+    while (prevEnd > start && nextEnd > start && currentVal[prevEnd - 1] === nextCode[nextEnd - 1]) {
+      prevEnd -= 1;
+      nextEnd -= 1;
     }
-    isApplyingRemoteRef.current = false;
+
+    const startPos = model.getPositionAt(start);
+    const endPos = model.getPositionAt(prevEnd);
+    const replacement = nextCode.slice(start, nextEnd);
+
+    isApplyingRemoteRef.current = true;
+    try {
+      editor.executeEdits('remote-sync', [
+        {
+          range: {
+            startLineNumber: startPos.lineNumber,
+            startColumn: startPos.column,
+            endLineNumber: endPos.lineNumber,
+            endColumn: endPos.column,
+          },
+          text: replacement,
+          forceMoveMarkers: false,
+        },
+      ]);
+    } finally {
+      isApplyingRemoteRef.current = false;
+    }
   }, []);
 
   // Load room metadata & message history via REST (ensuring membership via /join if needed)
@@ -152,12 +173,9 @@ const RoomWorkspacePage = () => {
         setIsCreator(
           roomRes.data.isCreator ?? r.creator?._id === user?._id ?? r.creator === user?._id
         );
-        setCode(r.code || '');
-        if (!ydocRef.current) {
-          ydocRef.current = createYDoc(r.code || '');
-        } else {
-          applyLocalTextToYDoc(ydocRef.current, r.code || '', 'bootstrap');
-        }
+        // Keep Y.Doc empty until server yjsState arrives so initial text is never duplicated
+        ydocRef.current = createYDoc('');
+        applyRemoteCodeToEditor(r.code || '');
         setLanguage(r.language || 'javascript');
         setMembers(roomRes.data.members || []);
         setActivityHistory((r.activityHistory || []).slice(-20).reverse());
@@ -202,7 +220,7 @@ const RoomWorkspacePage = () => {
         if (ack && !ack.ok) {
           toast.error(ack.message || 'Socket sync error');
         } else if (ack?.yjsState) {
-          if (!ydocRef.current) ydocRef.current = createYDoc('');
+          ydocRef.current = createYDoc('');
           const merged = applyRemoteYUpdate(ydocRef.current, ack.yjsState, 'remote-sync');
           applyRemoteCodeToEditor(merged);
         }
@@ -216,7 +234,7 @@ const RoomWorkspacePage = () => {
     const handleSync = (payload) => {
       if (payload.roomId !== codeId) return;
       if (payload.yjsState) {
-        if (!ydocRef.current) ydocRef.current = createYDoc('');
+        ydocRef.current = createYDoc('');
         const merged = applyRemoteYUpdate(ydocRef.current, payload.yjsState, 'remote-sync');
         applyRemoteCodeToEditor(merged);
       } else if (typeof payload.code === 'string') {
@@ -240,9 +258,12 @@ const RoomWorkspacePage = () => {
     const handleCodeUpdate = (payload) => {
       if (payload.roomId !== codeId) return;
       if (typeof payload.code === 'string') {
-        if (!ydocRef.current) ydocRef.current = createYDoc(payload.code);
-        else applyLocalTextToYDoc(ydocRef.current, payload.code, 'bootstrap');
-        applyRemoteCodeToEditor(payload.code);
+        const yjsText = ydocRef.current?.getText('code').toString();
+        if (yjsText !== payload.code) {
+          if (!ydocRef.current) ydocRef.current = createYDoc(payload.code);
+          else applyLocalTextToYDoc(ydocRef.current, payload.code, 'bootstrap');
+          applyRemoteCodeToEditor(payload.code);
+        }
       }
       if (payload.language) {
         setLanguage(payload.language);
@@ -769,10 +790,11 @@ const RoomWorkspacePage = () => {
           <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
             <div className="flex-1 min-h-[240px]">
               <Editor
+                key={normalizedRoomCode || 'room-editor'}
                 height="100%"
                 theme="vs-dark"
                 language={LANGUAGES[language]?.monacoLanguage || 'javascript'}
-                value={code}
+                defaultValue={code}
                 onChange={handleEditorChange}
                 onMount={(editor) => {
                   editorRef.current = editor;
