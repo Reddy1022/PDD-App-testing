@@ -24,18 +24,29 @@ const notificationRoutes = require('./routes/notificationRoutes');
 const executeRoutes = require('./routes/executeRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
 
+const buildAllowedOrigins = (...sources) => {
+  const list = sources
+    .filter(Boolean)
+    .flatMap((raw) => String(raw).split(','))
+    .map((o) => o.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
+  return [...new Set(list)];
+};
+
 const createApp = () => {
   const app = express();
+  app.set('trust proxy', 1);
 
-  const allowedOrigins = (process.env.CLIENT_URL || process.env.FRONTEND_URL || 'http://localhost:5173')
-    .split(',')
-    .map((o) => o.trim())
-    .filter(Boolean);
+  const allowedOrigins = buildAllowedOrigins(
+    process.env.CLIENT_URL || process.env.FRONTEND_URL || 'http://localhost:5173',
+    process.env.RENDER_EXTERNAL_URL
+  );
 
   const isOriginAllowed = (origin) => {
     if (!origin) return true;
     if (process.env.NODE_ENV !== 'production') return true;
-    return allowedOrigins.includes(origin) || allowedOrigins.includes('*');
+    const normalized = origin.trim().replace(/\/+$/, '');
+    return allowedOrigins.includes(normalized) || allowedOrigins.includes('*');
   };
 
   app.use(
@@ -143,15 +154,13 @@ const createServer = () => {
   const app = createApp();
   const server = http.createServer(app);
 
-  const allowedOrigins = (
+  const allowedOrigins = buildAllowedOrigins(
     process.env.SOCKET_CORS_ORIGIN ||
-    process.env.CLIENT_URL ||
-    process.env.FRONTEND_URL ||
-    'http://localhost:5173'
-  )
-    .split(',')
-    .map((o) => o.trim())
-    .filter(Boolean);
+      process.env.CLIENT_URL ||
+      process.env.FRONTEND_URL ||
+      'http://localhost:5173',
+    process.env.RENDER_EXTERNAL_URL
+  );
 
   const io = new Server(server, {
     cors: {

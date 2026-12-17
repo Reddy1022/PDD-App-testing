@@ -5,19 +5,39 @@ const mongoose = require('mongoose');
 
 let memoryServer = null;
 
+const redactMongoUri = (uri) =>
+  String(uri || '').replace(/\/\/([^:@/]+):([^@/]+)@/, '//$1:***@');
+
 const connectDB = async () => {
-  const uri = process.env.MONGODB_URI || process.env.DATABASE_URL || 'mongodb://127.0.0.1:27017/codeconnect';
-  const allowInMemoryFallback = process.env.USE_IN_MEMORY_DB === 'true';
+  const isProduction = process.env.NODE_ENV === 'production' || process.env.RENDER === 'true';
+  const envUri = (process.env.MONGODB_URI || process.env.DATABASE_URL || '').trim();
+
+  if (isProduction) {
+    if (!envUri) {
+      throw new Error(
+        'MONGODB_URI environment variable is required in production. Set your MongoDB Atlas connection string.'
+      );
+    }
+    if (/^(mongodb(\+srv)?:\/\/)?(127\.0\.0\.1|localhost)(:|\/|$)/i.test(envUri)) {
+      throw new Error(
+        'Production deployment cannot connect to localhost MongoDB. Set MONGODB_URI to your MongoDB Atlas cluster URI.'
+      );
+    }
+  }
+
+  const uri = envUri || 'mongodb://127.0.0.1:27017/codeconnect';
+  const allowInMemoryFallback = !isProduction && process.env.USE_IN_MEMORY_DB === 'true';
 
   try {
     const conn = await mongoose.connect(uri, {
-      serverSelectionTimeoutMS: allowInMemoryFallback ? 2500 : 10000,
+      serverSelectionTimeoutMS: allowInMemoryFallback ? 2500 : 15000,
+      maxPoolSize: 20,
     });
-    console.log(`MongoDB connected: ${conn.connection.host}`);
+    console.log(`MongoDB connected (${conn.connection.host}/${conn.connection.name})`);
     return conn;
   } catch (err) {
     if (!allowInMemoryFallback) {
-      console.error('MongoDB connection error:', err.message);
+      console.error(`MongoDB connection error (${redactMongoUri(uri)}):`, err.message);
       throw err;
     }
 

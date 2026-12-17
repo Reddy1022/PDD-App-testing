@@ -12,7 +12,7 @@
       "durationMs": 4,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.507Z"
+      "executedAt": "2026-12-17T04:04:04.606Z"
     },
     {
       "testCaseId": "DEP-002",
@@ -23,7 +23,7 @@
       "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.509Z"
+      "executedAt": "2026-12-17T04:04:04.608Z"
     },
     {
       "testCaseId": "DEP-003",
@@ -34,7 +34,7 @@
       "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.511Z"
+      "executedAt": "2026-12-17T04:04:04.610Z"
     },
     {
       "testCaseId": "DEP-004",
@@ -42,10 +42,10 @@
       "screenOrApi": "frontend/package.json",
       "title": "[DEP-004] React 18, Vite, Tailwind, Monaco & Socket.IO client dependencies pinned cleanly",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.515Z"
+      "executedAt": "2026-12-17T04:04:04.612Z"
     },
     {
       "testCaseId": "DEP-005",
@@ -56,7 +56,7 @@
       "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.518Z"
+      "executedAt": "2026-12-17T04:04:04.619Z"
     },
     {
       "testCaseId": "DEP-006",
@@ -64,10 +64,10 @@
       "screenOrApi": "backend/server.js",
       "title": "[DEP-006] createApp factory exports Express & HTTP server without immediate crash",
       "status": "PASS",
-      "durationMs": 0,
+      "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.519Z"
+      "executedAt": "2026-12-17T04:04:04.620Z"
     },
     {
       "testCaseId": "DEP-007",
@@ -78,7 +78,7 @@
       "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.522Z"
+      "executedAt": "2026-12-17T04:04:04.621Z"
     },
     {
       "testCaseId": "DEP-008",
@@ -86,10 +86,10 @@
       "screenOrApi": "frontend/capacitor.config.json",
       "title": "[DEP-008] Capacitor appId com.codeconnect.app & webDir dist aligned",
       "status": "PASS",
-      "durationMs": 2,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.524Z"
+      "executedAt": "2026-12-17T04:04:04.630Z"
     },
     {
       "testCaseId": "DEP-009",
@@ -97,10 +97,10 @@
       "screenOrApi": "AndroidManifest.xml",
       "title": "[DEP-009] Android INTERNET permission & usesCleartextTraffic configured cleanly",
       "status": "PASS",
-      "durationMs": 3,
+      "durationMs": 4,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.528Z"
+      "executedAt": "2026-12-17T04:04:04.636Z"
     },
     {
       "testCaseId": "DEP-010",
@@ -108,10 +108,10 @@
       "screenOrApi": "testing/*",
       "title": "[DEP-010] All 6 testing module package manifests & Excel generator valid",
       "status": "PASS",
-      "durationMs": 0,
+      "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.530Z"
+      "executedAt": "2026-12-17T04:04:04.638Z"
     },
     {
       "testCaseId": "DEP-011",
@@ -119,10 +119,10 @@
       "screenOrApi": "frontend/dist/index.html",
       "title": "[DEP-011] Vite production index.html exists and references compiled assets (Artifact Audit #2)",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.533Z"
+      "executedAt": "2026-12-17T04:04:04.641Z"
     },
     {
       "testCaseId": "DEP-012",
@@ -130,10 +130,10 @@
       "screenOrApi": "frontend/dist/assets",
       "title": "[DEP-012] Compiled JS bundle non-empty and free of dev localhost hardcoding (Artifact Audit #2)",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.534Z"
+      "executedAt": "2026-12-17T04:04:04.643Z"
     },
     {
       "testCaseId": "DEP-013",
@@ -141,10 +141,10 @@
       "screenOrApi": "frontend/dist/assets",
       "title": "[DEP-013] Compiled Tailwind CSS stylesheet non-empty and minified (Artifact Audit #2)",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.536Z"
+      "executedAt": "2026-12-17T04:04:04.644Z"
     },
     {
       "testCaseId": "DEP-014",
@@ -155,7 +155,7 @@
       "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.538Z"
+      "executedAt": "2026-12-17T04:04:04.646Z"
     },
     {
       "testCaseId": "DEP-015",
@@ -166,7 +166,7 @@
       "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.540Z"
+      "executedAt": "2026-12-17T04:04:04.647Z"
     },
     {
       "testCaseId": "DEP-016",
@@ -174,10 +174,10 @@
       "screenOrApi": "backend/server.js",
       "title": "[DEP-016] createApp factory exports Express & HTTP server without immediate crash (Artifact Audit #2)",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.541Z"
+      "executedAt": "2026-12-17T04:04:04.648Z"
     },
     {
       "testCaseId": "DEP-017",
@@ -185,10 +185,10 @@
       "screenOrApi": "CodeConnect.apk",
       "title": "[DEP-017] Signed Capacitor Android APK exists at repo root (>4MB valid ZIP) (Artifact Audit #2)",
       "status": "PASS",
-      "durationMs": 0,
+      "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.542Z"
+      "executedAt": "2026-12-17T04:04:04.649Z"
     },
     {
       "testCaseId": "DEP-018",
@@ -199,7 +199,7 @@
       "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.544Z"
+      "executedAt": "2026-12-17T04:04:04.652Z"
     },
     {
       "testCaseId": "DEP-019",
@@ -207,10 +207,10 @@
       "screenOrApi": "AndroidManifest.xml",
       "title": "[DEP-019] Android INTERNET permission & usesCleartextTraffic configured cleanly (Artifact Audit #2)",
       "status": "PASS",
-      "durationMs": 2,
+      "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.547Z"
+      "executedAt": "2026-12-17T04:04:04.654Z"
     },
     {
       "testCaseId": "DEP-020",
@@ -218,10 +218,10 @@
       "screenOrApi": "testing/*",
       "title": "[DEP-020] All 6 testing module package manifests & Excel generator valid (Artifact Audit #2)",
       "status": "PASS",
-      "durationMs": 0,
+      "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.548Z"
+      "executedAt": "2026-12-17T04:04:04.656Z"
     },
     {
       "testCaseId": "DEP-021",
@@ -229,10 +229,10 @@
       "screenOrApi": "frontend/dist/index.html",
       "title": "[DEP-021] Vite production index.html exists and references compiled assets (Artifact Audit #3)",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.551Z"
+      "executedAt": "2026-12-17T04:04:04.658Z"
     },
     {
       "testCaseId": "DEP-022",
@@ -240,10 +240,10 @@
       "screenOrApi": "frontend/dist/assets",
       "title": "[DEP-022] Compiled JS bundle non-empty and free of dev localhost hardcoding (Artifact Audit #3)",
       "status": "PASS",
-      "durationMs": 0,
+      "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.552Z"
+      "executedAt": "2026-12-17T04:04:04.660Z"
     },
     {
       "testCaseId": "DEP-023",
@@ -254,7 +254,7 @@
       "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.553Z"
+      "executedAt": "2026-12-17T04:04:04.661Z"
     },
     {
       "testCaseId": "DEP-024",
@@ -262,10 +262,10 @@
       "screenOrApi": "frontend/package.json",
       "title": "[DEP-024] React 18, Vite, Tailwind, Monaco & Socket.IO client dependencies pinned cleanly (Artifact Audit #3)",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.555Z"
+      "executedAt": "2026-12-17T04:04:04.663Z"
     },
     {
       "testCaseId": "DEP-025",
@@ -276,7 +276,7 @@
       "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.557Z"
+      "executedAt": "2026-12-17T04:04:04.664Z"
     },
     {
       "testCaseId": "DEP-026",
@@ -284,10 +284,10 @@
       "screenOrApi": "backend/server.js",
       "title": "[DEP-026] createApp factory exports Express & HTTP server without immediate crash (Artifact Audit #3)",
       "status": "PASS",
-      "durationMs": 0,
+      "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.558Z"
+      "executedAt": "2026-12-17T04:04:04.665Z"
     },
     {
       "testCaseId": "DEP-027",
@@ -295,10 +295,10 @@
       "screenOrApi": "CodeConnect.apk",
       "title": "[DEP-027] Signed Capacitor Android APK exists at repo root (>4MB valid ZIP) (Artifact Audit #3)",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.559Z"
+      "executedAt": "2026-12-17T04:04:04.665Z"
     },
     {
       "testCaseId": "DEP-028",
@@ -309,7 +309,7 @@
       "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.560Z"
+      "executedAt": "2026-12-17T04:04:04.667Z"
     },
     {
       "testCaseId": "DEP-029",
@@ -317,10 +317,10 @@
       "screenOrApi": "AndroidManifest.xml",
       "title": "[DEP-029] Android INTERNET permission & usesCleartextTraffic configured cleanly (Artifact Audit #3)",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.564Z"
+      "executedAt": "2026-12-17T04:04:04.670Z"
     },
     {
       "testCaseId": "DEP-030",
@@ -331,7 +331,7 @@
       "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.565Z"
+      "executedAt": "2026-12-17T04:04:04.672Z"
     },
     {
       "testCaseId": "DEP-031",
@@ -339,10 +339,10 @@
       "screenOrApi": "frontend/dist/index.html",
       "title": "[DEP-031] Vite production index.html exists and references compiled assets (Artifact Audit #4)",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.567Z"
+      "executedAt": "2026-12-17T04:04:04.675Z"
     },
     {
       "testCaseId": "DEP-032",
@@ -350,10 +350,10 @@
       "screenOrApi": "frontend/dist/assets",
       "title": "[DEP-032] Compiled JS bundle non-empty and free of dev localhost hardcoding (Artifact Audit #4)",
       "status": "PASS",
-      "durationMs": 0,
+      "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.569Z"
+      "executedAt": "2026-12-17T04:04:04.677Z"
     },
     {
       "testCaseId": "DEP-033",
@@ -361,10 +361,10 @@
       "screenOrApi": "frontend/dist/assets",
       "title": "[DEP-033] Compiled Tailwind CSS stylesheet non-empty and minified (Artifact Audit #4)",
       "status": "PASS",
-      "durationMs": 0,
+      "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.570Z"
+      "executedAt": "2026-12-17T04:04:04.678Z"
     },
     {
       "testCaseId": "DEP-034",
@@ -375,7 +375,7 @@
       "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.572Z"
+      "executedAt": "2026-12-17T04:04:04.679Z"
     },
     {
       "testCaseId": "DEP-035",
@@ -386,7 +386,7 @@
       "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.574Z"
+      "executedAt": "2026-12-17T04:04:04.681Z"
     },
     {
       "testCaseId": "DEP-036",
@@ -397,7 +397,7 @@
       "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.575Z"
+      "executedAt": "2026-12-17T04:04:04.682Z"
     },
     {
       "testCaseId": "DEP-037",
@@ -405,10 +405,10 @@
       "screenOrApi": "CodeConnect.apk",
       "title": "[DEP-037] Signed Capacitor Android APK exists at repo root (>4MB valid ZIP) (Artifact Audit #4)",
       "status": "PASS",
-      "durationMs": 0,
+      "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.576Z"
+      "executedAt": "2026-12-17T04:04:04.683Z"
     },
     {
       "testCaseId": "DEP-038",
@@ -419,7 +419,7 @@
       "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.578Z"
+      "executedAt": "2026-12-17T04:04:04.686Z"
     },
     {
       "testCaseId": "DEP-039",
@@ -430,7 +430,7 @@
       "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.580Z"
+      "executedAt": "2026-12-17T04:04:04.688Z"
     },
     {
       "testCaseId": "DEP-040",
@@ -441,7 +441,7 @@
       "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.582Z"
+      "executedAt": "2026-12-17T04:04:04.692Z"
     },
     {
       "testCaseId": "DEP-041",
@@ -449,10 +449,10 @@
       "screenOrApi": "frontend/dist/index.html",
       "title": "[DEP-041] Vite production index.html exists and references compiled assets (Artifact Audit #5)",
       "status": "PASS",
-      "durationMs": 2,
+      "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.586Z"
+      "executedAt": "2026-12-17T04:04:04.695Z"
     },
     {
       "testCaseId": "DEP-042",
@@ -463,7 +463,7 @@
       "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.587Z"
+      "executedAt": "2026-12-17T04:04:04.696Z"
     },
     {
       "testCaseId": "DEP-043",
@@ -474,7 +474,7 @@
       "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.588Z"
+      "executedAt": "2026-12-17T04:04:04.697Z"
     },
     {
       "testCaseId": "DEP-044",
@@ -482,10 +482,10 @@
       "screenOrApi": "frontend/package.json",
       "title": "[DEP-044] React 18, Vite, Tailwind, Monaco & Socket.IO client dependencies pinned cleanly (Artifact Audit #5)",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.591Z"
+      "executedAt": "2026-12-17T04:04:04.698Z"
     },
     {
       "testCaseId": "DEP-045",
@@ -493,10 +493,10 @@
       "screenOrApi": "backend/package.json",
       "title": "[DEP-045] Express 4, Mongoose, Socket.IO, bcryptjs, jsonwebtoken, helmet, rate-limit pinned (Artifact Audit #5)",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.593Z"
+      "executedAt": "2026-12-17T04:04:04.699Z"
     },
     {
       "testCaseId": "DEP-046",
@@ -507,7 +507,7 @@
       "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.594Z"
+      "executedAt": "2026-12-17T04:04:04.700Z"
     },
     {
       "testCaseId": "DEP-047",
@@ -515,10 +515,10 @@
       "screenOrApi": "CodeConnect.apk",
       "title": "[DEP-047] Signed Capacitor Android APK exists at repo root (>4MB valid ZIP) (Artifact Audit #5)",
       "status": "PASS",
-      "durationMs": 0,
+      "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.595Z"
+      "executedAt": "2026-12-17T04:04:04.701Z"
     },
     {
       "testCaseId": "DEP-048",
@@ -529,7 +529,7 @@
       "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.597Z"
+      "executedAt": "2026-12-17T04:04:04.703Z"
     },
     {
       "testCaseId": "DEP-049",
@@ -537,10 +537,10 @@
       "screenOrApi": "AndroidManifest.xml",
       "title": "[DEP-049] Android INTERNET permission & usesCleartextTraffic configured cleanly (Artifact Audit #5)",
       "status": "PASS",
-      "durationMs": 2,
+      "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.601Z"
+      "executedAt": "2026-12-17T04:04:04.705Z"
     },
     {
       "testCaseId": "DEP-050",
@@ -551,7 +551,7 @@
       "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.603Z"
+      "executedAt": "2026-12-17T04:04:04.707Z"
     },
     {
       "testCaseId": "DEP-051",
@@ -559,10 +559,10 @@
       "screenOrApi": "frontend/dist/index.html",
       "title": "[DEP-051] Vite production index.html exists and references compiled assets (Artifact Audit #6)",
       "status": "PASS",
-      "durationMs": 2,
+      "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.605Z"
+      "executedAt": "2026-12-17T04:04:04.710Z"
     },
     {
       "testCaseId": "DEP-052",
@@ -570,10 +570,10 @@
       "screenOrApi": "frontend/dist/assets",
       "title": "[DEP-052] Compiled JS bundle non-empty and free of dev localhost hardcoding (Artifact Audit #6)",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.607Z"
+      "executedAt": "2026-12-17T04:04:04.711Z"
     },
     {
       "testCaseId": "DEP-053",
@@ -581,10 +581,10 @@
       "screenOrApi": "frontend/dist/assets",
       "title": "[DEP-053] Compiled Tailwind CSS stylesheet non-empty and minified (Artifact Audit #6)",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.608Z"
+      "executedAt": "2026-12-17T04:04:04.711Z"
     },
     {
       "testCaseId": "DEP-054",
@@ -592,10 +592,10 @@
       "screenOrApi": "frontend/package.json",
       "title": "[DEP-054] React 18, Vite, Tailwind, Monaco & Socket.IO client dependencies pinned cleanly (Artifact Audit #6)",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.610Z"
+      "executedAt": "2026-12-17T04:04:04.712Z"
     },
     {
       "testCaseId": "DEP-055",
@@ -603,10 +603,10 @@
       "screenOrApi": "backend/package.json",
       "title": "[DEP-055] Express 4, Mongoose, Socket.IO, bcryptjs, jsonwebtoken, helmet, rate-limit pinned (Artifact Audit #6)",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.612Z"
+      "executedAt": "2026-12-17T04:04:04.713Z"
     },
     {
       "testCaseId": "DEP-056",
@@ -617,7 +617,7 @@
       "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.612Z"
+      "executedAt": "2026-12-17T04:04:04.714Z"
     },
     {
       "testCaseId": "DEP-057",
@@ -625,10 +625,10 @@
       "screenOrApi": "CodeConnect.apk",
       "title": "[DEP-057] Signed Capacitor Android APK exists at repo root (>4MB valid ZIP) (Artifact Audit #6)",
       "status": "PASS",
-      "durationMs": 0,
+      "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.613Z"
+      "executedAt": "2026-12-17T04:04:04.715Z"
     },
     {
       "testCaseId": "DEP-058",
@@ -636,10 +636,10 @@
       "screenOrApi": "frontend/capacitor.config.json",
       "title": "[DEP-058] Capacitor appId com.codeconnect.app & webDir dist aligned (Artifact Audit #6)",
       "status": "PASS",
-      "durationMs": 2,
+      "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.615Z"
+      "executedAt": "2026-12-17T04:04:04.716Z"
     },
     {
       "testCaseId": "DEP-059",
@@ -650,7 +650,7 @@
       "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.619Z"
+      "executedAt": "2026-12-17T04:04:04.718Z"
     },
     {
       "testCaseId": "DEP-060",
@@ -661,7 +661,7 @@
       "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.621Z"
+      "executedAt": "2026-12-17T04:04:04.719Z"
     },
     {
       "testCaseId": "DEP-061",
@@ -669,10 +669,10 @@
       "screenOrApi": ".env.example & backend",
       "title": "[DEP-061] PORT documented in .env.example",
       "status": "PASS",
-      "durationMs": 2,
+      "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.624Z"
+      "executedAt": "2026-12-17T04:04:04.720Z"
     },
     {
       "testCaseId": "DEP-062",
@@ -680,10 +680,10 @@
       "screenOrApi": "backend/server.js",
       "title": "[DEP-062] PORT safe runtime fallback or validation",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.627Z"
+      "executedAt": "2026-12-17T04:04:04.721Z"
     },
     {
       "testCaseId": "DEP-063",
@@ -691,10 +691,10 @@
       "screenOrApi": ".env.example & backend",
       "title": "[DEP-063] MONGODB_URI documented in .env.example",
       "status": "PASS",
-      "durationMs": 2,
+      "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.630Z"
+      "executedAt": "2026-12-17T04:04:04.722Z"
     },
     {
       "testCaseId": "DEP-064",
@@ -705,7 +705,7 @@
       "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.633Z"
+      "executedAt": "2026-12-17T04:04:04.723Z"
     },
     {
       "testCaseId": "DEP-065",
@@ -716,7 +716,7 @@
       "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.636Z"
+      "executedAt": "2026-12-17T04:04:04.725Z"
     },
     {
       "testCaseId": "DEP-066",
@@ -724,10 +724,10 @@
       "screenOrApi": "backend/server.js",
       "title": "[DEP-066] JWT_SECRET safe runtime fallback or validation",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.638Z"
+      "executedAt": "2026-12-17T04:04:04.726Z"
     },
     {
       "testCaseId": "DEP-067",
@@ -735,10 +735,10 @@
       "screenOrApi": ".env.example & backend",
       "title": "[DEP-067] JWT_EXPIRES_IN documented in .env.example",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.639Z"
+      "executedAt": "2026-12-17T04:04:04.727Z"
     },
     {
       "testCaseId": "DEP-068",
@@ -746,10 +746,10 @@
       "screenOrApi": "backend/server.js",
       "title": "[DEP-068] JWT_EXPIRES_IN safe runtime fallback or validation",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.641Z"
+      "executedAt": "2026-12-17T04:04:04.728Z"
     },
     {
       "testCaseId": "DEP-069",
@@ -757,10 +757,10 @@
       "screenOrApi": ".env.example & backend",
       "title": "[DEP-069] CLIENT_URL documented in .env.example",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.643Z"
+      "executedAt": "2026-12-17T04:04:04.730Z"
     },
     {
       "testCaseId": "DEP-070",
@@ -768,10 +768,10 @@
       "screenOrApi": "backend/server.js",
       "title": "[DEP-070] CLIENT_URL safe runtime fallback or validation",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.644Z"
+      "executedAt": "2026-12-17T04:04:04.731Z"
     },
     {
       "testCaseId": "DEP-071",
@@ -782,7 +782,7 @@
       "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.646Z"
+      "executedAt": "2026-12-17T04:04:04.732Z"
     },
     {
       "testCaseId": "DEP-072",
@@ -790,10 +790,10 @@
       "screenOrApi": "backend/server.js",
       "title": "[DEP-072] JUDGE0_API_URL safe runtime fallback or validation",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.647Z"
+      "executedAt": "2026-12-17T04:04:04.732Z"
     },
     {
       "testCaseId": "DEP-073",
@@ -804,7 +804,7 @@
       "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.649Z"
+      "executedAt": "2026-12-17T04:04:04.733Z"
     },
     {
       "testCaseId": "DEP-074",
@@ -812,10 +812,10 @@
       "screenOrApi": "backend/server.js",
       "title": "[DEP-074] JUDGE0_API_KEY safe runtime fallback or validation",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.650Z"
+      "executedAt": "2026-12-17T04:04:04.735Z"
     },
     {
       "testCaseId": "DEP-075",
@@ -823,10 +823,10 @@
       "screenOrApi": ".env.example & backend",
       "title": "[DEP-075] NODE_ENV documented in .env.example",
       "status": "PASS",
-      "durationMs": 2,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.653Z"
+      "executedAt": "2026-12-17T04:04:04.737Z"
     },
     {
       "testCaseId": "DEP-076",
@@ -834,10 +834,10 @@
       "screenOrApi": "backend/server.js",
       "title": "[DEP-076] NODE_ENV safe runtime fallback or validation",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.655Z"
+      "executedAt": "2026-12-17T04:04:04.738Z"
     },
     {
       "testCaseId": "DEP-077",
@@ -845,10 +845,10 @@
       "screenOrApi": ".env.example & backend",
       "title": "[DEP-077] DEV_RESET_PREVIEW documented in .env.example",
       "status": "PASS",
-      "durationMs": 2,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.657Z"
+      "executedAt": "2026-12-17T04:04:04.740Z"
     },
     {
       "testCaseId": "DEP-078",
@@ -856,10 +856,10 @@
       "screenOrApi": "backend/server.js",
       "title": "[DEP-078] DEV_RESET_PREVIEW safe runtime fallback or validation",
       "status": "PASS",
-      "durationMs": 2,
+      "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.659Z"
+      "executedAt": "2026-12-17T04:04:04.741Z"
     },
     {
       "testCaseId": "DEP-079",
@@ -867,10 +867,10 @@
       "screenOrApi": ".env.example & backend",
       "title": "[DEP-079] API_RATE_LIMIT_MAX documented in .env.example",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.661Z"
+      "executedAt": "2026-12-17T04:04:04.742Z"
     },
     {
       "testCaseId": "DEP-080",
@@ -878,10 +878,10 @@
       "screenOrApi": "backend/server.js",
       "title": "[DEP-080] API_RATE_LIMIT_MAX safe runtime fallback or validation",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.663Z"
+      "executedAt": "2026-12-17T04:04:04.743Z"
     },
     {
       "testCaseId": "DEP-081",
@@ -889,10 +889,10 @@
       "screenOrApi": ".env.example & backend",
       "title": "[DEP-081] AUTH_RATE_LIMIT_MAX documented in .env.example",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.665Z"
+      "executedAt": "2026-12-17T04:04:04.744Z"
     },
     {
       "testCaseId": "DEP-082",
@@ -900,10 +900,10 @@
       "screenOrApi": "backend/server.js",
       "title": "[DEP-082] AUTH_RATE_LIMIT_MAX safe runtime fallback or validation",
       "status": "PASS",
-      "durationMs": 2,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.668Z"
+      "executedAt": "2026-12-17T04:04:04.745Z"
     },
     {
       "testCaseId": "DEP-083",
@@ -914,7 +914,7 @@
       "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.676Z"
+      "executedAt": "2026-12-17T04:04:04.753Z"
     },
     {
       "testCaseId": "DEP-084",
@@ -922,10 +922,10 @@
       "screenOrApi": "backend/server.js",
       "title": "[DEP-084] Allows whitelisted CLIENT_URL origin in production (Env Check #1)",
       "status": "PASS",
-      "durationMs": 10,
+      "durationMs": 8,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.688Z"
+      "executedAt": "2026-12-17T04:04:04.762Z"
     },
     {
       "testCaseId": "DEP-085",
@@ -936,7 +936,7 @@
       "durationMs": 8,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.697Z"
+      "executedAt": "2026-12-17T04:04:04.770Z"
     },
     {
       "testCaseId": "DEP-086",
@@ -944,10 +944,10 @@
       "screenOrApi": "Helmet Middleware",
       "title": "[DEP-086] Removes X-Powered-By Express fingerprint header (Env Check #1)",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 8,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.707Z"
+      "executedAt": "2026-12-17T04:04:04.780Z"
     },
     {
       "testCaseId": "DEP-087",
@@ -955,10 +955,10 @@
       "screenOrApi": "rateLimiter.js",
       "title": "[DEP-087] Configures /api general limiter and stricter /api/auth limiter (Env Check #1)",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.717Z"
+      "executedAt": "2026-12-17T04:04:04.787Z"
     },
     {
       "testCaseId": "DEP-088",
@@ -969,7 +969,7 @@
       "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.719Z"
+      "executedAt": "2026-12-17T04:04:04.789Z"
     },
     {
       "testCaseId": "DEP-089",
@@ -980,7 +980,7 @@
       "durationMs": 8,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.728Z"
+      "executedAt": "2026-12-17T04:04:04.798Z"
     },
     {
       "testCaseId": "DEP-090",
@@ -988,10 +988,10 @@
       "screenOrApi": "backend/server.js",
       "title": "[DEP-090] Rejects unlisted origin in NODE_ENV=production (Env Check #2)",
       "status": "PASS",
-      "durationMs": 5,
+      "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.734Z"
+      "executedAt": "2026-12-17T04:04:04.802Z"
     },
     {
       "testCaseId": "DEP-091",
@@ -999,10 +999,10 @@
       "screenOrApi": "backend/server.js",
       "title": "[DEP-091] Allows whitelisted CLIENT_URL origin in production (Env Check #2)",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.744Z"
+      "executedAt": "2026-12-17T04:04:04.810Z"
     },
     {
       "testCaseId": "DEP-092",
@@ -1010,10 +1010,10 @@
       "screenOrApi": "Helmet Middleware",
       "title": "[DEP-092] Sets X-Content-Type-Options: nosniff on API responses (Env Check #2)",
       "status": "PASS",
-      "durationMs": 10,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.754Z"
+      "executedAt": "2026-12-17T04:04:04.818Z"
     },
     {
       "testCaseId": "DEP-093",
@@ -1021,10 +1021,10 @@
       "screenOrApi": "Helmet Middleware",
       "title": "[DEP-093] Removes X-Powered-By Express fingerprint header (Env Check #2)",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.764Z"
+      "executedAt": "2026-12-17T04:04:04.826Z"
     },
     {
       "testCaseId": "DEP-094",
@@ -1032,10 +1032,10 @@
       "screenOrApi": "rateLimiter.js",
       "title": "[DEP-094] Configures /api general limiter and stricter /api/auth limiter (Env Check #2)",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.773Z"
+      "executedAt": "2026-12-17T04:04:04.834Z"
     },
     {
       "testCaseId": "DEP-095",
@@ -1046,7 +1046,7 @@
       "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.775Z"
+      "executedAt": "2026-12-17T04:04:04.835Z"
     },
     {
       "testCaseId": "DEP-096",
@@ -1054,10 +1054,10 @@
       "screenOrApi": "Deployment Topology",
       "title": "[DEP-096] Documents & validates TLS/HTTPS reverse-proxy URL scheme handling cleanly (Env Check #2)",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.785Z"
+      "executedAt": "2026-12-17T04:04:04.841Z"
     },
     {
       "testCaseId": "DEP-097",
@@ -1065,10 +1065,10 @@
       "screenOrApi": "backend/server.js",
       "title": "[DEP-097] Rejects unlisted origin in NODE_ENV=production (Env Check #3)",
       "status": "PASS",
-      "durationMs": 5,
+      "durationMs": 4,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.792Z"
+      "executedAt": "2026-12-17T04:04:04.845Z"
     },
     {
       "testCaseId": "DEP-098",
@@ -1076,10 +1076,10 @@
       "screenOrApi": "backend/server.js",
       "title": "[DEP-098] Allows whitelisted CLIENT_URL origin in production (Env Check #3)",
       "status": "PASS",
-      "durationMs": 11,
+      "durationMs": 8,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.804Z"
+      "executedAt": "2026-12-17T04:04:04.853Z"
     },
     {
       "testCaseId": "DEP-099",
@@ -1087,10 +1087,10 @@
       "screenOrApi": "Helmet Middleware",
       "title": "[DEP-099] Sets X-Content-Type-Options: nosniff on API responses (Env Check #3)",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 5,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.815Z"
+      "executedAt": "2026-12-17T04:04:04.859Z"
     },
     {
       "testCaseId": "DEP-100",
@@ -1098,10 +1098,10 @@
       "screenOrApi": "Helmet Middleware",
       "title": "[DEP-100] Removes X-Powered-By Express fingerprint header (Env Check #3)",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.825Z"
+      "executedAt": "2026-12-17T04:04:04.868Z"
     },
     {
       "testCaseId": "DEP-101",
@@ -1109,10 +1109,10 @@
       "screenOrApi": "rateLimiter.js",
       "title": "[DEP-101] Configures /api general limiter and stricter /api/auth limiter (Env Check #3)",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.834Z"
+      "executedAt": "2026-12-17T04:04:04.875Z"
     },
     {
       "testCaseId": "DEP-102",
@@ -1123,7 +1123,7 @@
       "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.836Z"
+      "executedAt": "2026-12-17T04:04:04.877Z"
     },
     {
       "testCaseId": "DEP-103",
@@ -1131,10 +1131,10 @@
       "screenOrApi": "Deployment Topology",
       "title": "[DEP-103] Documents & validates TLS/HTTPS reverse-proxy URL scheme handling cleanly (Env Check #3)",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 5,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.846Z"
+      "executedAt": "2026-12-17T04:04:04.883Z"
     },
     {
       "testCaseId": "DEP-104",
@@ -1142,10 +1142,10 @@
       "screenOrApi": "backend/server.js",
       "title": "[DEP-104] Rejects unlisted origin in NODE_ENV=production (Env Check #4)",
       "status": "PASS",
-      "durationMs": 4,
+      "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.852Z"
+      "executedAt": "2026-12-17T04:04:04.887Z"
     },
     {
       "testCaseId": "DEP-105",
@@ -1153,10 +1153,10 @@
       "screenOrApi": "backend/server.js",
       "title": "[DEP-105] Allows whitelisted CLIENT_URL origin in production (Env Check #4)",
       "status": "PASS",
-      "durationMs": 11,
+      "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.863Z"
+      "executedAt": "2026-12-17T04:04:04.894Z"
     },
     {
       "testCaseId": "DEP-106",
@@ -1164,10 +1164,10 @@
       "screenOrApi": "Helmet Middleware",
       "title": "[DEP-106] Sets X-Content-Type-Options: nosniff on API responses (Env Check #4)",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.873Z"
+      "executedAt": "2026-12-17T04:04:04.902Z"
     },
     {
       "testCaseId": "DEP-107",
@@ -1175,10 +1175,10 @@
       "screenOrApi": "Helmet Middleware",
       "title": "[DEP-107] Removes X-Powered-By Express fingerprint header (Env Check #4)",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 9,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.882Z"
+      "executedAt": "2026-12-17T04:04:04.913Z"
     },
     {
       "testCaseId": "DEP-108",
@@ -1186,10 +1186,10 @@
       "screenOrApi": "rateLimiter.js",
       "title": "[DEP-108] Configures /api general limiter and stricter /api/auth limiter (Env Check #4)",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 8,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.891Z"
+      "executedAt": "2026-12-17T04:04:04.922Z"
     },
     {
       "testCaseId": "DEP-109",
@@ -1197,10 +1197,10 @@
       "screenOrApi": "Git Tracked Files",
       "title": "[DEP-109] Zero live RapidAPI or private JWT production keys committed in git (Env Check #4)",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.893Z"
+      "executedAt": "2026-12-17T04:04:04.923Z"
     },
     {
       "testCaseId": "DEP-110",
@@ -1208,10 +1208,10 @@
       "screenOrApi": "Deployment Topology",
       "title": "[DEP-110] Documents & validates TLS/HTTPS reverse-proxy URL scheme handling cleanly (Env Check #4)",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 8,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.902Z"
+      "executedAt": "2026-12-17T04:04:04.933Z"
     },
     {
       "testCaseId": "DEP-111",
@@ -1219,10 +1219,10 @@
       "screenOrApi": "backend/server.js",
       "title": "[DEP-111] Rejects unlisted origin in NODE_ENV=production (Env Check #5)",
       "status": "PASS",
-      "durationMs": 4,
+      "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.907Z"
+      "executedAt": "2026-12-17T04:04:04.937Z"
     },
     {
       "testCaseId": "DEP-112",
@@ -1230,10 +1230,10 @@
       "screenOrApi": "backend/server.js",
       "title": "[DEP-112] Allows whitelisted CLIENT_URL origin in production (Env Check #5)",
       "status": "PASS",
-      "durationMs": 7,
+      "durationMs": 8,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.915Z"
+      "executedAt": "2026-12-17T04:04:04.945Z"
     },
     {
       "testCaseId": "DEP-113",
@@ -1241,10 +1241,10 @@
       "screenOrApi": "Helmet Middleware",
       "title": "[DEP-113] Sets X-Content-Type-Options: nosniff on API responses (Env Check #5)",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.924Z"
+      "executedAt": "2026-12-17T04:04:04.953Z"
     },
     {
       "testCaseId": "DEP-114",
@@ -1252,10 +1252,10 @@
       "screenOrApi": "Helmet Middleware",
       "title": "[DEP-114] Removes X-Powered-By Express fingerprint header (Env Check #5)",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 9,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.933Z"
+      "executedAt": "2026-12-17T04:04:04.962Z"
     },
     {
       "testCaseId": "DEP-115",
@@ -1266,7 +1266,7 @@
       "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.942Z"
+      "executedAt": "2026-12-17T04:04:04.971Z"
     },
     {
       "testCaseId": "DEP-116",
@@ -1277,7 +1277,7 @@
       "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.943Z"
+      "executedAt": "2026-12-17T04:04:04.972Z"
     },
     {
       "testCaseId": "DEP-117",
@@ -1285,10 +1285,10 @@
       "screenOrApi": "Deployment Topology",
       "title": "[DEP-117] Documents & validates TLS/HTTPS reverse-proxy URL scheme handling cleanly (Env Check #5)",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 8,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.954Z"
+      "executedAt": "2026-12-17T04:04:04.980Z"
     },
     {
       "testCaseId": "DEP-118",
@@ -1296,10 +1296,10 @@
       "screenOrApi": "backend/server.js",
       "title": "[DEP-118] Rejects unlisted origin in NODE_ENV=production (Env Check #6)",
       "status": "PASS",
-      "durationMs": 5,
+      "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.959Z"
+      "executedAt": "2026-12-17T04:04:04.984Z"
     },
     {
       "testCaseId": "DEP-119",
@@ -1307,10 +1307,10 @@
       "screenOrApi": "backend/server.js",
       "title": "[DEP-119] Allows whitelisted CLIENT_URL origin in production (Env Check #6)",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 9,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.968Z"
+      "executedAt": "2026-12-17T04:04:04.994Z"
     },
     {
       "testCaseId": "DEP-120",
@@ -1318,10 +1318,10 @@
       "screenOrApi": "Helmet Middleware",
       "title": "[DEP-120] Sets X-Content-Type-Options: nosniff on API responses (Env Check #6)",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.976Z"
+      "executedAt": "2026-12-17T04:04:05.001Z"
     },
     {
       "testCaseId": "DEP-121",
@@ -1329,10 +1329,10 @@
       "screenOrApi": "models/User.js",
       "title": "[DEP-121] User model compiles & connects to MongoDB cleanly",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 42,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.985Z"
+      "executedAt": "2026-12-17T04:04:05.044Z"
     },
     {
       "testCaseId": "DEP-122",
@@ -1340,10 +1340,10 @@
       "screenOrApi": "models/User.js",
       "title": "[DEP-122] User indexes synced without conflict",
       "status": "PASS",
-      "durationMs": 3,
+      "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.988Z"
+      "executedAt": "2026-12-17T04:04:05.047Z"
     },
     {
       "testCaseId": "DEP-123",
@@ -1351,10 +1351,10 @@
       "screenOrApi": "models/User.js",
       "title": "[DEP-123] User validation errors reject malformed documents cleanly",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.991Z"
+      "executedAt": "2026-12-17T04:04:05.050Z"
     },
     {
       "testCaseId": "DEP-124",
@@ -1362,10 +1362,10 @@
       "screenOrApi": "models/Project.js",
       "title": "[DEP-124] Project model compiles & connects to MongoDB cleanly",
       "status": "PASS",
-      "durationMs": 2,
+      "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.993Z"
+      "executedAt": "2026-12-17T04:04:05.052Z"
     },
     {
       "testCaseId": "DEP-125",
@@ -1373,10 +1373,10 @@
       "screenOrApi": "models/Project.js",
       "title": "[DEP-125] Project indexes synced without conflict",
       "status": "PASS",
-      "durationMs": 2,
+      "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:18.997Z"
+      "executedAt": "2026-12-17T04:04:05.055Z"
     },
     {
       "testCaseId": "DEP-126",
@@ -1387,7 +1387,7 @@
       "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.000Z"
+      "executedAt": "2026-12-17T04:04:05.057Z"
     },
     {
       "testCaseId": "DEP-127",
@@ -1398,7 +1398,7 @@
       "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.004Z"
+      "executedAt": "2026-12-17T04:04:05.061Z"
     },
     {
       "testCaseId": "DEP-128",
@@ -1406,10 +1406,10 @@
       "screenOrApi": "models/CodingRoom.js",
       "title": "[DEP-128] CodingRoom indexes synced without conflict",
       "status": "PASS",
-      "durationMs": 3,
+      "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.008Z"
+      "executedAt": "2026-12-17T04:04:05.064Z"
     },
     {
       "testCaseId": "DEP-129",
@@ -1417,10 +1417,10 @@
       "screenOrApi": "models/CodingRoom.js",
       "title": "[DEP-129] CodingRoom validation errors reject malformed documents cleanly",
       "status": "PASS",
-      "durationMs": 3,
+      "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.012Z"
+      "executedAt": "2026-12-17T04:04:05.068Z"
     },
     {
       "testCaseId": "DEP-130",
@@ -1428,10 +1428,10 @@
       "screenOrApi": "models/RoomMember.js",
       "title": "[DEP-130] RoomMember model compiles & connects to MongoDB cleanly",
       "status": "PASS",
-      "durationMs": 2,
+      "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.015Z"
+      "executedAt": "2026-12-17T04:04:05.071Z"
     },
     {
       "testCaseId": "DEP-131",
@@ -1442,7 +1442,7 @@
       "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.018Z"
+      "executedAt": "2026-12-17T04:04:05.073Z"
     },
     {
       "testCaseId": "DEP-132",
@@ -1450,10 +1450,10 @@
       "screenOrApi": "models/RoomMember.js",
       "title": "[DEP-132] RoomMember validation errors reject malformed documents cleanly",
       "status": "PASS",
-      "durationMs": 3,
+      "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.021Z"
+      "executedAt": "2026-12-17T04:04:05.076Z"
     },
     {
       "testCaseId": "DEP-133",
@@ -1464,7 +1464,7 @@
       "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.023Z"
+      "executedAt": "2026-12-17T04:04:05.078Z"
     },
     {
       "testCaseId": "DEP-134",
@@ -1472,10 +1472,10 @@
       "screenOrApi": "models/Message.js",
       "title": "[DEP-134] Message indexes synced without conflict",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.025Z"
+      "executedAt": "2026-12-17T04:04:05.082Z"
     },
     {
       "testCaseId": "DEP-135",
@@ -1486,7 +1486,7 @@
       "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.028Z"
+      "executedAt": "2026-12-17T04:04:05.086Z"
     },
     {
       "testCaseId": "DEP-136",
@@ -1494,10 +1494,10 @@
       "screenOrApi": "models/Notification.js",
       "title": "[DEP-136] Notification model compiles & connects to MongoDB cleanly",
       "status": "PASS",
-      "durationMs": 2,
+      "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.031Z"
+      "executedAt": "2026-12-17T04:04:05.089Z"
     },
     {
       "testCaseId": "DEP-137",
@@ -1508,7 +1508,7 @@
       "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.034Z"
+      "executedAt": "2026-12-17T04:04:05.092Z"
     },
     {
       "testCaseId": "DEP-138",
@@ -1516,10 +1516,10 @@
       "screenOrApi": "models/Notification.js",
       "title": "[DEP-138] Notification validation errors reject malformed documents cleanly",
       "status": "PASS",
-      "durationMs": 3,
+      "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.037Z"
+      "executedAt": "2026-12-17T04:04:05.096Z"
     },
     {
       "testCaseId": "DEP-139",
@@ -1530,7 +1530,7 @@
       "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.045Z"
+      "executedAt": "2026-12-17T04:04:05.103Z"
     },
     {
       "testCaseId": "DEP-140",
@@ -1538,10 +1538,10 @@
       "screenOrApi": "/api/health",
       "title": "[DEP-140] Degraded DB health state check #20",
       "status": "PASS",
-      "durationMs": 7,
+      "durationMs": 8,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.052Z"
+      "executedAt": "2026-12-17T04:04:05.112Z"
     },
     {
       "testCaseId": "DEP-141",
@@ -1549,10 +1549,10 @@
       "screenOrApi": "/api/health",
       "title": "[DEP-141] Healthy MongoDB readiness check #21",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 9,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.059Z"
+      "executedAt": "2026-12-17T04:04:05.122Z"
     },
     {
       "testCaseId": "DEP-142",
@@ -1560,10 +1560,10 @@
       "screenOrApi": "/api/health",
       "title": "[DEP-142] Healthy MongoDB readiness check #22",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 91,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.066Z"
+      "executedAt": "2026-12-17T04:04:05.215Z"
     },
     {
       "testCaseId": "DEP-143",
@@ -1571,10 +1571,10 @@
       "screenOrApi": "/api/health",
       "title": "[DEP-143] Healthy MongoDB readiness check #23",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 19,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.073Z"
+      "executedAt": "2026-12-17T04:04:05.235Z"
     },
     {
       "testCaseId": "DEP-144",
@@ -1582,10 +1582,10 @@
       "screenOrApi": "/api/health",
       "title": "[DEP-144] Healthy MongoDB readiness check #24",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.079Z"
+      "executedAt": "2026-12-17T04:04:05.243Z"
     },
     {
       "testCaseId": "DEP-145",
@@ -1593,10 +1593,10 @@
       "screenOrApi": "/api/health",
       "title": "[DEP-145] Degraded DB health state check #25",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.086Z"
+      "executedAt": "2026-12-17T04:04:05.251Z"
     },
     {
       "testCaseId": "DEP-146",
@@ -1604,10 +1604,10 @@
       "screenOrApi": "/api/health",
       "title": "[DEP-146] Healthy MongoDB readiness check #26",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 8,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.093Z"
+      "executedAt": "2026-12-17T04:04:05.292Z"
     },
     {
       "testCaseId": "DEP-147",
@@ -1615,10 +1615,10 @@
       "screenOrApi": "/api/health",
       "title": "[DEP-147] Healthy MongoDB readiness check #27",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.099Z"
+      "executedAt": "2026-12-17T04:04:05.300Z"
     },
     {
       "testCaseId": "DEP-148",
@@ -1629,7 +1629,7 @@
       "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.106Z"
+      "executedAt": "2026-12-17T04:04:05.308Z"
     },
     {
       "testCaseId": "DEP-149",
@@ -1640,7 +1640,7 @@
       "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.113Z"
+      "executedAt": "2026-12-17T04:04:05.315Z"
     },
     {
       "testCaseId": "DEP-150",
@@ -1648,10 +1648,10 @@
       "screenOrApi": "/api/health",
       "title": "[DEP-150] Degraded DB health state check #30",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 9,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.120Z"
+      "executedAt": "2026-12-17T04:04:05.333Z"
     },
     {
       "testCaseId": "DEP-151",
@@ -1659,10 +1659,10 @@
       "screenOrApi": "/api/health",
       "title": "[DEP-151] Healthy MongoDB readiness check #31",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.127Z"
+      "executedAt": "2026-12-17T04:04:05.340Z"
     },
     {
       "testCaseId": "DEP-152",
@@ -1670,10 +1670,10 @@
       "screenOrApi": "/api/health",
       "title": "[DEP-152] Healthy MongoDB readiness check #32",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.135Z"
+      "executedAt": "2026-12-17T04:04:05.348Z"
     },
     {
       "testCaseId": "DEP-153",
@@ -1681,10 +1681,10 @@
       "screenOrApi": "/api/health",
       "title": "[DEP-153] Healthy MongoDB readiness check #33",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 8,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.142Z"
+      "executedAt": "2026-12-17T04:04:05.358Z"
     },
     {
       "testCaseId": "DEP-154",
@@ -1692,10 +1692,10 @@
       "screenOrApi": "/api/health",
       "title": "[DEP-154] Healthy MongoDB readiness check #34",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 10,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.149Z"
+      "executedAt": "2026-12-17T04:04:05.368Z"
     },
     {
       "testCaseId": "DEP-155",
@@ -1703,10 +1703,10 @@
       "screenOrApi": "/api/health",
       "title": "[DEP-155] Degraded DB health state check #35",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.157Z"
+      "executedAt": "2026-12-17T04:04:05.376Z"
     },
     {
       "testCaseId": "DEP-156",
@@ -1714,10 +1714,10 @@
       "screenOrApi": "/api/health",
       "title": "[DEP-156] Healthy MongoDB readiness check #36",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 5,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.164Z"
+      "executedAt": "2026-12-17T04:04:05.384Z"
     },
     {
       "testCaseId": "DEP-157",
@@ -1725,10 +1725,10 @@
       "screenOrApi": "/api/health",
       "title": "[DEP-157] Healthy MongoDB readiness check #37",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.173Z"
+      "executedAt": "2026-12-17T04:04:05.390Z"
     },
     {
       "testCaseId": "DEP-158",
@@ -1736,10 +1736,10 @@
       "screenOrApi": "/api/health",
       "title": "[DEP-158] Healthy MongoDB readiness check #38",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.180Z"
+      "executedAt": "2026-12-17T04:04:05.399Z"
     },
     {
       "testCaseId": "DEP-159",
@@ -1750,7 +1750,7 @@
       "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.188Z"
+      "executedAt": "2026-12-17T04:04:05.406Z"
     },
     {
       "testCaseId": "DEP-160",
@@ -1761,7 +1761,7 @@
       "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.194Z"
+      "executedAt": "2026-12-17T04:04:05.415Z"
     },
     {
       "testCaseId": "DEP-161",
@@ -1769,10 +1769,10 @@
       "screenOrApi": "/api/health",
       "title": "[DEP-161] Healthy MongoDB readiness check #41",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 5,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.203Z"
+      "executedAt": "2026-12-17T04:04:05.422Z"
     },
     {
       "testCaseId": "DEP-162",
@@ -1780,10 +1780,10 @@
       "screenOrApi": "/api/health",
       "title": "[DEP-162] Healthy MongoDB readiness check #42",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.210Z"
+      "executedAt": "2026-12-17T04:04:05.430Z"
     },
     {
       "testCaseId": "DEP-163",
@@ -1791,10 +1791,10 @@
       "screenOrApi": "/api/health",
       "title": "[DEP-163] Healthy MongoDB readiness check #43",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 9,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.216Z"
+      "executedAt": "2026-12-17T04:04:05.439Z"
     },
     {
       "testCaseId": "DEP-164",
@@ -1802,10 +1802,10 @@
       "screenOrApi": "/api/health",
       "title": "[DEP-164] Healthy MongoDB readiness check #44",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 8,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.223Z"
+      "executedAt": "2026-12-17T04:04:05.447Z"
     },
     {
       "testCaseId": "DEP-165",
@@ -1816,7 +1816,7 @@
       "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.230Z"
+      "executedAt": "2026-12-17T04:04:05.453Z"
     },
     {
       "testCaseId": "DEP-166",
@@ -1827,7 +1827,7 @@
       "durationMs": 8,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.238Z"
+      "executedAt": "2026-12-17T04:04:05.462Z"
     },
     {
       "testCaseId": "DEP-167",
@@ -1838,7 +1838,7 @@
       "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.245Z"
+      "executedAt": "2026-12-17T04:04:05.469Z"
     },
     {
       "testCaseId": "DEP-168",
@@ -1846,10 +1846,10 @@
       "screenOrApi": "/api/health",
       "title": "[DEP-168] Healthy MongoDB readiness check #48",
       "status": "PASS",
-      "durationMs": 7,
+      "durationMs": 8,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.252Z"
+      "executedAt": "2026-12-17T04:04:05.480Z"
     },
     {
       "testCaseId": "DEP-169",
@@ -1857,10 +1857,10 @@
       "screenOrApi": "/api/health",
       "title": "[DEP-169] Healthy MongoDB readiness check #49",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.260Z"
+      "executedAt": "2026-12-17T04:04:05.488Z"
     },
     {
       "testCaseId": "DEP-170",
@@ -1871,7 +1871,7 @@
       "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.268Z"
+      "executedAt": "2026-12-17T04:04:05.496Z"
     },
     {
       "testCaseId": "DEP-171",
@@ -1882,7 +1882,7 @@
       "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.276Z"
+      "executedAt": "2026-12-17T04:04:05.504Z"
     },
     {
       "testCaseId": "DEP-172",
@@ -1893,7 +1893,7 @@
       "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.283Z"
+      "executedAt": "2026-12-17T04:04:05.513Z"
     },
     {
       "testCaseId": "DEP-173",
@@ -1904,7 +1904,7 @@
       "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.291Z"
+      "executedAt": "2026-12-17T04:04:05.521Z"
     },
     {
       "testCaseId": "DEP-174",
@@ -1912,10 +1912,10 @@
       "screenOrApi": "/api/health",
       "title": "[DEP-174] Healthy MongoDB readiness check #54",
       "status": "PASS",
-      "durationMs": 7,
+      "durationMs": 8,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.298Z"
+      "executedAt": "2026-12-17T04:04:05.529Z"
     },
     {
       "testCaseId": "DEP-175",
@@ -1926,7 +1926,7 @@
       "durationMs": 8,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.308Z"
+      "executedAt": "2026-12-17T04:04:05.538Z"
     },
     {
       "testCaseId": "DEP-176",
@@ -1937,7 +1937,7 @@
       "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.316Z"
+      "executedAt": "2026-12-17T04:04:05.546Z"
     },
     {
       "testCaseId": "DEP-177",
@@ -1945,10 +1945,10 @@
       "screenOrApi": "/api/health",
       "title": "[DEP-177] Healthy MongoDB readiness check #57",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.326Z"
+      "executedAt": "2026-12-17T04:04:05.553Z"
     },
     {
       "testCaseId": "DEP-178",
@@ -1959,7 +1959,7 @@
       "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.333Z"
+      "executedAt": "2026-12-17T04:04:05.559Z"
     },
     {
       "testCaseId": "DEP-179",
@@ -1967,10 +1967,10 @@
       "screenOrApi": "/api/health",
       "title": "[DEP-179] Healthy MongoDB readiness check #59",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.342Z"
+      "executedAt": "2026-12-17T04:04:05.567Z"
     },
     {
       "testCaseId": "DEP-180",
@@ -1978,10 +1978,10 @@
       "screenOrApi": "/api/health",
       "title": "[DEP-180] Degraded DB health state check #60",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 5,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.349Z"
+      "executedAt": "2026-12-17T04:04:05.573Z"
     },
     {
       "testCaseId": "DEP-181",
@@ -1989,10 +1989,10 @@
       "screenOrApi": "/api/health",
       "title": "[DEP-181] Post-deploy smoke check /api/health (Round 1)",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.358Z"
+      "executedAt": "2026-12-17T04:04:05.581Z"
     },
     {
       "testCaseId": "DEP-182",
@@ -2000,10 +2000,10 @@
       "screenOrApi": "/api/languages",
       "title": "[DEP-182] Post-deploy smoke check /api/languages (Round 1)",
       "status": "PASS",
-      "durationMs": 3,
+      "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.363Z"
+      "executedAt": "2026-12-17T04:04:05.585Z"
     },
     {
       "testCaseId": "DEP-183",
@@ -2011,10 +2011,10 @@
       "screenOrApi": "/api/auth/register",
       "title": "[DEP-183] Post-deploy smoke check /api/auth/register (Round 1)",
       "status": "PASS",
-      "durationMs": 5,
+      "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.369Z"
+      "executedAt": "2026-12-17T04:04:05.589Z"
     },
     {
       "testCaseId": "DEP-184",
@@ -2022,10 +2022,10 @@
       "screenOrApi": "/api/auth/login",
       "title": "[DEP-184] Post-deploy smoke check /api/auth/login (Round 1)",
       "status": "PASS",
-      "durationMs": 4,
+      "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.373Z"
+      "executedAt": "2026-12-17T04:04:05.592Z"
     },
     {
       "testCaseId": "DEP-185",
@@ -2033,10 +2033,10 @@
       "screenOrApi": "/api/auth/me",
       "title": "[DEP-185] Post-deploy smoke check /api/auth/me (Round 1)",
       "status": "PASS",
-      "durationMs": 13,
+      "durationMs": 11,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.386Z"
+      "executedAt": "2026-12-17T04:04:05.604Z"
     },
     {
       "testCaseId": "DEP-186",
@@ -2044,10 +2044,10 @@
       "screenOrApi": "/api/dashboard/stats",
       "title": "[DEP-186] Post-deploy smoke check /api/dashboard/stats (Round 1)",
       "status": "PASS",
-      "durationMs": 17,
+      "durationMs": 14,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.404Z"
+      "executedAt": "2026-12-17T04:04:05.619Z"
     },
     {
       "testCaseId": "DEP-187",
@@ -2055,10 +2055,10 @@
       "screenOrApi": "/api/projects",
       "title": "[DEP-187] Post-deploy smoke check /api/projects (Round 1)",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.414Z"
+      "executedAt": "2026-12-17T04:04:05.627Z"
     },
     {
       "testCaseId": "DEP-188",
@@ -2066,10 +2066,10 @@
       "screenOrApi": "/api/rooms",
       "title": "[DEP-188] Post-deploy smoke check /api/rooms (Round 1)",
       "status": "PASS",
-      "durationMs": 12,
+      "durationMs": 8,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.427Z"
+      "executedAt": "2026-12-17T04:04:05.636Z"
     },
     {
       "testCaseId": "DEP-189",
@@ -2077,10 +2077,10 @@
       "screenOrApi": "/api/users",
       "title": "[DEP-189] Post-deploy smoke check /api/users (Round 1)",
       "status": "PASS",
-      "durationMs": 16,
+      "durationMs": 9,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.448Z"
+      "executedAt": "2026-12-17T04:04:05.646Z"
     },
     {
       "testCaseId": "DEP-190",
@@ -2088,10 +2088,10 @@
       "screenOrApi": "/api/notifications",
       "title": "[DEP-190] Post-deploy smoke check /api/notifications (Round 1)",
       "status": "PASS",
-      "durationMs": 12,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.461Z"
+      "executedAt": "2026-12-17T04:04:05.654Z"
     },
     {
       "testCaseId": "DEP-191",
@@ -2099,10 +2099,10 @@
       "screenOrApi": "/api/health",
       "title": "[DEP-191] Post-deploy smoke check /api/health (Round 2)",
       "status": "PASS",
-      "durationMs": 11,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.474Z"
+      "executedAt": "2026-12-17T04:04:05.666Z"
     },
     {
       "testCaseId": "DEP-192",
@@ -2113,7 +2113,7 @@
       "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.479Z"
+      "executedAt": "2026-12-17T04:04:05.670Z"
     },
     {
       "testCaseId": "DEP-193",
@@ -2121,10 +2121,10 @@
       "screenOrApi": "/api/auth/register",
       "title": "[DEP-193] Post-deploy smoke check /api/auth/register (Round 2)",
       "status": "PASS",
-      "durationMs": 4,
+      "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.484Z"
+      "executedAt": "2026-12-17T04:04:05.673Z"
     },
     {
       "testCaseId": "DEP-194",
@@ -2132,10 +2132,10 @@
       "screenOrApi": "/api/auth/login",
       "title": "[DEP-194] Post-deploy smoke check /api/auth/login (Round 2)",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 5,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.495Z"
+      "executedAt": "2026-12-17T04:04:05.679Z"
     },
     {
       "testCaseId": "DEP-195",
@@ -2143,10 +2143,10 @@
       "screenOrApi": "/api/auth/me",
       "title": "[DEP-195] Post-deploy smoke check /api/auth/me (Round 2)",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.504Z"
+      "executedAt": "2026-12-17T04:04:05.686Z"
     },
     {
       "testCaseId": "DEP-196",
@@ -2154,10 +2154,10 @@
       "screenOrApi": "/api/dashboard/stats",
       "title": "[DEP-196] Post-deploy smoke check /api/dashboard/stats (Round 2)",
       "status": "PASS",
-      "durationMs": 12,
+      "durationMs": 13,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.518Z"
+      "executedAt": "2026-12-17T04:04:05.704Z"
     },
     {
       "testCaseId": "DEP-197",
@@ -2165,10 +2165,10 @@
       "screenOrApi": "/api/projects",
       "title": "[DEP-197] Post-deploy smoke check /api/projects (Round 2)",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.526Z"
+      "executedAt": "2026-12-17T04:04:05.712Z"
     },
     {
       "testCaseId": "DEP-198",
@@ -2176,10 +2176,10 @@
       "screenOrApi": "/api/rooms",
       "title": "[DEP-198] Post-deploy smoke check /api/rooms (Round 2)",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.537Z"
+      "executedAt": "2026-12-17T04:04:05.719Z"
     },
     {
       "testCaseId": "DEP-199",
@@ -2187,10 +2187,10 @@
       "screenOrApi": "/api/users",
       "title": "[DEP-199] Post-deploy smoke check /api/users (Round 2)",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.546Z"
+      "executedAt": "2026-12-17T04:04:05.730Z"
     },
     {
       "testCaseId": "DEP-200",
@@ -2198,10 +2198,10 @@
       "screenOrApi": "/api/notifications",
       "title": "[DEP-200] Post-deploy smoke check /api/notifications (Round 2)",
       "status": "PASS",
-      "durationMs": 10,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.557Z"
+      "executedAt": "2026-12-17T04:04:05.737Z"
     },
     {
       "testCaseId": "DEP-201",
@@ -2209,10 +2209,10 @@
       "screenOrApi": "/api/health",
       "title": "[DEP-201] Post-deploy smoke check /api/health (Round 3)",
       "status": "PASS",
-      "durationMs": 11,
+      "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.569Z"
+      "executedAt": "2026-12-17T04:04:05.744Z"
     },
     {
       "testCaseId": "DEP-202",
@@ -2220,10 +2220,10 @@
       "screenOrApi": "/api/languages",
       "title": "[DEP-202] Post-deploy smoke check /api/languages (Round 3)",
       "status": "PASS",
-      "durationMs": 3,
+      "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.574Z"
+      "executedAt": "2026-12-17T04:04:05.748Z"
     },
     {
       "testCaseId": "DEP-203",
@@ -2234,7 +2234,7 @@
       "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.578Z"
+      "executedAt": "2026-12-17T04:04:05.753Z"
     },
     {
       "testCaseId": "DEP-204",
@@ -2242,10 +2242,10 @@
       "screenOrApi": "/api/auth/login",
       "title": "[DEP-204] Post-deploy smoke check /api/auth/login (Round 3)",
       "status": "PASS",
-      "durationMs": 3,
+      "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.582Z"
+      "executedAt": "2026-12-17T04:04:05.756Z"
     },
     {
       "testCaseId": "DEP-205",
@@ -2253,10 +2253,10 @@
       "screenOrApi": "/api/auth/me",
       "title": "[DEP-205] Post-deploy smoke check /api/auth/me (Round 3)",
       "status": "PASS",
-      "durationMs": 7,
+      "durationMs": 5,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.590Z"
+      "executedAt": "2026-12-17T04:04:05.762Z"
     },
     {
       "testCaseId": "DEP-206",
@@ -2264,10 +2264,10 @@
       "screenOrApi": "/api/dashboard/stats",
       "title": "[DEP-206] Post-deploy smoke check /api/dashboard/stats (Round 3)",
       "status": "PASS",
-      "durationMs": 12,
+      "durationMs": 9,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.603Z"
+      "executedAt": "2026-12-17T04:04:05.772Z"
     },
     {
       "testCaseId": "DEP-207",
@@ -2278,7 +2278,7 @@
       "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.611Z"
+      "executedAt": "2026-12-17T04:04:05.779Z"
     },
     {
       "testCaseId": "DEP-208",
@@ -2286,10 +2286,10 @@
       "screenOrApi": "/api/rooms",
       "title": "[DEP-208] Post-deploy smoke check /api/rooms (Round 3)",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.620Z"
+      "executedAt": "2026-12-17T04:04:05.789Z"
     },
     {
       "testCaseId": "DEP-209",
@@ -2297,10 +2297,10 @@
       "screenOrApi": "/api/users",
       "title": "[DEP-209] Post-deploy smoke check /api/users (Round 3)",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.629Z"
+      "executedAt": "2026-12-17T04:04:05.797Z"
     },
     {
       "testCaseId": "DEP-210",
@@ -2308,10 +2308,10 @@
       "screenOrApi": "/api/notifications",
       "title": "[DEP-210] Post-deploy smoke check /api/notifications (Round 3)",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.639Z"
+      "executedAt": "2026-12-17T04:04:05.805Z"
     },
     {
       "testCaseId": "DEP-211",
@@ -2322,7 +2322,7 @@
       "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.648Z"
+      "executedAt": "2026-12-17T04:04:05.813Z"
     },
     {
       "testCaseId": "DEP-212",
@@ -2333,7 +2333,7 @@
       "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.652Z"
+      "executedAt": "2026-12-17T04:04:05.817Z"
     },
     {
       "testCaseId": "DEP-213",
@@ -2341,10 +2341,10 @@
       "screenOrApi": "/api/auth/register",
       "title": "[DEP-213] Post-deploy smoke check /api/auth/register (Round 4)",
       "status": "PASS",
-      "durationMs": 4,
+      "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.656Z"
+      "executedAt": "2026-12-17T04:04:05.820Z"
     },
     {
       "testCaseId": "DEP-214",
@@ -2352,10 +2352,10 @@
       "screenOrApi": "/api/auth/login",
       "title": "[DEP-214] Post-deploy smoke check /api/auth/login (Round 4)",
       "status": "PASS",
-      "durationMs": 3,
+      "durationMs": 4,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.660Z"
+      "executedAt": "2026-12-17T04:04:05.825Z"
     },
     {
       "testCaseId": "DEP-215",
@@ -2363,10 +2363,10 @@
       "screenOrApi": "/api/auth/me",
       "title": "[DEP-215] Post-deploy smoke check /api/auth/me (Round 4)",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 5,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.667Z"
+      "executedAt": "2026-12-17T04:04:05.831Z"
     },
     {
       "testCaseId": "DEP-216",
@@ -2374,10 +2374,10 @@
       "screenOrApi": "/api/dashboard/stats",
       "title": "[DEP-216] Post-deploy smoke check /api/dashboard/stats (Round 4)",
       "status": "PASS",
-      "durationMs": 11,
+      "durationMs": 8,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.679Z"
+      "executedAt": "2026-12-17T04:04:05.840Z"
     },
     {
       "testCaseId": "DEP-217",
@@ -2385,10 +2385,10 @@
       "screenOrApi": "/api/projects",
       "title": "[DEP-217] Post-deploy smoke check /api/projects (Round 4)",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.689Z"
+      "executedAt": "2026-12-17T04:04:05.847Z"
     },
     {
       "testCaseId": "DEP-218",
@@ -2396,10 +2396,10 @@
       "screenOrApi": "/api/rooms",
       "title": "[DEP-218] Post-deploy smoke check /api/rooms (Round 4)",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 5,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.697Z"
+      "executedAt": "2026-12-17T04:04:05.853Z"
     },
     {
       "testCaseId": "DEP-219",
@@ -2407,10 +2407,10 @@
       "screenOrApi": "/api/users",
       "title": "[DEP-219] Post-deploy smoke check /api/users (Round 4)",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.707Z"
+      "executedAt": "2026-12-17T04:04:05.861Z"
     },
     {
       "testCaseId": "DEP-220",
@@ -2418,10 +2418,10 @@
       "screenOrApi": "/api/notifications",
       "title": "[DEP-220] Post-deploy smoke check /api/notifications (Round 4)",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.716Z"
+      "executedAt": "2026-12-17T04:04:05.868Z"
     },
     {
       "testCaseId": "DEP-221",
@@ -2429,10 +2429,10 @@
       "screenOrApi": "/api/health",
       "title": "[DEP-221] Post-deploy smoke check /api/health (Round 5)",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.725Z"
+      "executedAt": "2026-12-17T04:04:05.875Z"
     },
     {
       "testCaseId": "DEP-222",
@@ -2443,7 +2443,7 @@
       "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.729Z"
+      "executedAt": "2026-12-17T04:04:05.879Z"
     },
     {
       "testCaseId": "DEP-223",
@@ -2454,7 +2454,7 @@
       "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.734Z"
+      "executedAt": "2026-12-17T04:04:05.883Z"
     },
     {
       "testCaseId": "DEP-224",
@@ -2462,10 +2462,10 @@
       "screenOrApi": "/api/auth/login",
       "title": "[DEP-224] Post-deploy smoke check /api/auth/login (Round 5)",
       "status": "PASS",
-      "durationMs": 4,
+      "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.739Z"
+      "executedAt": "2026-12-17T04:04:05.886Z"
     },
     {
       "testCaseId": "DEP-225",
@@ -2473,10 +2473,10 @@
       "screenOrApi": "/api/auth/me",
       "title": "[DEP-225] Post-deploy smoke check /api/auth/me (Round 5)",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 5,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.747Z"
+      "executedAt": "2026-12-17T04:04:05.892Z"
     },
     {
       "testCaseId": "DEP-226",
@@ -2484,10 +2484,10 @@
       "screenOrApi": "/api/dashboard/stats",
       "title": "[DEP-226] Post-deploy smoke check /api/dashboard/stats (Round 5)",
       "status": "PASS",
-      "durationMs": 12,
+      "durationMs": 9,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.759Z"
+      "executedAt": "2026-12-17T04:04:05.901Z"
     },
     {
       "testCaseId": "DEP-227",
@@ -2495,10 +2495,10 @@
       "screenOrApi": "/api/projects",
       "title": "[DEP-227] Post-deploy smoke check /api/projects (Round 5)",
       "status": "PASS",
-      "durationMs": 7,
+      "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.768Z"
+      "executedAt": "2026-12-17T04:04:05.908Z"
     },
     {
       "testCaseId": "DEP-228",
@@ -2506,10 +2506,10 @@
       "screenOrApi": "/api/rooms",
       "title": "[DEP-228] Post-deploy smoke check /api/rooms (Round 5)",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.777Z"
+      "executedAt": "2026-12-17T04:04:05.916Z"
     },
     {
       "testCaseId": "DEP-229",
@@ -2517,10 +2517,10 @@
       "screenOrApi": "/api/users",
       "title": "[DEP-229] Post-deploy smoke check /api/users (Round 5)",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.787Z"
+      "executedAt": "2026-12-17T04:04:05.924Z"
     },
     {
       "testCaseId": "DEP-230",
@@ -2528,10 +2528,10 @@
       "screenOrApi": "/api/notifications",
       "title": "[DEP-230] Post-deploy smoke check /api/notifications (Round 5)",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.796Z"
+      "executedAt": "2026-12-17T04:04:05.931Z"
     },
     {
       "testCaseId": "DEP-231",
@@ -2539,10 +2539,10 @@
       "screenOrApi": "/api/health",
       "title": "[DEP-231] Post-deploy smoke check /api/health (Round 6)",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.805Z"
+      "executedAt": "2026-12-17T04:04:05.939Z"
     },
     {
       "testCaseId": "DEP-232",
@@ -2553,7 +2553,7 @@
       "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.809Z"
+      "executedAt": "2026-12-17T04:04:05.942Z"
     },
     {
       "testCaseId": "DEP-233",
@@ -2564,7 +2564,7 @@
       "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.814Z"
+      "executedAt": "2026-12-17T04:04:05.946Z"
     },
     {
       "testCaseId": "DEP-234",
@@ -2575,7 +2575,7 @@
       "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.819Z"
+      "executedAt": "2026-12-17T04:04:05.949Z"
     },
     {
       "testCaseId": "DEP-235",
@@ -2583,10 +2583,10 @@
       "screenOrApi": "/api/auth/me",
       "title": "[DEP-235] Post-deploy smoke check /api/auth/me (Round 6)",
       "status": "PASS",
-      "durationMs": 7,
+      "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.827Z"
+      "executedAt": "2026-12-17T04:04:05.955Z"
     },
     {
       "testCaseId": "DEP-236",
@@ -2594,10 +2594,10 @@
       "screenOrApi": "/api/dashboard/stats",
       "title": "[DEP-236] Post-deploy smoke check /api/dashboard/stats (Round 6)",
       "status": "PASS",
-      "durationMs": 11,
+      "durationMs": 8,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.839Z"
+      "executedAt": "2026-12-17T04:04:05.964Z"
     },
     {
       "testCaseId": "DEP-237",
@@ -2605,10 +2605,10 @@
       "screenOrApi": "/api/projects",
       "title": "[DEP-237] Post-deploy smoke check /api/projects (Round 6)",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.849Z"
+      "executedAt": "2026-12-17T04:04:05.972Z"
     },
     {
       "testCaseId": "DEP-238",
@@ -2619,7 +2619,7 @@
       "durationMs": 9,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.859Z"
+      "executedAt": "2026-12-17T04:04:05.982Z"
     },
     {
       "testCaseId": "DEP-239",
@@ -2627,10 +2627,10 @@
       "screenOrApi": "/api/users",
       "title": "[DEP-239] Post-deploy smoke check /api/users (Round 6)",
       "status": "PASS",
-      "durationMs": 11,
+      "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.871Z"
+      "executedAt": "2026-12-17T04:04:05.989Z"
     },
     {
       "testCaseId": "DEP-240",
@@ -2638,10 +2638,10 @@
       "screenOrApi": "/api/notifications",
       "title": "[DEP-240] Post-deploy smoke check /api/notifications (Round 6)",
       "status": "PASS",
-      "durationMs": 10,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.882Z"
+      "executedAt": "2026-12-17T04:04:05.997Z"
     },
     {
       "testCaseId": "DEP-241",
@@ -2649,10 +2649,10 @@
       "screenOrApi": "/api/health",
       "title": "[DEP-241] Post-deploy smoke check /api/health (Round 7)",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.891Z"
+      "executedAt": "2026-12-17T04:04:06.007Z"
     },
     {
       "testCaseId": "DEP-242",
@@ -2663,7 +2663,7 @@
       "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.896Z"
+      "executedAt": "2026-12-17T04:04:06.011Z"
     },
     {
       "testCaseId": "DEP-243",
@@ -2674,7 +2674,7 @@
       "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.900Z"
+      "executedAt": "2026-12-17T04:04:06.015Z"
     },
     {
       "testCaseId": "DEP-244",
@@ -2682,10 +2682,10 @@
       "screenOrApi": "/api/auth/login",
       "title": "[DEP-244] Post-deploy smoke check /api/auth/login (Round 7)",
       "status": "PASS",
-      "durationMs": 4,
+      "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.905Z"
+      "executedAt": "2026-12-17T04:04:06.018Z"
     },
     {
       "testCaseId": "DEP-245",
@@ -2693,10 +2693,10 @@
       "screenOrApi": "/api/auth/me",
       "title": "[DEP-245] Post-deploy smoke check /api/auth/me (Round 7)",
       "status": "PASS",
-      "durationMs": 7,
+      "durationMs": 5,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.913Z"
+      "executedAt": "2026-12-17T04:04:06.024Z"
     },
     {
       "testCaseId": "DEP-246",
@@ -2704,10 +2704,10 @@
       "screenOrApi": "Git History",
       "title": "[DEP-246] Rollback Readiness — Repository maintains clean atomic commit history for instant git revert rollback #1",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.916Z"
+      "executedAt": "2026-12-17T04:04:06.027Z"
     },
     {
       "testCaseId": "DEP-247",
@@ -2715,10 +2715,10 @@
       "screenOrApi": "frontend/dist",
       "title": "[DEP-247] Rollback Readiness — Reproducible npm run build regenerates identical SPA entry artifacts cleanly #1",
       "status": "PASS",
-      "durationMs": 2,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.918Z"
+      "executedAt": "2026-12-17T04:04:06.033Z"
     },
     {
       "testCaseId": "DEP-248",
@@ -2726,10 +2726,10 @@
       "screenOrApi": "Socket.IO Server",
       "title": "[DEP-248] Service Availability — WebSocket engine attaches cleanly to Node HTTP server on startup #1",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.928Z"
+      "executedAt": "2026-12-17T04:04:06.040Z"
     },
     {
       "testCaseId": "DEP-249",
@@ -2737,10 +2737,10 @@
       "screenOrApi": "Graceful Shutdown",
       "title": "[DEP-249] Service Availability — disconnectDB() closes Mongoose connection cleanly on server teardown #1",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.937Z"
+      "executedAt": "2026-12-17T04:04:06.047Z"
     },
     {
       "testCaseId": "DEP-250",
@@ -2748,10 +2748,10 @@
       "screenOrApi": "Judge0 Integration",
       "title": "[DEP-250] External API Diagnostics — Returns clear configuration diagnostic instead of crashing when JUDGE0_API_KEY unset #1",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 5,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.945Z"
+      "executedAt": "2026-12-17T04:04:06.053Z"
     },
     {
       "testCaseId": "DEP-251",
@@ -2762,7 +2762,7 @@
       "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.947Z"
+      "executedAt": "2026-12-17T04:04:06.055Z"
     },
     {
       "testCaseId": "DEP-252",
@@ -2770,10 +2770,10 @@
       "screenOrApi": "frontend/dist",
       "title": "[DEP-252] Rollback Readiness — Reproducible npm run build regenerates identical SPA entry artifacts cleanly #2",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.950Z"
+      "executedAt": "2026-12-17T04:04:06.056Z"
     },
     {
       "testCaseId": "DEP-253",
@@ -2781,10 +2781,10 @@
       "screenOrApi": "Socket.IO Server",
       "title": "[DEP-253] Service Availability — WebSocket engine attaches cleanly to Node HTTP server on startup #2",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.959Z"
+      "executedAt": "2026-12-17T04:04:06.064Z"
     },
     {
       "testCaseId": "DEP-254",
@@ -2795,7 +2795,7 @@
       "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.968Z"
+      "executedAt": "2026-12-17T04:04:06.072Z"
     },
     {
       "testCaseId": "DEP-255",
@@ -2803,10 +2803,10 @@
       "screenOrApi": "Judge0 Integration",
       "title": "[DEP-255] External API Diagnostics — Returns clear configuration diagnostic instead of crashing when JUDGE0_API_KEY unset #2",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 5,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.975Z"
+      "executedAt": "2026-12-17T04:04:06.078Z"
     },
     {
       "testCaseId": "DEP-256",
@@ -2814,10 +2814,10 @@
       "screenOrApi": "Git History",
       "title": "[DEP-256] Rollback Readiness — Repository maintains clean atomic commit history for instant git revert rollback #3",
       "status": "PASS",
-      "durationMs": 2,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.978Z"
+      "executedAt": "2026-12-17T04:04:06.080Z"
     },
     {
       "testCaseId": "DEP-257",
@@ -2828,7 +2828,7 @@
       "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.980Z"
+      "executedAt": "2026-12-17T04:04:06.081Z"
     },
     {
       "testCaseId": "DEP-258",
@@ -2836,10 +2836,10 @@
       "screenOrApi": "Socket.IO Server",
       "title": "[DEP-258] Service Availability — WebSocket engine attaches cleanly to Node HTTP server on startup #3",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.989Z"
+      "executedAt": "2026-12-17T04:04:06.087Z"
     },
     {
       "testCaseId": "DEP-259",
@@ -2850,7 +2850,7 @@
       "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:19.997Z"
+      "executedAt": "2026-12-17T04:04:06.094Z"
     },
     {
       "testCaseId": "DEP-260",
@@ -2858,10 +2858,10 @@
       "screenOrApi": "Judge0 Integration",
       "title": "[DEP-260] External API Diagnostics — Returns clear configuration diagnostic instead of crashing when JUDGE0_API_KEY unset #3",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 4,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.004Z"
+      "executedAt": "2026-12-17T04:04:06.099Z"
     },
     {
       "testCaseId": "DEP-261",
@@ -2872,7 +2872,7 @@
       "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.006Z"
+      "executedAt": "2026-12-17T04:04:06.101Z"
     },
     {
       "testCaseId": "DEP-262",
@@ -2883,7 +2883,7 @@
       "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.007Z"
+      "executedAt": "2026-12-17T04:04:06.102Z"
     },
     {
       "testCaseId": "DEP-263",
@@ -2891,10 +2891,10 @@
       "screenOrApi": "Socket.IO Server",
       "title": "[DEP-263] Service Availability — WebSocket engine attaches cleanly to Node HTTP server on startup #4",
       "status": "PASS",
-      "durationMs": 7,
+      "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.016Z"
+      "executedAt": "2026-12-17T04:04:06.108Z"
     },
     {
       "testCaseId": "DEP-264",
@@ -2902,10 +2902,10 @@
       "screenOrApi": "Graceful Shutdown",
       "title": "[DEP-264] Service Availability — disconnectDB() closes Mongoose connection cleanly on server teardown #4",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.026Z"
+      "executedAt": "2026-12-17T04:04:06.115Z"
     },
     {
       "testCaseId": "DEP-265",
@@ -2913,10 +2913,10 @@
       "screenOrApi": "Judge0 Integration",
       "title": "[DEP-265] External API Diagnostics — Returns clear configuration diagnostic instead of crashing when JUDGE0_API_KEY unset #4",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 4,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.033Z"
+      "executedAt": "2026-12-17T04:04:06.120Z"
     },
     {
       "testCaseId": "DEP-266",
@@ -2927,7 +2927,7 @@
       "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.036Z"
+      "executedAt": "2026-12-17T04:04:06.122Z"
     },
     {
       "testCaseId": "DEP-267",
@@ -2938,7 +2938,7 @@
       "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.038Z"
+      "executedAt": "2026-12-17T04:04:06.123Z"
     },
     {
       "testCaseId": "DEP-268",
@@ -2946,10 +2946,10 @@
       "screenOrApi": "Socket.IO Server",
       "title": "[DEP-268] Service Availability — WebSocket engine attaches cleanly to Node HTTP server on startup #5",
       "status": "PASS",
-      "durationMs": 7,
+      "durationMs": 8,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.046Z"
+      "executedAt": "2026-12-17T04:04:06.132Z"
     },
     {
       "testCaseId": "DEP-269",
@@ -2957,10 +2957,10 @@
       "screenOrApi": "Graceful Shutdown",
       "title": "[DEP-269] Service Availability — disconnectDB() closes Mongoose connection cleanly on server teardown #5",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.056Z"
+      "executedAt": "2026-12-17T04:04:06.139Z"
     },
     {
       "testCaseId": "DEP-270",
@@ -2968,10 +2968,10 @@
       "screenOrApi": "Judge0 Integration",
       "title": "[DEP-270] External API Diagnostics — Returns clear configuration diagnostic instead of crashing when JUDGE0_API_KEY unset #5",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 5,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.063Z"
+      "executedAt": "2026-12-17T04:04:06.144Z"
     },
     {
       "testCaseId": "DEP-271",
@@ -2982,7 +2982,7 @@
       "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.065Z"
+      "executedAt": "2026-12-17T04:04:06.146Z"
     },
     {
       "testCaseId": "DEP-272",
@@ -2993,7 +2993,7 @@
       "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.067Z"
+      "executedAt": "2026-12-17T04:04:06.147Z"
     },
     {
       "testCaseId": "DEP-273",
@@ -3001,10 +3001,10 @@
       "screenOrApi": "Socket.IO Server",
       "title": "[DEP-273] Service Availability — WebSocket engine attaches cleanly to Node HTTP server on startup #6",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 5,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.076Z"
+      "executedAt": "2026-12-17T04:04:06.153Z"
     },
     {
       "testCaseId": "DEP-274",
@@ -3012,10 +3012,10 @@
       "screenOrApi": "Graceful Shutdown",
       "title": "[DEP-274] Service Availability — disconnectDB() closes Mongoose connection cleanly on server teardown #6",
       "status": "PASS",
-      "durationMs": 10,
+      "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.088Z"
+      "executedAt": "2026-12-17T04:04:06.160Z"
     },
     {
       "testCaseId": "DEP-275",
@@ -3023,10 +3023,10 @@
       "screenOrApi": "Judge0 Integration",
       "title": "[DEP-275] External API Diagnostics — Returns clear configuration diagnostic instead of crashing when JUDGE0_API_KEY unset #6",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 4,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.095Z"
+      "executedAt": "2026-12-17T04:04:06.165Z"
     },
     {
       "testCaseId": "DEP-276",
@@ -3037,7 +3037,7 @@
       "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.098Z"
+      "executedAt": "2026-12-17T04:04:06.166Z"
     },
     {
       "testCaseId": "DEP-277",
@@ -3045,10 +3045,10 @@
       "screenOrApi": "frontend/dist",
       "title": "[DEP-277] Rollback Readiness — Reproducible npm run build regenerates identical SPA entry artifacts cleanly #7",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.100Z"
+      "executedAt": "2026-12-17T04:04:06.167Z"
     },
     {
       "testCaseId": "DEP-278",
@@ -3056,10 +3056,10 @@
       "screenOrApi": "Socket.IO Server",
       "title": "[DEP-278] Service Availability — WebSocket engine attaches cleanly to Node HTTP server on startup #7",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.108Z"
+      "executedAt": "2026-12-17T04:04:06.174Z"
     },
     {
       "testCaseId": "DEP-279",
@@ -3067,10 +3067,10 @@
       "screenOrApi": "Graceful Shutdown",
       "title": "[DEP-279] Service Availability — disconnectDB() closes Mongoose connection cleanly on server teardown #7",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.118Z"
+      "executedAt": "2026-12-17T04:04:06.180Z"
     },
     {
       "testCaseId": "DEP-280",
@@ -3078,10 +3078,10 @@
       "screenOrApi": "Judge0 Integration",
       "title": "[DEP-280] External API Diagnostics — Returns clear configuration diagnostic instead of crashing when JUDGE0_API_KEY unset #7",
       "status": "PASS",
-      "durationMs": 7,
+      "durationMs": 4,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.126Z"
+      "executedAt": "2026-12-17T04:04:06.185Z"
     },
     {
       "testCaseId": "DEP-281",
@@ -3092,7 +3092,7 @@
       "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.128Z"
+      "executedAt": "2026-12-17T04:04:06.187Z"
     },
     {
       "testCaseId": "DEP-282",
@@ -3103,7 +3103,7 @@
       "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.130Z"
+      "executedAt": "2026-12-17T04:04:06.188Z"
     },
     {
       "testCaseId": "DEP-283",
@@ -3111,10 +3111,10 @@
       "screenOrApi": "Socket.IO Server",
       "title": "[DEP-283] Service Availability — WebSocket engine attaches cleanly to Node HTTP server on startup #8",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.139Z"
+      "executedAt": "2026-12-17T04:04:06.195Z"
     },
     {
       "testCaseId": "DEP-284",
@@ -3122,10 +3122,10 @@
       "screenOrApi": "Graceful Shutdown",
       "title": "[DEP-284] Service Availability — disconnectDB() closes Mongoose connection cleanly on server teardown #8",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.149Z"
+      "executedAt": "2026-12-17T04:04:06.203Z"
     },
     {
       "testCaseId": "DEP-285",
@@ -3133,10 +3133,10 @@
       "screenOrApi": "Judge0 Integration",
       "title": "[DEP-285] External API Diagnostics — Returns clear configuration diagnostic instead of crashing when JUDGE0_API_KEY unset #8",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 4,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.159Z"
+      "executedAt": "2026-12-17T04:04:06.208Z"
     },
     {
       "testCaseId": "DEP-286",
@@ -3144,10 +3144,10 @@
       "screenOrApi": "Git History",
       "title": "[DEP-286] Rollback Readiness — Repository maintains clean atomic commit history for instant git revert rollback #9",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.161Z"
+      "executedAt": "2026-12-17T04:04:06.211Z"
     },
     {
       "testCaseId": "DEP-287",
@@ -3155,10 +3155,10 @@
       "screenOrApi": "frontend/dist",
       "title": "[DEP-287] Rollback Readiness — Reproducible npm run build regenerates identical SPA entry artifacts cleanly #9",
       "status": "PASS",
-      "durationMs": 2,
+      "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.164Z"
+      "executedAt": "2026-12-17T04:04:06.212Z"
     },
     {
       "testCaseId": "DEP-288",
@@ -3166,10 +3166,10 @@
       "screenOrApi": "Socket.IO Server",
       "title": "[DEP-288] Service Availability — WebSocket engine attaches cleanly to Node HTTP server on startup #9",
       "status": "PASS",
-      "durationMs": 10,
+      "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.176Z"
+      "executedAt": "2026-12-17T04:04:06.218Z"
     },
     {
       "testCaseId": "DEP-289",
@@ -3177,10 +3177,10 @@
       "screenOrApi": "Graceful Shutdown",
       "title": "[DEP-289] Service Availability — disconnectDB() closes Mongoose connection cleanly on server teardown #9",
       "status": "PASS",
-      "durationMs": 10,
+      "durationMs": 5,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.186Z"
+      "executedAt": "2026-12-17T04:04:06.225Z"
     },
     {
       "testCaseId": "DEP-290",
@@ -3188,10 +3188,10 @@
       "screenOrApi": "Judge0 Integration",
       "title": "[DEP-290] External API Diagnostics — Returns clear configuration diagnostic instead of crashing when JUDGE0_API_KEY unset #9",
       "status": "PASS",
-      "durationMs": 7,
+      "durationMs": 5,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.194Z"
+      "executedAt": "2026-12-17T04:04:06.231Z"
     },
     {
       "testCaseId": "DEP-291",
@@ -3202,7 +3202,7 @@
       "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.196Z"
+      "executedAt": "2026-12-17T04:04:06.232Z"
     },
     {
       "testCaseId": "DEP-292",
@@ -3213,7 +3213,7 @@
       "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.198Z"
+      "executedAt": "2026-12-17T04:04:06.234Z"
     },
     {
       "testCaseId": "DEP-293",
@@ -3221,10 +3221,10 @@
       "screenOrApi": "Socket.IO Server",
       "title": "[DEP-293] Service Availability — WebSocket engine attaches cleanly to Node HTTP server on startup #10",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.208Z"
+      "executedAt": "2026-12-17T04:04:06.241Z"
     },
     {
       "testCaseId": "DEP-294",
@@ -3232,10 +3232,10 @@
       "screenOrApi": "Graceful Shutdown",
       "title": "[DEP-294] Service Availability — disconnectDB() closes Mongoose connection cleanly on server teardown #10",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.216Z"
+      "executedAt": "2026-12-17T04:04:06.248Z"
     },
     {
       "testCaseId": "DEP-295",
@@ -3243,10 +3243,10 @@
       "screenOrApi": "Judge0 Integration",
       "title": "[DEP-295] External API Diagnostics — Returns clear configuration diagnostic instead of crashing when JUDGE0_API_KEY unset #10",
       "status": "PASS",
-      "durationMs": 7,
+      "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.224Z"
+      "executedAt": "2026-12-17T04:04:06.255Z"
     },
     {
       "testCaseId": "DEP-296",
@@ -3257,7 +3257,7 @@
       "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.226Z"
+      "executedAt": "2026-12-17T04:04:06.257Z"
     },
     {
       "testCaseId": "DEP-297",
@@ -3268,7 +3268,7 @@
       "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.228Z"
+      "executedAt": "2026-12-17T04:04:06.259Z"
     },
     {
       "testCaseId": "DEP-298",
@@ -3276,10 +3276,10 @@
       "screenOrApi": "Socket.IO Server",
       "title": "[DEP-298] Service Availability — WebSocket engine attaches cleanly to Node HTTP server on startup #11",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.236Z"
+      "executedAt": "2026-12-17T04:04:06.266Z"
     },
     {
       "testCaseId": "DEP-299",
@@ -3290,7 +3290,7 @@
       "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.245Z"
+      "executedAt": "2026-12-17T04:04:06.275Z"
     },
     {
       "testCaseId": "DEP-300",
@@ -3298,10 +3298,10 @@
       "screenOrApi": "Judge0 Integration",
       "title": "[DEP-300] External API Diagnostics — Returns clear configuration diagnostic instead of crashing when JUDGE0_API_KEY unset #11",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 8,
       "defectId": "-",
       "actualResult": "Verified live against built frontend/dist, CodeConnect.apk & NODE_ENV=production Express server",
-      "executedAt": "2026-12-16T19:13:20.252Z"
+      "executedAt": "2026-12-17T04:04:06.284Z"
     }
   ]
 }
