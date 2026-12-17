@@ -47,6 +47,14 @@ export default function DashboardScreen({ navigation }) {
 
   const safeNavigate = useCallback(
     (route, params) => {
+      if (route === 'RoomWorkspace' && !String(params?.roomId || '').trim()) {
+        showBanner('Invalid coding room ID.', 'error');
+        return;
+      }
+      if (route === 'ProjectEditor' && !params?.projectId) {
+        showBanner('Invalid project ID.', 'error');
+        return;
+      }
       if (navLockRef.current) return;
       navLockRef.current = true;
       navigation.navigate(route, params);
@@ -54,7 +62,7 @@ export default function DashboardScreen({ navigation }) {
         navLockRef.current = false;
       }, 650);
     },
-    [navigation]
+    [navigation, showBanner]
   );
 
   const navigateAfterModalClose = useCallback(

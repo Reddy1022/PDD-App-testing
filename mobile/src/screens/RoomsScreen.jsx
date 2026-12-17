@@ -42,14 +42,22 @@ export default function RoomsScreen({ navigation }) {
 
   const safeNavigateToRoom = useCallback(
     (roomObj) => {
+      const targetId = String(roomObj?.roomId || '').trim().toUpperCase();
+      if (!targetId) {
+        showBanner('Invalid room identifier.', 'error');
+        return;
+      }
       if (navLockRef.current) return;
       navLockRef.current = true;
-      navigation.navigate('RoomWorkspace', roomObj);
+      navigation.navigate('RoomWorkspace', {
+        roomId: targetId,
+        roomName: roomObj?.name || 'Coding Room',
+      });
       setTimeout(() => {
         navLockRef.current = false;
       }, 650);
     },
-    [navigation]
+    [navigation, showBanner]
   );
 
   const fetchRooms = useCallback(async (isRefresh = false) => {

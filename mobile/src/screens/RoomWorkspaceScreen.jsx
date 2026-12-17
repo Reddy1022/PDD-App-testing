@@ -69,24 +69,56 @@ export default function RoomWorkspaceScreen({ route, navigation }) {
   }, [language]);
 
   const fetchRoomData = useCallback(async () => {
-    if (!normalizedRoomCode) return;
+    if (!normalizedRoomCode) {
+      setLoading(false);
+      showBanner('Invalid coding room ID.', 'error');
+      navigation.goBack();
+      return;
+    }
     try {
-      const [roomRes, msgRes] = await Promise.all([
-        api.get(`/rooms/${normalizedRoomCode}`),
-        api.get(`/messages/${normalizedRoomCode}`),
-      ]);
+      let roomRes;
+      try {
+        roomRes = await api.get(`/rooms/${normalizedRoomCode}`);
+      } catch (err) {
+        if (err?.response?.status === 403) {
+          roomRes = await api.post('/rooms/join', { roomId: normalizedRoomCode });
+        } else {
+          throw err;
+        }
+      }
+
       const r = roomRes.data?.room;
+      if (!r?.roomId) {
+        throw new Error('Coding room data was incomplete.');
+      }
+
+      let currentMembers = roomRes.data?.members || [];
+      const alreadyMember = currentMembers.some(
+        (m) => String(m.user?._id || m.user) === String(user?._id)
+      );
+      if (!alreadyMember) {
+        try {
+          const joinRes = await api.post('/rooms/join', { roomId: r.roomId });
+          if (Array.isArray(joinRes.data?.members)) {
+            currentMembers = joinRes.data.members;
+          }
+        } catch {
+          // Non-fatal: already fetched room payload
+        }
+      }
+
+      const msgRes = await api.get(`/messages/${r.roomId}`);
       setRoom(r);
-      setLanguage(r?.language || 'javascript');
-      setCode(r?.code || '');
-      setMembers(roomRes.data?.members || []);
+      setLanguage(r.language || 'javascript');
+      setCode(r.code || '');
+      setMembers(currentMembers);
       setMessages(msgRes.data?.messages || []);
 
       if (!ydocRef.current) {
         ydocRef.current = new Y.Doc();
       }
-      if (ydocRef.current.getText('code').toString() !== (r?.code || '')) {
-        applyLocalTextToYDoc(ydocRef.current, r?.code || '', 'bootstrap');
+      if (ydocRef.current.getText('code').toString() !== (r.code || '')) {
+        applyLocalTextToYDoc(ydocRef.current, r.code || '', 'bootstrap');
       }
     } catch (err) {
       showBanner(classifyApiError(err, 'Failed to load coding room.').message, 'error');
@@ -94,7 +126,7 @@ export default function RoomWorkspaceScreen({ route, navigation }) {
     } finally {
       setLoading(false);
     }
-  }, [normalizedRoomCode, navigation, showBanner]);
+  }, [normalizedRoomCode, navigation, showBanner, user?._id]);
 
   useEffect(() => {
     fetchRoomData();
