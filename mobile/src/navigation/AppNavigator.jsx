@@ -116,8 +116,18 @@ export default function AppNavigator() {
         ) : (
           <>
             <Stack.Screen name="MainTabs" component={MainTabs} />
-            <Stack.Screen name="RoomWorkspace" component={RoomWorkspaceScreen} />
-            <Stack.Screen name="ProjectEditor" component={ProjectEditorScreen} />
+            <Stack.Screen
+              name="RoomWorkspace"
+              component={RoomWorkspaceScreen}
+              getId={({ params }) => String(params?.roomId || 'room').toUpperCase()}
+              options={{ animation: 'fade' }}
+            />
+            <Stack.Screen
+              name="ProjectEditor"
+              component={ProjectEditorScreen}
+              getId={({ params }) => String(params?.projectId || 'project')}
+              options={{ animation: 'fade' }}
+            />
             <Stack.Screen name="Notifications" component={NotificationsScreen} />
             <Stack.Screen name="Settings" component={SettingsScreen} />
           </>

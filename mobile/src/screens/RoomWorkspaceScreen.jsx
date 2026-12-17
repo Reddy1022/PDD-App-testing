@@ -58,10 +58,15 @@ export default function RoomWorkspaceScreen({ route, navigation }) {
   const [inviting, setInviting] = useState(false);
 
   const ydocRef = useRef(null);
+  const languageRef = useRef(language);
   const applyingRemoteRef = useRef(false);
   const chatListRef = useRef(null);
   const chatTypingTimerRef = useRef(null);
   const editorTypingTimerRef = useRef(null);
+
+  useEffect(() => {
+    languageRef.current = language;
+  }, [language]);
 
   const fetchRoomData = useCallback(async () => {
     if (!normalizedRoomCode) return;
@@ -108,7 +113,7 @@ export default function RoomWorkspaceScreen({ route, navigation }) {
         socket.emit('yjs:update', {
           roomId: normalizedRoomCode,
           update: uint8ToBase64(update),
-          language,
+          language: languageRef.current,
         });
       }
     };
@@ -129,8 +134,12 @@ export default function RoomWorkspaceScreen({ route, navigation }) {
     return () => {
       ydoc.off('update', onYUpdate);
       ytext.unobserve(onYTextObserve);
+      ydoc.destroy();
+      if (ydocRef.current === ydoc) {
+        ydocRef.current = null;
+      }
     };
-  }, [socket, normalizedRoomCode, language]);
+  }, [socket, normalizedRoomCode]);
 
   useEffect(() => {
     if (!socket || !normalizedRoomCode) return undefined;
@@ -402,20 +411,16 @@ export default function RoomWorkspaceScreen({ route, navigation }) {
   };
 
   const lineCount = Math.max(1, code.split('\n').length);
+  const gutterText = Array.from(
+    { length: Math.min(lineCount, 200) },
+    (_, idx) => String(idx + 1)
+  ).join('\n');
   const onlineCount = members.filter((m) => m.status === 'online').length;
-
-  if (loading) {
-    return (
-      <SafeAreaView style={styles.safeArea}>
-        <ActivityIndicator color={COLORS.primary} size="large" style={{ marginTop: 60 }} />
-      </SafeAreaView>
-    );
-  }
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['top']}>
-      {/* Top Room Header */}
-      <View style={styles.topBar}>
+      {/* Top Room Header kept persistent so Fabric never re-parents index-0 children on load transition */}
+      <View style={styles.topBar} collapsable={false}>
         <TouchableOpacity onPress={handleLeaveRoom} style={styles.backBtn}>
           <Text style={styles.backText}>Leave</Text>
         </TouchableOpacity>
@@ -431,207 +436,238 @@ export default function RoomWorkspaceScreen({ route, navigation }) {
         <ConnectionChip connected={connected} />
       </View>
 
-      {/* Workspace Tabs */}
-      <View style={styles.tabRow}>
-        {[
-          { id: 'code', label: 'Code Editor' },
-          { id: 'chat', label: `Chat (${messages.length})` },
-          { id: 'members', label: `Members (${members.length})` },
-        ].map((tab) => (
-          <TouchableOpacity
-            key={tab.id}
-            style={[styles.tabBtn, activeTab === tab.id && styles.tabBtnActive]}
-            onPress={() => setActiveTab(tab.id)}
-          >
-            <Text style={[styles.tabText, activeTab === tab.id && styles.tabTextActive]}>
-              {tab.label}
-            </Text>
-          </TouchableOpacity>
-        ))}
-      </View>
-
-      {activeTab === 'code' ? (
-        <ScrollView contentContainerStyle={styles.editorContainer} keyboardShouldPersistTaps="handled">
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 10 }}>
-            {LANGUAGE_LIST.map((l) => (
+      {loading ? (
+        <View key="room-loading-pane" collapsable={false} style={styles.loadingPane}>
+          <ActivityIndicator color={COLORS.primary} size="large" />
+          <Text style={styles.loadingText}>Loading collaborative workspace...</Text>
+        </View>
+      ) : (
+        <View key={`room-workspace-${normalizedRoomCode}`} collapsable={false} style={styles.flexOne}>
+          {/* Workspace Tabs */}
+          <View style={styles.tabRow} collapsable={false}>
+            {[
+              { id: 'code', label: 'Code Editor' },
+              { id: 'chat', label: `Chat (${messages.length})` },
+              { id: 'members', label: `Members (${members.length})` },
+            ].map((tab) => (
               <TouchableOpacity
-                key={l.id}
-                style={[styles.langChip, language === l.id && styles.langChipActive]}
-                onPress={() => handleLanguageChange(l.id)}
+                key={tab.id}
+                style={[styles.tabBtn, activeTab === tab.id && styles.tabBtnActive]}
+                onPress={() => setActiveTab(tab.id)}
               >
-                <Text style={[styles.langChipText, language === l.id && styles.langChipTextActive]}>
-                  {l.label}
+                <Text style={[styles.tabText, activeTab === tab.id && styles.tabTextActive]}>
+                  {tab.label}
                 </Text>
               </TouchableOpacity>
             ))}
-          </ScrollView>
-
-          <View style={styles.editorBox}>
-            <View style={styles.gutter}>
-              {Array.from({ length: Math.min(lineCount, 120) }, (_, idx) => (
-                <Text key={idx} style={styles.gutterNum}>
-                  {idx + 1}
-                </Text>
-              ))}
-            </View>
-            <TextInput
-              style={styles.codeInput}
-              multiline
-              textAlignVertical="top"
-              autoCapitalize="none"
-              autoCorrect={false}
-              spellCheck={false}
-              value={code}
-              onChangeText={handleCodeChange}
-              onSelectionChange={handleSelectionChange}
-              placeholder="// Start typing collaborative code..."
-              placeholderTextColor={COLORS.textDim}
-            />
           </View>
 
-          <Text style={styles.subLabel}>Program Input (stdin)</Text>
-          <TextInput
-            style={styles.stdinInput}
-            multiline
-            value={stdin}
-            onChangeText={setStdin}
-            placeholder="Custom input lines..."
-            placeholderTextColor={COLORS.textDim}
-          />
-
-          <View style={styles.actionRow}>
-            <TouchableOpacity style={styles.saveCodeBtn} onPress={handleSaveRoomCode} disabled={saving}>
-              <Text style={styles.saveCodeText}>{saving ? 'Saving...' : 'Save Code'}</Text>
-            </TouchableOpacity>
-            <PrimaryButton title="Run Code" loading={running} onPress={handleRunCode} style={{ flex: 1 }} />
-          </View>
-
-          {execOutput ? (
-            <View style={styles.outputCard}>
-              <Text style={styles.outputTitle}>
-                Output ({execOutput.status?.description || execOutput.status || 'Completed'})
-              </Text>
-              {execOutput.stdout ? <Text style={styles.stdout}>{execOutput.stdout}</Text> : null}
-              {execOutput.compileOutput ? (
-                <Text style={styles.stderr}>Compile Error:{'\n'}{execOutput.compileOutput}</Text>
-              ) : null}
-              {execOutput.stderr ? <Text style={styles.stderr}>{execOutput.stderr}</Text> : null}
-            </View>
-          ) : null}
-        </ScrollView>
-      ) : null}
-
-      {activeTab === 'chat' ? (
-        <KeyboardAvoidingView
-          style={{ flex: 1 }}
-          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-          keyboardVerticalOffset={90}
-        >
-          <FlatList
-            ref={chatListRef}
-            data={messages}
-            keyExtractor={(item, idx) => item._id || `msg-${idx}`}
-            onContentSizeChange={() => chatListRef.current?.scrollToEnd({ animated: true })}
-            contentContainerStyle={styles.chatList}
-            ListEmptyComponent={
-              <Text style={styles.emptyChat}>No messages yet. Say hello to collaborators!</Text>
-            }
-            renderItem={({ item }) => {
-              const senderId = item.sender?._id || item.sender;
-              const mine = user?._id && String(senderId) === String(user._id);
-              return (
-                <View style={[styles.msgBubble, mine ? styles.msgMine : styles.msgOther]}>
-                  <Text style={styles.msgAuthor}>
-                    {item.senderName || item.sender?.name || item.sender?.username || 'Developer'}
-                  </Text>
-                  <Text style={styles.msgBody}>{item.content}</Text>
-                  <Text style={styles.msgTime}>
-                    {item.createdAt
-                      ? new Date(item.createdAt).toLocaleTimeString([], {
-                          hour: '2-digit',
-                          minute: '2-digit',
-                        })
-                      : ''}
-                  </Text>
+          <View style={styles.flexOne} collapsable={false}>
+            {activeTab === 'code' ? (
+              <ScrollView
+                key={`code-scroll-${normalizedRoomCode}`}
+                contentContainerStyle={styles.editorContainer}
+                keyboardShouldPersistTaps="handled"
+                nestedScrollEnabled
+                removeClippedSubviews={false}
+              >
+                <View collapsable={false} style={{ marginBottom: 10 }}>
+                  <ScrollView
+                    horizontal
+                    showsHorizontalScrollIndicator={false}
+                    removeClippedSubviews={false}
+                  >
+                    {LANGUAGE_LIST.map((l) => (
+                      <TouchableOpacity
+                        key={l.id}
+                        style={[styles.langChip, language === l.id && styles.langChipActive]}
+                        onPress={() => handleLanguageChange(l.id)}
+                      >
+                        <Text style={[styles.langChipText, language === l.id && styles.langChipTextActive]}>
+                          {l.label}
+                        </Text>
+                      </TouchableOpacity>
+                    ))}
+                  </ScrollView>
                 </View>
-              );
-            }}
-          />
-          {typingUser ? <Text style={styles.typingHint}>{typingUser}</Text> : null}
-          <View style={styles.chatInputBar}>
-            <TextInput
-              style={styles.chatInput}
-              placeholder="Message collaborators..."
-              placeholderTextColor={COLORS.textDim}
-              value={chatInput}
-              onChangeText={(txt) => {
-                setChatInput(txt);
-                if (socket && socket.connected) {
-                  socket.emit('typing:start', { roomId: normalizedRoomCode, context: 'chat' });
-                  clearTimeout(chatTypingTimerRef.current);
-                  chatTypingTimerRef.current = setTimeout(() => {
-                    socket.emit('typing:stop', { roomId: normalizedRoomCode, context: 'chat' });
-                  }, 1200);
-                }
-              }}
-            />
-            <TouchableOpacity style={styles.sendBtn} onPress={handleSendChat}>
-              <Text style={styles.sendBtnText}>Send</Text>
-            </TouchableOpacity>
-          </View>
-        </KeyboardAvoidingView>
-      ) : null}
 
-      {activeTab === 'members' ? (
-        <ScrollView contentContainerStyle={styles.membersContainer}>
-          <View style={styles.inviteCard}>
-            <Text style={styles.inviteTitle}>Invite Developer</Text>
-            <Text style={styles.inviteSub}>Room ID: {normalizedRoomCode}</Text>
-            <TextInput
-              style={styles.inviteInput}
-              placeholder="Email or username"
-              placeholderTextColor={COLORS.textDim}
-              autoCapitalize="none"
-              value={inviteIdentifier}
-              onChangeText={setInviteIdentifier}
-            />
-            <View style={{ flexDirection: 'row', gap: 10 }}>
-              <TouchableOpacity style={styles.shareBtn} onPress={handleShareLink}>
-                <Text style={styles.shareBtnText}>Share Room ID</Text>
-              </TouchableOpacity>
-              <PrimaryButton
-                title="Send Invite"
-                loading={inviting}
-                onPress={handleInviteDeveloper}
-                style={{ flex: 1 }}
-              />
-            </View>
-          </View>
-
-          <Text style={styles.subLabel}>Room Collaborators ({members.length})</Text>
-          {members.map((m, idx) => {
-            const memberUser = m.user || {};
-            const isOnline = m.status === 'online';
-            return (
-              <View key={memberUser._id || m._id || idx} style={styles.memberRow}>
-                <UserAvatar name={memberUser.name || memberUser.username} size={38} online={isOnline} />
-                <View style={{ marginLeft: 12 }}>
-                  <Text style={styles.memberName}>{memberUser.name || memberUser.username}</Text>
-                  <Text style={[styles.memberUser, { color: isOnline ? COLORS.emerald : COLORS.textDim }]}>
-                    @{memberUser.username} • {m.role || 'member'} • {isOnline ? 'Online' : 'Offline'}
-                  </Text>
+                <View style={styles.editorBox} collapsable={false}>
+                  <View style={styles.gutter} collapsable={false}>
+                    <Text style={styles.gutterNum}>{gutterText}</Text>
+                  </View>
+                  <TextInput
+                    key={`room-editor-input-${normalizedRoomCode}`}
+                    style={styles.codeInput}
+                    multiline
+                    textAlignVertical="top"
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                    spellCheck={false}
+                    value={code}
+                    onChangeText={handleCodeChange}
+                    onSelectionChange={handleSelectionChange}
+                    placeholder="// Start typing collaborative code..."
+                    placeholderTextColor={COLORS.textDim}
+                  />
                 </View>
-              </View>
-            );
-          })}
-        </ScrollView>
-      ) : null}
+
+                <Text style={styles.subLabel}>Program Input (stdin)</Text>
+                <TextInput
+                  style={styles.stdinInput}
+                  multiline
+                  value={stdin}
+                  onChangeText={setStdin}
+                  placeholder="Custom input lines..."
+                  placeholderTextColor={COLORS.textDim}
+                />
+
+                <View style={styles.actionRow} collapsable={false}>
+                  <TouchableOpacity style={styles.saveCodeBtn} onPress={handleSaveRoomCode} disabled={saving}>
+                    <Text style={styles.saveCodeText}>{saving ? 'Saving...' : 'Save Code'}</Text>
+                  </TouchableOpacity>
+                  <PrimaryButton title="Run Code" loading={running} onPress={handleRunCode} style={{ flex: 1 }} />
+                </View>
+
+                {execOutput ? (
+                  <View style={styles.outputCard} collapsable={false}>
+                    <Text style={styles.outputTitle}>
+                      Output ({execOutput.status?.description || execOutput.status || 'Completed'})
+                    </Text>
+                    {execOutput.stdout ? <Text style={styles.stdout}>{execOutput.stdout}</Text> : null}
+                    {execOutput.compileOutput ? (
+                      <Text style={styles.stderr}>Compile Error:{'\n'}{execOutput.compileOutput}</Text>
+                    ) : null}
+                    {execOutput.stderr ? <Text style={styles.stderr}>{execOutput.stderr}</Text> : null}
+                  </View>
+                ) : null}
+              </ScrollView>
+            ) : null}
+
+            {activeTab === 'chat' ? (
+              <KeyboardAvoidingView
+                key={`chat-pane-${normalizedRoomCode}`}
+                collapsable={false}
+                style={styles.flexOne}
+                behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+                keyboardVerticalOffset={90}
+              >
+                <FlatList
+                  ref={chatListRef}
+                  data={messages}
+                  removeClippedSubviews={false}
+                  keyExtractor={(item, idx) => (item._id ? String(item._id) : `msg-${idx}`)}
+                  onContentSizeChange={() => chatListRef.current?.scrollToEnd({ animated: true })}
+                  contentContainerStyle={styles.chatList}
+                  ListEmptyComponent={
+                    <Text style={styles.emptyChat}>No messages yet. Say hello to collaborators!</Text>
+                  }
+                  renderItem={({ item }) => {
+                    const senderId = item.sender?._id || item.sender;
+                    const mine = user?._id && String(senderId) === String(user._id);
+                    return (
+                      <View style={[styles.msgBubble, mine ? styles.msgMine : styles.msgOther]}>
+                        <Text style={styles.msgAuthor}>
+                          {item.senderName || item.sender?.name || item.sender?.username || 'Developer'}
+                        </Text>
+                        <Text style={styles.msgBody}>{item.content}</Text>
+                        <Text style={styles.msgTime}>
+                          {item.createdAt
+                            ? new Date(item.createdAt).toLocaleTimeString([], {
+                                hour: '2-digit',
+                                minute: '2-digit',
+                              })
+                            : ''}
+                        </Text>
+                      </View>
+                    );
+                  }}
+                />
+                {typingUser ? <Text style={styles.typingHint}>{typingUser}</Text> : null}
+                <View style={styles.chatInputBar} collapsable={false}>
+                  <TextInput
+                    style={styles.chatInput}
+                    placeholder="Message collaborators..."
+                    placeholderTextColor={COLORS.textDim}
+                    value={chatInput}
+                    onChangeText={(txt) => {
+                      setChatInput(txt);
+                      if (socket && socket.connected) {
+                        socket.emit('typing:start', { roomId: normalizedRoomCode, context: 'chat' });
+                        clearTimeout(chatTypingTimerRef.current);
+                        chatTypingTimerRef.current = setTimeout(() => {
+                          socket.emit('typing:stop', { roomId: normalizedRoomCode, context: 'chat' });
+                        }, 1200);
+                      }
+                    }}
+                  />
+                  <TouchableOpacity style={styles.sendBtn} onPress={handleSendChat}>
+                    <Text style={styles.sendBtnText}>Send</Text>
+                  </TouchableOpacity>
+                </View>
+              </KeyboardAvoidingView>
+            ) : null}
+
+            {activeTab === 'members' ? (
+              <ScrollView
+                key={`members-pane-${normalizedRoomCode}`}
+                contentContainerStyle={styles.membersContainer}
+                removeClippedSubviews={false}
+              >
+                <View style={styles.inviteCard} collapsable={false}>
+                  <Text style={styles.inviteTitle}>Invite Developer</Text>
+                  <Text style={styles.inviteSub}>Room ID: {normalizedRoomCode}</Text>
+                  <TextInput
+                    style={styles.inviteInput}
+                    placeholder="Email or username"
+                    placeholderTextColor={COLORS.textDim}
+                    autoCapitalize="none"
+                    value={inviteIdentifier}
+                    onChangeText={setInviteIdentifier}
+                  />
+                  <View style={{ flexDirection: 'row', gap: 10 }}>
+                    <TouchableOpacity style={styles.shareBtn} onPress={handleShareLink}>
+                      <Text style={styles.shareBtnText}>Share Room ID</Text>
+                    </TouchableOpacity>
+                    <PrimaryButton
+                      title="Send Invite"
+                      loading={inviting}
+                      onPress={handleInviteDeveloper}
+                      style={{ flex: 1 }}
+                    />
+                  </View>
+                </View>
+
+                <Text style={styles.subLabel}>Room Collaborators ({members.length})</Text>
+                {members.map((m, idx) => {
+                  const memberUser = m.user || {};
+                  const isOnline = m.status === 'online';
+                  const memberKey = String(memberUser._id || m._id || `idx-${idx}`);
+                  return (
+                    <View key={memberKey} style={styles.memberRow}>
+                      <UserAvatar name={memberUser.name || memberUser.username} size={38} online={isOnline} />
+                      <View style={{ marginLeft: 12 }}>
+                        <Text style={styles.memberName}>{memberUser.name || memberUser.username}</Text>
+                        <Text style={[styles.memberUser, { color: isOnline ? COLORS.emerald : COLORS.textDim }]}>
+                          @{memberUser.username} • {m.role || 'member'} • {isOnline ? 'Online' : 'Offline'}
+                        </Text>
+                      </View>
+                    </View>
+                  );
+                })}
+              </ScrollView>
+            ) : null}
+          </View>
+        </View>
+      )}
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: COLORS.bg },
+  flexOne: { flex: 1 },
+  loadingPane: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 12 },
+  loadingText: { color: COLORS.textMuted, fontSize: 13 },
   topBar: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -114,103 +114,115 @@ export default function ProjectEditorScreen({ route, navigation }) {
     }
   };
 
-  if (loading) {
-    return (
-      <SafeAreaView style={styles.safeArea}>
-        <ActivityIndicator color={COLORS.primary} size="large" style={{ marginTop: 60 }} />
-      </SafeAreaView>
-    );
-  }
-
   return (
     <SafeAreaView style={styles.safeArea} edges={['top']}>
-      <View style={styles.topBar}>
+      <View style={styles.topBar} collapsable={false}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backBtn}>
           <Text style={styles.backText}>Back</Text>
         </TouchableOpacity>
         <Text style={styles.headerTitle} numberOfLines={1}>
           {name || 'Project Editor'}
         </Text>
-        <TouchableOpacity style={styles.saveBtn} onPress={handleSave} disabled={saving}>
+        <TouchableOpacity style={styles.saveBtn} onPress={handleSave} disabled={saving || loading}>
           <Text style={styles.saveText}>{saving ? 'Saving...' : 'Save'}</Text>
         </TouchableOpacity>
       </View>
 
-      <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
-        <TextInput
-          style={styles.metaInput}
-          placeholder="Project Name"
-          placeholderTextColor={COLORS.textDim}
-          value={name}
-          onChangeText={setName}
-        />
-        <TextInput
-          style={styles.metaInput}
-          placeholder="Description"
-          placeholderTextColor={COLORS.textDim}
-          value={description}
-          onChangeText={setDescription}
-        />
-
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 12 }}>
-          {LANGUAGE_LIST.map((l) => (
-            <TouchableOpacity
-              key={l.id}
-              style={[styles.chip, language === l.id && styles.chipActive]}
-              onPress={() => setLanguage(l.id)}
-            >
-              <Text style={[styles.chipText, language === l.id && styles.chipTextActive]}>
-                {l.label}
-              </Text>
-            </TouchableOpacity>
-          ))}
-        </ScrollView>
-
-        <Text style={styles.sectionLabel}>Source Code</Text>
-        <TextInput
-          style={styles.codeEditor}
-          multiline
-          textAlignVertical="top"
-          autoCapitalize="none"
-          autoCorrect={false}
-          spellCheck={false}
-          value={code}
-          onChangeText={setCode}
-          placeholder="Write your code here..."
-          placeholderTextColor={COLORS.textDim}
-        />
-
-        <Text style={styles.sectionLabel}>Custom Input (stdin)</Text>
-        <TextInput
-          style={styles.stdinInput}
-          multiline
-          value={stdin}
-          onChangeText={setStdin}
-          placeholder="Optional program input..."
-          placeholderTextColor={COLORS.textDim}
-        />
-
-        <View style={styles.actionRow}>
-          <SecondaryButton title="Save Changes" onPress={handleSave} style={{ flex: 1 }} />
-          <PrimaryButton title="Run Code" loading={running} onPress={handleRun} style={{ flex: 1 }} />
+      {loading ? (
+        <View key="proj-loading-pane" collapsable={false} style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+          <ActivityIndicator color={COLORS.primary} size="large" />
         </View>
+      ) : (
+        <View key={`proj-body-${projectId || 'current'}`} collapsable={false} style={{ flex: 1 }}>
+          <ScrollView
+            contentContainerStyle={styles.container}
+            keyboardShouldPersistTaps="handled"
+            nestedScrollEnabled
+            removeClippedSubviews={false}
+          >
+            <TextInput
+              style={styles.metaInput}
+              placeholder="Project Name"
+              placeholderTextColor={COLORS.textDim}
+              value={name}
+              onChangeText={setName}
+            />
+            <TextInput
+              style={styles.metaInput}
+              placeholder="Description"
+              placeholderTextColor={COLORS.textDim}
+              value={description}
+              onChangeText={setDescription}
+            />
 
-        {output ? (
-          <View style={styles.outputCard}>
-            <Text style={styles.outputTitle}>
-              Execution Output ({output.status?.description || output.status || 'Done'})
-            </Text>
-            {output.stdout ? <Text style={styles.stdout}>{output.stdout}</Text> : null}
-            {output.compileOutput ? (
-              <Text style={styles.stderr}>Compile Error:{'\n'}{output.compileOutput}</Text>
+            <View collapsable={false} style={{ marginBottom: 12 }}>
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                removeClippedSubviews={false}
+              >
+                {LANGUAGE_LIST.map((l) => (
+                  <TouchableOpacity
+                    key={l.id}
+                    style={[styles.chip, language === l.id && styles.chipActive]}
+                    onPress={() => setLanguage(l.id)}
+                  >
+                    <Text style={[styles.chipText, language === l.id && styles.chipTextActive]}>
+                      {l.label}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </ScrollView>
+            </View>
+
+            <Text style={styles.sectionLabel}>Source Code</Text>
+            <TextInput
+              key={`proj-code-input-${projectId || 'current'}`}
+              style={styles.codeEditor}
+              multiline
+              textAlignVertical="top"
+              autoCapitalize="none"
+              autoCorrect={false}
+              spellCheck={false}
+              value={code}
+              onChangeText={setCode}
+              placeholder="Write your code here..."
+              placeholderTextColor={COLORS.textDim}
+            />
+
+            <Text style={styles.sectionLabel}>Custom Input (stdin)</Text>
+            <TextInput
+              style={styles.stdinInput}
+              multiline
+              value={stdin}
+              onChangeText={setStdin}
+              placeholder="Optional program input..."
+              placeholderTextColor={COLORS.textDim}
+            />
+
+            <View style={styles.actionRow} collapsable={false}>
+              <SecondaryButton title="Save Changes" onPress={handleSave} style={{ flex: 1 }} />
+              <PrimaryButton title="Run Code" loading={running} onPress={handleRun} style={{ flex: 1 }} />
+            </View>
+
+            {output ? (
+              <View style={styles.outputCard} collapsable={false}>
+                <Text style={styles.outputTitle}>
+                  Execution Output ({output.status?.description || output.status || 'Done'})
+                </Text>
+                {output.stdout ? <Text style={styles.stdout}>{output.stdout}</Text> : null}
+                {output.compileOutput ? (
+                  <Text style={styles.stderr}>Compile Error:{'\n'}{output.compileOutput}</Text>
+                ) : null}
+                {output.stderr ? <Text style={styles.stderr}>{output.stderr}</Text> : null}
+                {!output.stdout && !output.stderr && !output.compileOutput ? (
+                  <Text style={styles.mutedOut}>{output.message || '(No output printed)'}</Text>
+                ) : null}
+              </View>
             ) : null}
-            {output.stderr ? <Text style={styles.stderr}>{output.stderr}</Text> : null}
-            {!output.stdout && !output.stderr && !output.compileOutput ? (
-              <Text style={styles.mutedOut}>{output.message || '(No output printed)'}</Text>
-            ) : null}
-          </View>
-        ) : null}
-      </ScrollView>
+          </ScrollView>
+        </View>
+      )}
     </SafeAreaView>
   );
 }

@@ -1,8 +1,9 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
   FlatList,
+  InteractionManager,
   Modal,
   RefreshControl,
   ScrollView,
@@ -37,6 +38,19 @@ export default function RoomsScreen({ navigation }) {
   const [isPublic, setIsPublic] = useState(true);
   const [creating, setCreating] = useState(false);
   const [joining, setJoining] = useState(false);
+  const navLockRef = useRef(false);
+
+  const safeNavigateToRoom = useCallback(
+    (roomObj) => {
+      if (navLockRef.current) return;
+      navLockRef.current = true;
+      navigation.navigate('RoomWorkspace', roomObj);
+      setTimeout(() => {
+        navLockRef.current = false;
+      }, 650);
+    },
+    [navigation]
+  );
 
   const fetchRooms = useCallback(async (isRefresh = false) => {
     if (isRefresh) setRefreshing(true);
@@ -95,7 +109,7 @@ export default function RoomsScreen({ navigation }) {
       const res = await api.post('/rooms/join', { roomId: clean });
       const room = res.data?.room;
       setJoinId('');
-      navigation.navigate('RoomWorkspace', {
+      safeNavigateToRoom({
         roomId: room?.roomId || clean,
         roomName: room?.name,
       });
@@ -124,9 +138,13 @@ export default function RoomsScreen({ navigation }) {
       setRoomName('');
       setDescription('');
       if (created?.roomId) {
-        navigation.navigate('RoomWorkspace', {
-          roomId: created.roomId,
-          roomName: created.name,
+        InteractionManager.runAfterInteractions(() => {
+          setTimeout(() => {
+            safeNavigateToRoom({
+              roomId: created.roomId,
+              roomName: created.name,
+            });
+          }, 120);
         });
       }
     } catch (err) {
@@ -241,7 +259,7 @@ export default function RoomsScreen({ navigation }) {
               <TouchableOpacity
                 style={styles.card}
                 onPress={() =>
-                  navigation.navigate('RoomWorkspace', {
+                  safeNavigateToRoom({
                     roomId: item.roomId,
                     roomName: item.name,
                   })
@@ -273,7 +291,7 @@ export default function RoomsScreen({ navigation }) {
         />
       )}
 
-      <Modal visible={createOpen} transparent animationType="slide">
+      <Modal visible={createOpen} transparent animationType="fade" onRequestClose={() => setCreateOpen(false)}>
         <View style={styles.modalOverlay}>
           <View style={styles.modalBox}>
             <Text style={styles.modalTitle}>Create Coding Room</Text>

@@ -121,10 +121,15 @@ const createApp = () => {
   });
 
   app.get('/api/download-apk', (req, res) => {
-    const nativeApk = path.join(__dirname, '..', 'android', 'app', 'build', 'outputs', 'apk', 'debug', 'app-debug.apk');
+    const releaseApk = path.join(__dirname, '..', 'android', 'app', 'build', 'outputs', 'apk', 'release', 'app-release.apk');
+    const debugApk = path.join(__dirname, '..', 'android', 'app', 'build', 'outputs', 'apk', 'debug', 'app-debug.apk');
     const rootApk = path.join(__dirname, '..', 'CodeConnect.apk');
-    const apkPath = fs.existsSync(nativeApk) ? nativeApk : rootApk;
-    res.download(apkPath, 'app-debug.apk', (err) => {
+    const apkPath = fs.existsSync(releaseApk)
+      ? releaseApk
+      : fs.existsSync(debugApk)
+      ? debugApk
+      : rootApk;
+    res.download(apkPath, 'CodeConnect.apk', (err) => {
       if (err && !res.headersSent) {
         res.status(404).json({ message: 'APK file not found.' });
       }

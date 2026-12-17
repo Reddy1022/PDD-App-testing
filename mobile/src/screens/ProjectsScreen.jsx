@@ -1,8 +1,9 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
   FlatList,
+  InteractionManager,
   Modal,
   RefreshControl,
   ScrollView,
@@ -40,6 +41,19 @@ export default function ProjectsScreen({ navigation }) {
   const [description, setDescription] = useState('');
   const [language, setLanguage] = useState('javascript');
   const [saving, setSaving] = useState(false);
+  const navLockRef = useRef(false);
+
+  const safeNavigateToEditor = useCallback(
+    (params) => {
+      if (navLockRef.current) return;
+      navLockRef.current = true;
+      navigation.navigate('ProjectEditor', params);
+      setTimeout(() => {
+        navLockRef.current = false;
+      }, 650);
+    },
+    [navigation]
+  );
 
   const fetchProjects = useCallback(async (isRefresh = false) => {
     if (isRefresh) setRefreshing(true);
@@ -103,7 +117,11 @@ export default function ProjectsScreen({ navigation }) {
       setName('');
       setDescription('');
       if (created) {
-        navigation.navigate('ProjectEditor', { projectId: created._id, project: created });
+        InteractionManager.runAfterInteractions(() => {
+          setTimeout(() => {
+            safeNavigateToEditor({ projectId: created._id, project: created });
+          }, 120);
+        });
       }
     } catch (err) {
       showBanner(classifyApiError(err, 'Could not create project.').message, 'error');
@@ -173,7 +191,7 @@ export default function ProjectsScreen({ navigation }) {
           renderItem={({ item }) => (
             <TouchableOpacity
               style={styles.card}
-              onPress={() => navigation.navigate('ProjectEditor', { projectId: item._id, project: item })}
+              onPress={() => safeNavigateToEditor({ projectId: item._id, project: item })}
             >
               <View style={styles.cardTop}>
                 <Text style={styles.cardTitle} numberOfLines={1}>
@@ -197,7 +215,7 @@ export default function ProjectsScreen({ navigation }) {
         />
       )}
 
-      <Modal visible={createOpen} transparent animationType="slide">
+      <Modal visible={createOpen} transparent animationType="fade" onRequestClose={() => setCreateOpen(false)}>
         <View style={styles.modalOverlay}>
           <View style={styles.modalBox}>
             <Text style={styles.modalTitle}>New Project</Text>

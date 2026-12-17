@@ -1,6 +1,7 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
+  InteractionManager,
   Modal,
   RefreshControl,
   ScrollView,
@@ -42,6 +43,31 @@ export default function DashboardScreen({ navigation }) {
   const [developersCount, setDevelopersCount] = useState(0);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
+  const navLockRef = useRef(false);
+
+  const safeNavigate = useCallback(
+    (route, params) => {
+      if (navLockRef.current) return;
+      navLockRef.current = true;
+      navigation.navigate(route, params);
+      setTimeout(() => {
+        navLockRef.current = false;
+      }, 650);
+    },
+    [navigation]
+  );
+
+  const navigateAfterModalClose = useCallback(
+    (closeFn, route, params) => {
+      closeFn(false);
+      InteractionManager.runAfterInteractions(() => {
+        setTimeout(() => {
+          safeNavigate(route, params);
+        }, 120);
+      });
+    },
+    [safeNavigate]
+  );
 
   // Quick Create Room Modal
   const [roomModalOpen, setRoomModalOpen] = useState(false);
@@ -155,11 +181,15 @@ export default function DashboardScreen({ navigation }) {
         code: DEFAULT_TEMPLATES[roomLang] || DEFAULT_TEMPLATES.javascript,
       });
       const created = res.data?.room;
-      setRoomModalOpen(false);
       setRoomName('');
       setRoomDesc('');
       if (created?.roomId) {
-        navigation.navigate('RoomWorkspace', { roomId: created.roomId, roomName: created.name });
+        navigateAfterModalClose(setRoomModalOpen, 'RoomWorkspace', {
+          roomId: created.roomId,
+          roomName: created.name,
+        });
+      } else {
+        setRoomModalOpen(false);
       }
     } catch (err) {
       showBanner(classifyApiError(err, 'Failed to create room.').message, 'error');
@@ -178,9 +208,11 @@ export default function DashboardScreen({ navigation }) {
     try {
       const res = await api.post('/rooms/join', { roomId: cleanId });
       const room = res.data?.room;
-      setJoinModalOpen(false);
       setJoinRoomId('');
-      navigation.navigate('RoomWorkspace', { roomId: room?.roomId || cleanId, roomName: room?.name });
+      navigateAfterModalClose(setJoinModalOpen, 'RoomWorkspace', {
+        roomId: room?.roomId || cleanId,
+        roomName: room?.name,
+      });
     } catch (err) {
       showBanner(classifyApiError(err, 'Unable to join room.').message, 'error');
     } finally {
@@ -202,11 +234,15 @@ export default function DashboardScreen({ navigation }) {
         code: DEFAULT_TEMPLATES[projectLang] || DEFAULT_TEMPLATES.javascript,
       });
       const created = res.data?.project;
-      setProjectModalOpen(false);
       setProjectName('');
       setProjectDesc('');
       if (created?._id) {
-        navigation.navigate('ProjectEditor', { projectId: created._id, project: created });
+        navigateAfterModalClose(setProjectModalOpen, 'ProjectEditor', {
+          projectId: created._id,
+          project: created,
+        });
+      } else {
+        setProjectModalOpen(false);
       }
     } catch (err) {
       showBanner(classifyApiError(err, 'Failed to create project.').message, 'error');
@@ -317,7 +353,7 @@ export default function DashboardScreen({ navigation }) {
                   key={room._id || room.roomId}
                   style={styles.listCard}
                   onPress={() =>
-                    navigation.navigate('RoomWorkspace', {
+                    safeNavigate('RoomWorkspace', {
                       roomId: room.roomId,
                       roomName: room.name,
                     })
@@ -354,7 +390,7 @@ export default function DashboardScreen({ navigation }) {
                   key={proj._id}
                   style={styles.listCard}
                   onPress={() =>
-                    navigation.navigate('ProjectEditor', {
+                    safeNavigate('ProjectEditor', {
                       projectId: proj._id,
                       project: proj,
                     })
@@ -377,7 +413,7 @@ export default function DashboardScreen({ navigation }) {
       </ScrollView>
 
       {/* Create Room Modal */}
-      <Modal visible={roomModalOpen} transparent animationType="slide">
+      <Modal visible={roomModalOpen} transparent animationType="fade" onRequestClose={() => setRoomModalOpen(false)}>
         <View style={styles.modalOverlay}>
           <View style={styles.modalBox}>
             <Text style={styles.modalTitle}>Create Coding Room</Text>
@@ -441,7 +477,7 @@ export default function DashboardScreen({ navigation }) {
       </Modal>
 
       {/* Join Room Modal */}
-      <Modal visible={joinModalOpen} transparent animationType="slide">
+      <Modal visible={joinModalOpen} transparent animationType="fade" onRequestClose={() => setJoinModalOpen(false)}>
         <View style={styles.modalOverlay}>
           <View style={styles.modalBox}>
             <Text style={styles.modalTitle}>Join Coding Room</Text>
@@ -471,7 +507,7 @@ export default function DashboardScreen({ navigation }) {
       </Modal>
 
       {/* Create Project Modal */}
-      <Modal visible={projectModalOpen} transparent animationType="slide">
+      <Modal visible={projectModalOpen} transparent animationType="fade" onRequestClose={() => setProjectModalOpen(false)}>
         <View style={styles.modalOverlay}>
           <View style={styles.modalBox}>
             <Text style={styles.modalTitle}>Create New Project</Text>
