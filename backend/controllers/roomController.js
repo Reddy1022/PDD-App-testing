@@ -117,6 +117,15 @@ exports.createRoom = async (req, res, next) => {
     );
     const [enriched] = await enrichRooms([populated], req.user._id);
 
+    const io = getSocketIO();
+    if (io) {
+      if (roomVisibility === 'public') {
+        io.emit('room:created', { room: enriched });
+      } else {
+        io.to(`user:${req.user._id.toString()}`).emit('room:created', { room: enriched });
+      }
+    }
+
     res.status(201).json({ room: enriched });
   } catch (err) {
     next(err);
@@ -234,11 +243,24 @@ exports.joinRoom = async (req, res, next) => {
     ]);
 
     if (io) {
-      io.to(`room:${room.roomId}`).emit('room:presence', {
+      const presencePayload = {
         roomId: room.roomId,
         members,
         activityHistory: room.activityHistory.slice(-20).reverse(),
-      });
+      };
+      io.to(`room:${room.roomId}`).emit('room:presence', presencePayload);
+      const joinPayload = {
+        roomId: room.roomId,
+        userId: req.user._id.toString(),
+        name: req.user.name,
+        username: req.user.username,
+        members,
+      };
+      io.to(`room:${room.roomId}`).emit('room:joined', joinPayload);
+      io.to(`room:${room.roomId}`).emit('room:member-joined', joinPayload);
+      if (populatedRoom.visibility === 'public') {
+        io.emit('room:updated', { roomId: room.roomId, room: populatedRoom });
+      }
     }
 
     res.json({
@@ -335,12 +357,32 @@ exports.updateRoom = async (req, res, next) => {
     await room.save();
 
     const io = getSocketIO();
-    if (io && manualSave) {
-      io.to(`room:${room.roomId}`).emit('code:saved', {
+    if (io) {
+      if (manualSave) {
+        io.to(`room:${room.roomId}`).emit('code:saved', {
+          roomId: room.roomId,
+          code: room.code,
+          language: room.language,
+          version: room.version,
+          savedBy: req.user.name,
+          savedAt: new Date().toISOString(),
+          activityHistory: room.activityHistory.slice(-20).reverse(),
+        });
+      }
+      if (typeof code === 'string') {
+        const codePayload = {
+          roomId: room.roomId,
+          code: room.code,
+          language: room.language,
+          version: room.version,
+          updatedBy: { userId: req.user._id.toString(), name: req.user.name, username: req.user.username },
+        };
+        io.to(`room:${room.roomId}`).emit('code:updated', codePayload);
+      }
+      io.to(`room:${room.roomId}`).emit('room:updated', {
         roomId: room.roomId,
-        savedBy: req.user.name,
-        savedAt: new Date().toISOString(),
-        activityHistory: room.activityHistory.slice(-20).reverse(),
+        room,
+        language: room.language,
       });
     }
 
@@ -403,6 +445,15 @@ exports.leaveRoom = async (req, res, next) => {
         members,
         activityHistory: room.activityHistory.slice(-20).reverse(),
       });
+      const leavePayload = {
+        roomId: room.roomId,
+        userId: req.user._id.toString(),
+        name: req.user.name,
+        username: req.user.username,
+        members,
+      };
+      io.to(`room:${room.roomId}`).emit('room:left', leavePayload);
+      io.to(`room:${room.roomId}`).emit('room:member-left', leavePayload);
     }
 
     res.json({ message: 'Left coding room successfully.' });
@@ -505,6 +556,11 @@ exports.inviteToRoom = async (req, res, next) => {
     });
     await room.save();
 
+    const io = getSocketIO();
+    if (io) {
+      io.to(`user:${targetUser._id.toString()}`).emit('room:created', { room });
+    }
+
     await createNotification({
       recipient: targetUser._id,
       sender: req.user._id,
@@ -553,19 +609,30 @@ exports.deleteRoom = async (req, res, next) => {
       return res.status(403).json({ message: 'Only the room creator can delete this coding room.' });
     }
 
-    const io = getSocketIO();
-    if (io) {
-      io.to(`room:${room.roomId}`).emit('room:deleted', {
-        roomId: room.roomId,
-        deletedBy: req.user.name,
-      });
-    }
+    const roomCode = room.roomId;
+    const wasPublic = room.visibility === 'public';
+    const audienceIds = [room.creator, ...(room.invitedUsers || [])]
+      .filter(Boolean)
+      .map((id) => id.toString());
 
     await Promise.all([
       RoomMember.deleteMany({ room: room._id }),
       Message.deleteMany({ room: room._id }),
       room.deleteOne(),
     ]);
+
+    const io = getSocketIO();
+    if (io) {
+      const delPayload = { roomId: roomCode, deletedBy: req.user.name };
+      io.to(`room:${roomCode}`).emit('room:deleted', delPayload);
+      if (wasPublic) {
+        io.emit('room:deleted', delPayload);
+      } else {
+        for (const uid of new Set(audienceIds)) {
+          io.to(`user:${uid}`).emit('room:deleted', delPayload);
+        }
+      }
+    }
 
     res.json({ message: 'Coding room deleted successfully.' });
   } catch (err) {

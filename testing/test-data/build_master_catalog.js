@@ -214,12 +214,12 @@ const WEB_CASES = [
   ['TC-WEB-170','Security & Guardrails','S17','Security, Access Control & Hybrid APK Shell','Download APK Endpoint Available','Verify GET /api/download-apk responds with HTTP 200 and CodeConnect.apk attachment','API check','Fetch HEAD/GET /api/download-apk','Endpoint=/api/download-apk','Serves valid APK binary download (~4.7MB)','Medium','Integration'],
 ];
 
-// 105 Unique Appium Mobile Test Cases across the Capacitor Hybrid Android APK (com.codeconnect.app)
+// 105 Unique Appium Mobile Test Cases across the Native React Native Kotlin Android APK (com.codeconnect.app)
 // Covers all 28 modules from Section 4 across S01..S17!
 const MOB_SPECS = [
   // App Launch & Splash (S01/S17) - 6 cases
   ['MOB-001','App Launch','S17','Verify cold launch of com.codeconnect.app MainActivity starts within 10s','High','End-to-End'],
-  ['MOB-002','Splash Screen','S17','Verify Capacitor native Android splash screen displays & transitions cleanly to Landing WebView','High','UI'],
+  ['MOB-002','Splash Screen','S17','Verify native React Native Kotlin SplashScreen displays & transitions cleanly to Auth/Dashboard','High','UI'],
   ['MOB-003','App Launch','S01','Verify WebView context WEBVIEW_com.codeconnect.app becomes available inside Appium','High','Compatibility'],
   ['MOB-004','Navigation','S01','Verify landing screen fits portrait phone viewport without horizontal overflow','High','Responsive'],
   ['MOB-005','Navigation','S01','Verify tapping Start Collaborating Free navigates mobile WebView to /register','High','Functional'],

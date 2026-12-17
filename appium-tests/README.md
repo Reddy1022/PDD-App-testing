@@ -4,7 +4,7 @@ Automated end-to-end mobile testing suite for **CodeConnect.apk** (`com.codeconn
 
 ## Coverage Summary
 - **Total Test Cases**: **272** across **17 mobile screens/modules** (**14–20 test cases per screen**, exceeding the minimum 10/screen and 250–300 overall target).
-- **Hybrid Native + WebView Testing**: Tests native Android APK launch (`MainActivity`), hardware Back button, background/foreground lifecycle, orientation rotation (`PORTRAIT`/`LANDSCAPE`), soft keyboard handling, and Capacitor WebView UI flows across all screens.
+- **Native React Native Android Testing**: Tests native React Native Kotlin APK launch (`MainActivity.kt`), hardware Back button, background/foreground lifecycle, orientation rotation (`PORTRAIT`/`LANDSCAPE`), soft keyboard handling, and native UI flows across all screens.
 
 ## Prerequisites for Live Execution
 1. Connect a physical Android phone (with **USB Debugging** enabled) or start an Android Emulator (`adb devices` must list a device).

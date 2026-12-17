@@ -1,0 +1,17 @@
+pluginManagement { includeBuild("../mobile/node_modules/@react-native/gradle-plugin") }
+plugins { id("com.facebook.react.settings") }
+extensions.configure(com.facebook.react.ReactSettingsExtension) { ex ->
+    def isWindows = System.getProperty("os.name").toLowerCase().contains("windows")
+    def cliCmd = isWindows
+        ? ["cmd", "/c", "npx", "@react-native-community/cli", "config"]
+        : ["npx", "@react-native-community/cli", "config"]
+    def mobileDir = settings.layout.rootDirectory.dir("../mobile")
+    ex.autolinkLibrariesFromCommand(
+        cliCmd,
+        mobileDir.asFile,
+        mobileDir.files("yarn.lock", "package-lock.json", "package.json", "react-native.config.js")
+    )
+}
+rootProject.name = 'com.codeconnect.app'
+include ':app'
+includeBuild('../mobile/node_modules/@react-native/gradle-plugin')

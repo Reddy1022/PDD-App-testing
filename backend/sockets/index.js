@@ -1,3 +1,4 @@
+const Y = require('yjs');
 const User = require('../models/User');
 const CodingRoom = require('../models/CodingRoom');
 const RoomMember = require('../models/RoomMember');
@@ -9,10 +10,49 @@ const { notifyRoomMembers, setSocketIO } = require('../utils/notifications');
 
 // roomCode -> Map<socketId, { userId, name, username }>
 const activeRoomSockets = new Map();
-// roomCode -> { code, language, version, dbId }
+// roomCode -> { code, language, version, dbId, ydoc }
 const roomStateCache = new Map();
 // roomCode -> Timeout
 const persistTimers = new Map();
+// userId -> Set<socketId>
+const onlineUserSockets = new Map();
+
+const createSeededYDoc = (initialCode) => {
+  const ydoc = new Y.Doc();
+  if (typeof initialCode === 'string' && initialCode.length > 0) {
+    ydoc.getText('code').insert(0, initialCode);
+  }
+  return ydoc;
+};
+
+const syncTextToYDoc = (ydoc, nextCode) => {
+  const ytext = ydoc.getText('code');
+  const prev = ytext.toString();
+  if (prev === nextCode) return null;
+
+  let start = 0;
+  const minLen = Math.min(prev.length, nextCode.length);
+  while (start < minLen && prev[start] === nextCode[start]) start += 1;
+
+  let prevEnd = prev.length;
+  let nextEnd = nextCode.length;
+  while (prevEnd > start && nextEnd > start && prev[prevEnd - 1] === nextCode[nextEnd - 1]) {
+    prevEnd -= 1;
+    nextEnd -= 1;
+  }
+
+  let capturedUpdate = null;
+  const onUpdate = (upd, origin) => {
+    if (origin === 'server-sync') capturedUpdate = upd;
+  };
+  ydoc.on('update', onUpdate);
+  ydoc.transact(() => {
+    if (prevEnd > start) ytext.delete(start, prevEnd - start);
+    if (nextEnd > start) ytext.insert(start, nextCode.slice(start, nextEnd));
+  }, 'server-sync');
+  ydoc.off('update', onUpdate);
+  return capturedUpdate;
+};
 
 const getOnlineUserIds = (roomCode) => {
   const socketMap = activeRoomSockets.get(roomCode);
@@ -110,6 +150,20 @@ const setupSocketIO = (io) => {
     const userId = socket.user._id.toString();
     socket.join(`user:${userId}`);
 
+    if (!onlineUserSockets.has(userId)) {
+      onlineUserSockets.set(userId, new Set());
+    }
+    const userSockets = onlineUserSockets.get(userId);
+    const wasOffline = userSockets.size === 0;
+    userSockets.add(socket.id);
+    if (wasOffline) {
+      io.emit('user:online', {
+        userId,
+        name: socket.user.name,
+        username: socket.user.username,
+      });
+    }
+
     socket.on('room:join', async ({ roomId }, callback) => {
       try {
         const room = await findRoomByIdentifier(roomId);
@@ -158,20 +212,33 @@ const setupSocketIO = (io) => {
             code: room.code,
             language: room.language,
             version: room.version || 1,
+            ydoc: createSeededYDoc(room.code),
           });
         }
 
         const latestState = roomStateCache.get(roomCode);
         const members = await broadcastPresence(io, room);
+        const yjsStateB64 = Buffer.from(Y.encodeStateAsUpdate(latestState.ydoc)).toString('base64');
 
         socket.emit('room:sync', {
           roomId: roomCode,
           code: latestState.code,
           language: latestState.language,
           version: latestState.version,
+          yjsState: yjsStateB64,
           members,
           activityHistory: (room.activityHistory || []).slice(-20).reverse(),
         });
+
+        const memberInfo = {
+          roomId: roomCode,
+          userId,
+          name: socket.user.name,
+          username: socket.user.username,
+          members,
+        };
+        io.to(`room:${roomCode}`).emit('room:joined', memberInfo);
+        socket.to(`room:${roomCode}`).emit('room:member-joined', memberInfo);
 
         callback?.({
           ok: true,
@@ -179,6 +246,7 @@ const setupSocketIO = (io) => {
           code: latestState.code,
           language: latestState.language,
           version: latestState.version,
+          yjsState: yjsStateB64,
         });
       } catch (err) {
         callback?.({ ok: false, message: err.message });
@@ -199,6 +267,8 @@ const setupSocketIO = (io) => {
           if (socketMap.size === 0) {
             await flushRoomToDB(roomCode);
             activeRoomSockets.delete(roomCode);
+            const cached = roomStateCache.get(roomCode);
+            if (cached?.ydoc) cached.ydoc.destroy();
             roomStateCache.delete(roomCode);
           }
         }
@@ -212,10 +282,84 @@ const setupSocketIO = (io) => {
               { status: 'offline', lastSeenAt: new Date() }
             );
           }
-          await broadcastPresence(io, room);
+          const members = await broadcastPresence(io, room);
+          const leaveInfo = {
+            roomId: roomCode,
+            userId,
+            name: socket.user.name,
+            username: socket.user.username,
+            members,
+          };
+          io.to(`room:${roomCode}`).emit('room:left', leaveInfo);
+          socket.to(`room:${roomCode}`).emit('room:member-left', leaveInfo);
         }
       } catch (err) {
         console.error('room:leave error:', err.message);
+      }
+    });
+
+    socket.on('yjs:sync-request', ({ roomId }, callback) => {
+      const roomCode = String(roomId || '').trim().toUpperCase();
+      if (!roomCode || !socket.joinedRooms.has(roomCode)) {
+        return callback?.({ ok: false, message: 'Not joined to room' });
+      }
+      const cached = roomStateCache.get(roomCode);
+      if (!cached) {
+        return callback?.({ ok: false, message: 'Room state unavailable' });
+      }
+      return callback?.({
+        ok: true,
+        roomId: roomCode,
+        state: Buffer.from(Y.encodeStateAsUpdate(cached.ydoc)).toString('base64'),
+        code: cached.code,
+        language: cached.language,
+        version: cached.version,
+      });
+    });
+
+    socket.on('yjs:update', ({ roomId, update, language }) => {
+      const roomCode = String(roomId || '').trim().toUpperCase();
+      if (!roomCode || !socket.joinedRooms.has(roomCode) || typeof update !== 'string') return;
+
+      const current = roomStateCache.get(roomCode);
+      if (!current) return;
+
+      try {
+        const bin = Buffer.from(update, 'base64');
+        Y.applyUpdate(current.ydoc, bin, socket.id);
+        const nextCode = current.ydoc.getText('code').toString();
+        const nextLang =
+          language && LANGUAGE_KEYS.includes(language) ? language : current.language || 'javascript';
+
+        current.code = nextCode;
+        current.language = nextLang;
+        current.version = (current.version || 1) + 1;
+
+        schedulePersist(roomCode);
+
+        const updatedBy = {
+          userId,
+          name: socket.user.name,
+          username: socket.user.username,
+        };
+        socket.to(`room:${roomCode}`).emit('yjs:update', {
+          roomId: roomCode,
+          update,
+          language: nextLang,
+          version: current.version,
+          updatedBy,
+        });
+        const codePayload = {
+          roomId: roomCode,
+          code: nextCode,
+          language: nextLang,
+          version: current.version,
+          updatedBy,
+        };
+        socket.to(`room:${roomCode}`).emit('code:update', codePayload);
+        socket.to(`room:${roomCode}`).emit('code:updated', codePayload);
+      } catch (err) {
+        console.error('yjs:update error:', err.message);
       }
     });
 
@@ -231,7 +375,12 @@ const setupSocketIO = (io) => {
           ? language
           : current?.language || 'javascript';
 
+      let yjsUpdateB64 = null;
       if (current) {
+        if (current.ydoc) {
+          const upd = syncTextToYDoc(current.ydoc, code);
+          if (upd) yjsUpdateB64 = Buffer.from(upd).toString('base64');
+        }
         current.code = code;
         current.language = nextLang;
         current.version = nextVersion;
@@ -239,16 +388,43 @@ const setupSocketIO = (io) => {
 
       schedulePersist(roomCode);
 
-      socket.to(`room:${roomCode}`).emit('code:update', {
+      const updatedBy = {
+        userId,
+        name: socket.user.name,
+        username: socket.user.username,
+      };
+      const payload = {
         roomId: roomCode,
         code,
         language: nextLang,
         version: nextVersion,
-        updatedBy: {
-          userId,
-          name: socket.user.name,
-          username: socket.user.username,
-        },
+        updatedBy,
+      };
+      socket.to(`room:${roomCode}`).emit('code:update', payload);
+      socket.to(`room:${roomCode}`).emit('code:updated', payload);
+      if (yjsUpdateB64) {
+        socket.to(`room:${roomCode}`).emit('yjs:update', {
+          roomId: roomCode,
+          update: yjsUpdateB64,
+          language: nextLang,
+          version: nextVersion,
+          updatedBy,
+        });
+      }
+    });
+
+    socket.on('code:cursor', ({ roomId, line, column, selectionStart, selectionEnd }) => {
+      const roomCode = String(roomId || '').trim().toUpperCase();
+      if (!roomCode || !socket.joinedRooms.has(roomCode)) return;
+      socket.to(`room:${roomCode}`).emit('code:cursor-updated', {
+        roomId: roomCode,
+        userId,
+        name: socket.user.name,
+        username: socket.user.username,
+        line: Number(line) || 1,
+        column: Number(column) || 1,
+        selectionStart: typeof selectionStart === 'number' ? selectionStart : undefined,
+        selectionEnd: typeof selectionEnd === 'number' ? selectionEnd : undefined,
       });
     });
 
@@ -278,12 +454,14 @@ const setupSocketIO = (io) => {
           }
           await room.save();
 
-          io.to(`room:${roomCode}`).emit('code:language-updated', {
+          const payload = {
             roomId: roomCode,
             language,
             updatedBy: socket.user.name,
             activityHistory: room.activityHistory.slice(-20).reverse(),
-          });
+          };
+          io.to(`room:${roomCode}`).emit('code:language-updated', payload);
+          io.to(`room:${roomCode}`).emit('room:updated', { roomId: roomCode, language, room });
         }
       } catch (err) {
         console.error('code:language-change error:', err.message);
@@ -322,19 +500,24 @@ const setupSocketIO = (io) => {
 
         const cached = roomStateCache.get(roomCode);
         if (cached) {
+          if (cached.ydoc) syncTextToYDoc(cached.ydoc, room.code);
           cached.code = room.code;
           cached.language = room.language;
           cached.version = room.version;
         }
 
+        const savedAt = new Date().toISOString();
         io.to(`room:${roomCode}`).emit('code:saved', {
           roomId: roomCode,
+          code: room.code,
+          language: room.language,
+          version: room.version,
           savedBy: socket.user.name,
-          savedAt: new Date().toISOString(),
+          savedAt,
           activityHistory: room.activityHistory.slice(-20).reverse(),
         });
 
-        callback?.({ ok: true, savedAt: new Date().toISOString() });
+        callback?.({ ok: true, savedAt });
       } catch (err) {
         callback?.({ ok: false, message: err.message });
       }
@@ -390,11 +573,14 @@ const setupSocketIO = (io) => {
         });
 
         const populated = await msg.populate('sender', 'name username avatar');
-
-        io.to(`room:${roomCode}`).emit('chat:message', {
+        const msgPayload = {
           ...populated.toObject(),
           roomCode,
-        });
+          roomId: roomCode,
+        };
+
+        io.to(`room:${roomCode}`).emit('chat:message', msgPayload);
+        io.to(`room:${roomCode}`).emit('message:created', msgPayload);
 
         const onlineIds = getOnlineUserIds(roomCode);
         const members = await RoomMember.find({ room: room._id });
@@ -422,6 +608,19 @@ const setupSocketIO = (io) => {
     });
 
     socket.on('disconnect', async () => {
+      const userSocketsSet = onlineUserSockets.get(userId);
+      if (userSocketsSet) {
+        userSocketsSet.delete(socket.id);
+        if (userSocketsSet.size === 0) {
+          onlineUserSockets.delete(userId);
+          io.emit('user:offline', {
+            userId,
+            name: socket.user.name,
+            username: socket.user.username,
+          });
+        }
+      }
+
       for (const roomCode of socket.joinedRooms) {
         try {
           const socketMap = activeRoomSockets.get(roomCode);
@@ -430,6 +629,8 @@ const setupSocketIO = (io) => {
             if (socketMap.size === 0) {
               await flushRoomToDB(roomCode);
               activeRoomSockets.delete(roomCode);
+              const cached = roomStateCache.get(roomCode);
+              if (cached?.ydoc) cached.ydoc.destroy();
               roomStateCache.delete(roomCode);
             }
           }
@@ -443,7 +644,14 @@ const setupSocketIO = (io) => {
                 { status: 'offline', lastSeenAt: new Date() }
               );
             }
-            await broadcastPresence(io, room);
+            const members = await broadcastPresence(io, room);
+            io.to(`room:${roomCode}`).emit('room:member-left', {
+              roomId: roomCode,
+              userId,
+              name: socket.user.name,
+              username: socket.user.username,
+              members,
+            });
           }
         } catch (err) {
           console.error(`Disconnect cleanup error for ${roomCode}:`, err.message);

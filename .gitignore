@@ -17,10 +17,12 @@ dist-ssr/
 *.local
 
 # Android / Gradle build outputs
-frontend/android/.gradle/
-frontend/android/app/build/
-frontend/android/build/
-frontend/android/local.properties
+android/.gradle/
+android/app/build/
+android/app/.cxx/
+android/build/
+android/local.properties
+mobile/.bundle/
 *.iml
 .idea/
 

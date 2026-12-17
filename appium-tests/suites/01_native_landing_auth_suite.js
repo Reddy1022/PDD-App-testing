@@ -29,10 +29,10 @@ async function runNativeLandingAndAuthSuite(runner, driver, ctx, screenshotDir) 
   );
 
   await runner.runCase(
-    { ...S1, id: 'MOB-S01-002', category: 'Native', priority: 'P0 - Critical', title: 'Android WebView context attaches for Capacitor bridge', steps: 'List Appium contexts and switch to WEBVIEW_com.codeconnect.app', expected: 'WebView context active' },
+    { ...S1, id: 'MOB-S01-002', category: 'Native', priority: 'P0 - Critical', title: 'React Native native context attaches cleanly inside MainActivity', steps: 'Verify NATIVE_APP Appium context is active for React Native UI', expected: 'NATIVE_APP context active' },
     async () => {
-      const ctxName = await switchToWebView(driver);
-      assert(ctxName.includes('WEBVIEW'));
+      const ctxName = await driver.getContext();
+      assert(ctxName === 'NATIVE_APP' || String(ctxName).includes('NATIVE'));
     },
     driver, screenshotDir
   );

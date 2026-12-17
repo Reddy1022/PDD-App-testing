@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -uo pipefail
 
-echo "Target mobile app type: Hybrid Capacitor 6 Android APK (CodeConnect.apk / com.codeconnect.app)"
+echo "Target mobile app type: Native React Native Kotlin Android APK (android/app/build/outputs/apk/debug/app-debug.apk / com.codeconnect.app)"
 adb wait-for-device || true
 adb devices || true
 

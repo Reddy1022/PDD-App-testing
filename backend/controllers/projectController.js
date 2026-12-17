@@ -1,6 +1,21 @@
 const Project = require('../models/Project');
 const { LANGUAGE_KEYS, SUPPORTED_LANGUAGES } = require('../config/languages');
-const { createNotification } = require('../utils/notifications');
+const { createNotification, getSocketIO } = require('../utils/notifications');
+
+const emitProjectEvent = (projectOrPayload, eventName, payload) => {
+  const io = getSocketIO();
+  if (!io || !projectOrPayload) return;
+  const targets = new Set();
+  const ownerId = projectOrPayload.owner?._id || projectOrPayload.owner;
+  if (ownerId) targets.add(ownerId.toString());
+  for (const col of projectOrPayload.collaborators || []) {
+    const cid = col?._id || col;
+    if (cid) targets.add(cid.toString());
+  }
+  for (const uid of targets) {
+    io.to(`user:${uid}`).emit(eventName, payload);
+  }
+};
 
 exports.getProjects = async (req, res, next) => {
   try {
@@ -79,6 +94,7 @@ exports.createProject = async (req, res, next) => {
     });
 
     const populated = await project.populate('owner', 'name username avatar');
+    emitProjectEvent(populated, 'project:created', { project: populated });
     res.status(201).json({ project: populated });
   } catch (err) {
     next(err);
@@ -139,6 +155,7 @@ exports.updateProject = async (req, res, next) => {
       .populate('owner', 'name username avatar')
       .populate('lastModifiedBy', 'name username');
 
+    emitProjectEvent(populated, 'project:updated', { project: populated });
     res.json({ project: populated });
   } catch (err) {
     next(err);
@@ -156,7 +173,10 @@ exports.deleteProject = async (req, res, next) => {
       return res.status(403).json({ message: 'Only the project owner can delete this project.' });
     }
 
+    const snapshot = { owner: project.owner, collaborators: project.collaborators };
+    const deletedId = project._id.toString();
     await project.deleteOne();
+    emitProjectEvent(snapshot, 'project:deleted', { projectId: deletedId });
     res.json({ message: 'Project deleted successfully.' });
   } catch (err) {
     next(err);

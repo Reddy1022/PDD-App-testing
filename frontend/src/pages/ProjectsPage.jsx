@@ -15,6 +15,7 @@ import DashboardLayout from '../layouts/DashboardLayout';
 import LoadingSpinner from '../components/LoadingSpinner';
 import Modal from '../components/Modal';
 import api from '../services/api';
+import { useSocket } from '../context/SocketContext';
 import { LANGUAGES, LANGUAGE_LIST } from '../services/languages';
 
 const ProjectsPage = () => {
@@ -29,6 +30,7 @@ const ProjectsPage = () => {
   const [deletingId, setDeletingId] = useState(null);
 
   const navigate = useNavigate();
+  const { socket } = useSocket();
 
   const fetchProjects = useCallback(async () => {
     try {
@@ -50,6 +52,31 @@ const ProjectsPage = () => {
     }, 200);
     return () => clearTimeout(timer);
   }, [fetchProjects]);
+
+  useEffect(() => {
+    if (!socket) return undefined;
+    const onCreated = ({ project }) => {
+      if (!project) return;
+      setProjects((prev) => (prev.some((p) => p._id === project._id) ? prev : [project, ...prev]));
+    };
+    const onUpdated = ({ project }) => {
+      if (!project) return;
+      setProjects((prev) => prev.map((p) => (p._id === project._id ? { ...p, ...project } : p)));
+    };
+    const onDeleted = ({ projectId }) => {
+      if (!projectId) return;
+      setProjects((prev) => prev.filter((p) => p._id !== projectId));
+    };
+
+    socket.on('project:created', onCreated);
+    socket.on('project:updated', onUpdated);
+    socket.on('project:deleted', onDeleted);
+    return () => {
+      socket.off('project:created', onCreated);
+      socket.off('project:updated', onUpdated);
+      socket.off('project:deleted', onDeleted);
+    };
+  }, [socket]);
 
   const handleCreate = async (e) => {
     e.preventDefault();

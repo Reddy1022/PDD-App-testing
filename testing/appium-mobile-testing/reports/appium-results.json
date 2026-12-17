@@ -1,849 +1,2409 @@
 {
   "blockedReason": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
-  "total": 105,
+  "total": 300,
   "passed": 0,
   "failed": 0,
-  "blocked": 105,
+  "blocked": 300,
   "cases": [
     {
-      "testCaseId": "TC-MOB-001",
+      "testCaseId": "APP-001",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.908Z"
+      "executedAt": "2026-12-17T05:48:05.305Z"
     },
     {
-      "testCaseId": "TC-MOB-002",
+      "testCaseId": "APP-002",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.913Z"
+      "executedAt": "2026-12-17T05:48:05.307Z"
     },
     {
-      "testCaseId": "TC-MOB-003",
+      "testCaseId": "APP-003",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.915Z"
+      "executedAt": "2026-12-17T05:48:05.309Z"
     },
     {
-      "testCaseId": "TC-MOB-004",
+      "testCaseId": "APP-004",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.916Z"
+      "executedAt": "2026-12-17T05:48:05.310Z"
     },
     {
-      "testCaseId": "TC-MOB-005",
+      "testCaseId": "APP-005",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.918Z"
+      "executedAt": "2026-12-17T05:48:05.311Z"
     },
     {
-      "testCaseId": "TC-MOB-006",
+      "testCaseId": "APP-006",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.919Z"
+      "executedAt": "2026-12-17T05:48:05.312Z"
     },
     {
-      "testCaseId": "TC-MOB-007",
+      "testCaseId": "APP-007",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.921Z"
+      "executedAt": "2026-12-17T05:48:05.313Z"
     },
     {
-      "testCaseId": "TC-MOB-008",
+      "testCaseId": "APP-008",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.922Z"
+      "executedAt": "2026-12-17T05:48:05.314Z"
     },
     {
-      "testCaseId": "TC-MOB-009",
+      "testCaseId": "APP-009",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.924Z"
+      "executedAt": "2026-12-17T05:48:05.316Z"
     },
     {
-      "testCaseId": "TC-MOB-010",
+      "testCaseId": "APP-010",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.926Z"
+      "executedAt": "2026-12-17T05:48:05.317Z"
     },
     {
-      "testCaseId": "TC-MOB-011",
+      "testCaseId": "APP-011",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.927Z"
+      "executedAt": "2026-12-17T05:48:05.318Z"
     },
     {
-      "testCaseId": "TC-MOB-012",
+      "testCaseId": "APP-012",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.928Z"
+      "executedAt": "2026-12-17T05:48:05.320Z"
     },
     {
-      "testCaseId": "TC-MOB-013",
+      "testCaseId": "APP-013",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.929Z"
+      "executedAt": "2026-12-17T05:48:05.321Z"
     },
     {
-      "testCaseId": "TC-MOB-014",
+      "testCaseId": "APP-014",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.930Z"
+      "executedAt": "2026-12-17T05:48:05.322Z"
     },
     {
-      "testCaseId": "TC-MOB-015",
+      "testCaseId": "APP-015",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.932Z"
+      "executedAt": "2026-12-17T05:48:05.323Z"
     },
     {
-      "testCaseId": "TC-MOB-016",
+      "testCaseId": "APP-016",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.933Z"
+      "executedAt": "2026-12-17T05:48:05.323Z"
     },
     {
-      "testCaseId": "TC-MOB-017",
+      "testCaseId": "APP-017",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.934Z"
+      "executedAt": "2026-12-17T05:48:05.324Z"
     },
     {
-      "testCaseId": "TC-MOB-018",
+      "testCaseId": "APP-018",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.935Z"
+      "executedAt": "2026-12-17T05:48:05.325Z"
     },
     {
-      "testCaseId": "TC-MOB-019",
+      "testCaseId": "APP-019",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.936Z"
+      "executedAt": "2026-12-17T05:48:05.326Z"
     },
     {
-      "testCaseId": "TC-MOB-020",
+      "testCaseId": "APP-020",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.937Z"
+      "executedAt": "2026-12-17T05:48:05.326Z"
     },
     {
-      "testCaseId": "TC-MOB-021",
+      "testCaseId": "APP-021",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.938Z"
+      "executedAt": "2026-12-17T05:48:05.327Z"
     },
     {
-      "testCaseId": "TC-MOB-022",
+      "testCaseId": "APP-022",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.939Z"
+      "executedAt": "2026-12-17T05:48:05.328Z"
     },
     {
-      "testCaseId": "TC-MOB-023",
+      "testCaseId": "APP-023",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.941Z"
+      "executedAt": "2026-12-17T05:48:05.329Z"
     },
     {
-      "testCaseId": "TC-MOB-024",
+      "testCaseId": "APP-024",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.943Z"
+      "executedAt": "2026-12-17T05:48:05.330Z"
     },
     {
-      "testCaseId": "TC-MOB-025",
+      "testCaseId": "APP-025",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.944Z"
+      "executedAt": "2026-12-17T05:48:05.331Z"
     },
     {
-      "testCaseId": "TC-MOB-026",
+      "testCaseId": "APP-026",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.945Z"
+      "executedAt": "2026-12-17T05:48:05.332Z"
     },
     {
-      "testCaseId": "TC-MOB-027",
+      "testCaseId": "APP-027",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.946Z"
+      "executedAt": "2026-12-17T05:48:05.332Z"
     },
     {
-      "testCaseId": "TC-MOB-028",
+      "testCaseId": "APP-028",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.947Z"
+      "executedAt": "2026-12-17T05:48:05.333Z"
     },
     {
-      "testCaseId": "TC-MOB-029",
+      "testCaseId": "APP-029",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.947Z"
+      "executedAt": "2026-12-17T05:48:05.335Z"
     },
     {
-      "testCaseId": "TC-MOB-030",
+      "testCaseId": "APP-030",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.948Z"
+      "executedAt": "2026-12-17T05:48:05.336Z"
     },
     {
-      "testCaseId": "TC-MOB-031",
+      "testCaseId": "APP-031",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.949Z"
+      "executedAt": "2026-12-17T05:48:05.337Z"
     },
     {
-      "testCaseId": "TC-MOB-032",
+      "testCaseId": "APP-032",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.951Z"
+      "executedAt": "2026-12-17T05:48:05.338Z"
     },
     {
-      "testCaseId": "TC-MOB-033",
+      "testCaseId": "APP-033",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.953Z"
+      "executedAt": "2026-12-17T05:48:05.339Z"
     },
     {
-      "testCaseId": "TC-MOB-034",
+      "testCaseId": "APP-034",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.955Z"
+      "executedAt": "2026-12-17T05:48:05.340Z"
     },
     {
-      "testCaseId": "TC-MOB-035",
+      "testCaseId": "APP-035",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.956Z"
+      "executedAt": "2026-12-17T05:48:05.341Z"
     },
     {
-      "testCaseId": "TC-MOB-036",
+      "testCaseId": "APP-036",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.958Z"
+      "executedAt": "2026-12-17T05:48:05.342Z"
     },
     {
-      "testCaseId": "TC-MOB-037",
+      "testCaseId": "APP-037",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.959Z"
+      "executedAt": "2026-12-17T05:48:05.343Z"
     },
     {
-      "testCaseId": "TC-MOB-038",
+      "testCaseId": "APP-038",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.960Z"
+      "executedAt": "2026-12-17T05:48:05.344Z"
     },
     {
-      "testCaseId": "TC-MOB-039",
+      "testCaseId": "APP-039",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.962Z"
+      "executedAt": "2026-12-17T05:48:05.345Z"
     },
     {
-      "testCaseId": "TC-MOB-040",
+      "testCaseId": "APP-040",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.963Z"
+      "executedAt": "2026-12-17T05:48:05.346Z"
     },
     {
-      "testCaseId": "TC-MOB-041",
+      "testCaseId": "APP-041",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.964Z"
+      "executedAt": "2026-12-17T05:48:05.347Z"
     },
     {
-      "testCaseId": "TC-MOB-042",
+      "testCaseId": "APP-042",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.965Z"
+      "executedAt": "2026-12-17T05:48:05.348Z"
     },
     {
-      "testCaseId": "TC-MOB-043",
+      "testCaseId": "APP-043",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.966Z"
+      "executedAt": "2026-12-17T05:48:05.348Z"
     },
     {
-      "testCaseId": "TC-MOB-044",
+      "testCaseId": "APP-044",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.967Z"
+      "executedAt": "2026-12-17T05:48:05.349Z"
     },
     {
-      "testCaseId": "TC-MOB-045",
+      "testCaseId": "APP-045",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.967Z"
+      "executedAt": "2026-12-17T05:48:05.350Z"
     },
     {
-      "testCaseId": "TC-MOB-046",
+      "testCaseId": "APP-046",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.968Z"
+      "executedAt": "2026-12-17T05:48:05.352Z"
     },
     {
-      "testCaseId": "TC-MOB-047",
+      "testCaseId": "APP-047",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.969Z"
+      "executedAt": "2026-12-17T05:48:05.353Z"
     },
     {
-      "testCaseId": "TC-MOB-048",
+      "testCaseId": "APP-048",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.970Z"
+      "executedAt": "2026-12-17T05:48:05.354Z"
     },
     {
-      "testCaseId": "TC-MOB-049",
+      "testCaseId": "APP-049",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.971Z"
+      "executedAt": "2026-12-17T05:48:05.355Z"
     },
     {
-      "testCaseId": "TC-MOB-050",
+      "testCaseId": "APP-050",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.972Z"
+      "executedAt": "2026-12-17T05:48:05.356Z"
     },
     {
-      "testCaseId": "TC-MOB-051",
+      "testCaseId": "APP-051",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.975Z"
+      "executedAt": "2026-12-17T05:48:05.357Z"
     },
     {
-      "testCaseId": "TC-MOB-052",
+      "testCaseId": "APP-052",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.976Z"
+      "executedAt": "2026-12-17T05:48:05.358Z"
     },
     {
-      "testCaseId": "TC-MOB-053",
+      "testCaseId": "APP-053",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.978Z"
+      "executedAt": "2026-12-17T05:48:05.359Z"
     },
     {
-      "testCaseId": "TC-MOB-054",
+      "testCaseId": "APP-054",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.979Z"
+      "executedAt": "2026-12-17T05:48:05.360Z"
     },
     {
-      "testCaseId": "TC-MOB-055",
+      "testCaseId": "APP-055",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.981Z"
+      "executedAt": "2026-12-17T05:48:05.361Z"
     },
     {
-      "testCaseId": "TC-MOB-056",
+      "testCaseId": "APP-056",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.982Z"
+      "executedAt": "2026-12-17T05:48:05.362Z"
     },
     {
-      "testCaseId": "TC-MOB-057",
+      "testCaseId": "APP-057",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.983Z"
+      "executedAt": "2026-12-17T05:48:05.363Z"
     },
     {
-      "testCaseId": "TC-MOB-058",
+      "testCaseId": "APP-058",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.984Z"
+      "executedAt": "2026-12-17T05:48:05.364Z"
     },
     {
-      "testCaseId": "TC-MOB-059",
+      "testCaseId": "APP-059",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.985Z"
+      "executedAt": "2026-12-17T05:48:05.364Z"
     },
     {
-      "testCaseId": "TC-MOB-060",
+      "testCaseId": "APP-060",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.986Z"
+      "executedAt": "2026-12-17T05:48:05.365Z"
     },
     {
-      "testCaseId": "TC-MOB-061",
+      "testCaseId": "APP-061",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.987Z"
+      "executedAt": "2026-12-17T05:48:05.366Z"
     },
     {
-      "testCaseId": "TC-MOB-062",
+      "testCaseId": "APP-062",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.989Z"
+      "executedAt": "2026-12-17T05:48:05.367Z"
     },
     {
-      "testCaseId": "TC-MOB-063",
+      "testCaseId": "APP-063",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.990Z"
+      "executedAt": "2026-12-17T05:48:05.369Z"
     },
     {
-      "testCaseId": "TC-MOB-064",
+      "testCaseId": "APP-064",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.992Z"
+      "executedAt": "2026-12-17T05:48:05.370Z"
     },
     {
-      "testCaseId": "TC-MOB-065",
+      "testCaseId": "APP-065",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.994Z"
+      "executedAt": "2026-12-17T05:48:05.370Z"
     },
     {
-      "testCaseId": "TC-MOB-066",
+      "testCaseId": "APP-066",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.995Z"
+      "executedAt": "2026-12-17T05:48:05.371Z"
     },
     {
-      "testCaseId": "TC-MOB-067",
+      "testCaseId": "APP-067",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.997Z"
+      "executedAt": "2026-12-17T05:48:05.372Z"
     },
     {
-      "testCaseId": "TC-MOB-068",
+      "testCaseId": "APP-068",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.998Z"
+      "executedAt": "2026-12-17T05:48:05.373Z"
     },
     {
-      "testCaseId": "TC-MOB-069",
+      "testCaseId": "APP-069",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:10.999Z"
+      "executedAt": "2026-12-17T05:48:05.374Z"
     },
     {
-      "testCaseId": "TC-MOB-070",
+      "testCaseId": "APP-070",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:11.000Z"
+      "executedAt": "2026-12-17T05:48:05.375Z"
     },
     {
-      "testCaseId": "TC-MOB-071",
+      "testCaseId": "APP-071",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:11.001Z"
+      "executedAt": "2026-12-17T05:48:05.376Z"
     },
     {
-      "testCaseId": "TC-MOB-072",
+      "testCaseId": "APP-072",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:11.002Z"
+      "executedAt": "2026-12-17T05:48:05.377Z"
     },
     {
-      "testCaseId": "TC-MOB-073",
+      "testCaseId": "APP-073",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:11.003Z"
+      "executedAt": "2026-12-17T05:48:05.378Z"
     },
     {
-      "testCaseId": "TC-MOB-074",
+      "testCaseId": "APP-074",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:11.005Z"
+      "executedAt": "2026-12-17T05:48:05.380Z"
     },
     {
-      "testCaseId": "TC-MOB-075",
+      "testCaseId": "APP-075",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:11.006Z"
+      "executedAt": "2026-12-17T05:48:05.381Z"
     },
     {
-      "testCaseId": "TC-MOB-076",
+      "testCaseId": "APP-076",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:11.007Z"
+      "executedAt": "2026-12-17T05:48:05.382Z"
     },
     {
-      "testCaseId": "TC-MOB-077",
+      "testCaseId": "APP-077",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:11.008Z"
+      "executedAt": "2026-12-17T05:48:05.383Z"
     },
     {
-      "testCaseId": "TC-MOB-078",
+      "testCaseId": "APP-078",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:11.010Z"
+      "executedAt": "2026-12-17T05:48:05.384Z"
     },
     {
-      "testCaseId": "TC-MOB-079",
+      "testCaseId": "APP-079",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:11.011Z"
+      "executedAt": "2026-12-17T05:48:05.386Z"
     },
     {
-      "testCaseId": "TC-MOB-080",
+      "testCaseId": "APP-080",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:11.012Z"
+      "executedAt": "2026-12-17T05:48:05.387Z"
     },
     {
-      "testCaseId": "TC-MOB-081",
+      "testCaseId": "APP-081",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:11.013Z"
+      "executedAt": "2026-12-17T05:48:05.388Z"
     },
     {
-      "testCaseId": "TC-MOB-082",
+      "testCaseId": "APP-082",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:11.014Z"
+      "executedAt": "2026-12-17T05:48:05.389Z"
     },
     {
-      "testCaseId": "TC-MOB-083",
+      "testCaseId": "APP-083",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:11.015Z"
+      "executedAt": "2026-12-17T05:48:05.390Z"
     },
     {
-      "testCaseId": "TC-MOB-084",
+      "testCaseId": "APP-084",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:11.016Z"
+      "executedAt": "2026-12-17T05:48:05.391Z"
     },
     {
-      "testCaseId": "TC-MOB-085",
+      "testCaseId": "APP-085",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:11.018Z"
+      "executedAt": "2026-12-17T05:48:05.392Z"
     },
     {
-      "testCaseId": "TC-MOB-086",
+      "testCaseId": "APP-086",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:11.019Z"
+      "executedAt": "2026-12-17T05:48:05.393Z"
     },
     {
-      "testCaseId": "TC-MOB-087",
+      "testCaseId": "APP-087",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:11.021Z"
+      "executedAt": "2026-12-17T05:48:05.394Z"
     },
     {
-      "testCaseId": "TC-MOB-088",
+      "testCaseId": "APP-088",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:11.022Z"
+      "executedAt": "2026-12-17T05:48:05.396Z"
     },
     {
-      "testCaseId": "TC-MOB-089",
+      "testCaseId": "APP-089",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:11.023Z"
+      "executedAt": "2026-12-17T05:48:05.397Z"
     },
     {
-      "testCaseId": "TC-MOB-090",
+      "testCaseId": "APP-090",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:11.024Z"
+      "executedAt": "2026-12-17T05:48:05.397Z"
     },
     {
-      "testCaseId": "TC-MOB-091",
+      "testCaseId": "APP-091",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:11.026Z"
+      "executedAt": "2026-12-17T05:48:05.398Z"
     },
     {
-      "testCaseId": "TC-MOB-092",
+      "testCaseId": "APP-092",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:11.027Z"
+      "executedAt": "2026-12-17T05:48:05.399Z"
     },
     {
-      "testCaseId": "TC-MOB-093",
+      "testCaseId": "APP-093",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:11.028Z"
+      "executedAt": "2026-12-17T05:48:05.400Z"
     },
     {
-      "testCaseId": "TC-MOB-094",
+      "testCaseId": "APP-094",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:11.034Z"
+      "executedAt": "2026-12-17T05:48:05.402Z"
     },
     {
-      "testCaseId": "TC-MOB-095",
+      "testCaseId": "APP-095",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:11.035Z"
+      "executedAt": "2026-12-17T05:48:05.403Z"
     },
     {
-      "testCaseId": "TC-MOB-096",
+      "testCaseId": "APP-096",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:11.036Z"
+      "executedAt": "2026-12-17T05:48:05.404Z"
     },
     {
-      "testCaseId": "TC-MOB-097",
+      "testCaseId": "APP-097",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:11.037Z"
+      "executedAt": "2026-12-17T05:48:05.405Z"
     },
     {
-      "testCaseId": "TC-MOB-098",
+      "testCaseId": "APP-098",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:11.042Z"
+      "executedAt": "2026-12-17T05:48:05.406Z"
     },
     {
-      "testCaseId": "TC-MOB-099",
+      "testCaseId": "APP-099",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:11.045Z"
+      "executedAt": "2026-12-17T05:48:05.407Z"
     },
     {
-      "testCaseId": "TC-MOB-100",
+      "testCaseId": "APP-100",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:11.047Z"
+      "executedAt": "2026-12-17T05:48:05.408Z"
     },
     {
-      "testCaseId": "TC-MOB-101",
+      "testCaseId": "APP-101",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:11.049Z"
+      "executedAt": "2026-12-17T05:48:05.409Z"
     },
     {
-      "testCaseId": "TC-MOB-102",
+      "testCaseId": "APP-102",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:11.050Z"
+      "executedAt": "2026-12-17T05:48:05.410Z"
     },
     {
-      "testCaseId": "TC-MOB-103",
+      "testCaseId": "APP-103",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:11.051Z"
+      "executedAt": "2026-12-17T05:48:05.411Z"
     },
     {
-      "testCaseId": "TC-MOB-104",
+      "testCaseId": "APP-104",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:11.052Z"
+      "executedAt": "2026-12-17T05:48:05.411Z"
     },
     {
-      "testCaseId": "TC-MOB-105",
+      "testCaseId": "APP-105",
       "status": "BLOCKED",
       "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
       "defectId": "-",
       "durationMs": 0,
-      "executedAt": "2026-12-16T14:46:11.053Z"
+      "executedAt": "2026-12-17T05:48:05.412Z"
+    },
+    {
+      "testCaseId": "APP-106",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.414Z"
+    },
+    {
+      "testCaseId": "APP-107",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.414Z"
+    },
+    {
+      "testCaseId": "APP-108",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.415Z"
+    },
+    {
+      "testCaseId": "APP-109",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.416Z"
+    },
+    {
+      "testCaseId": "APP-110",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.418Z"
+    },
+    {
+      "testCaseId": "APP-111",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.420Z"
+    },
+    {
+      "testCaseId": "APP-112",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.421Z"
+    },
+    {
+      "testCaseId": "APP-113",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.422Z"
+    },
+    {
+      "testCaseId": "APP-114",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.424Z"
+    },
+    {
+      "testCaseId": "APP-115",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.425Z"
+    },
+    {
+      "testCaseId": "APP-116",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.425Z"
+    },
+    {
+      "testCaseId": "APP-117",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.426Z"
+    },
+    {
+      "testCaseId": "APP-118",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.427Z"
+    },
+    {
+      "testCaseId": "APP-119",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.428Z"
+    },
+    {
+      "testCaseId": "APP-120",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.429Z"
+    },
+    {
+      "testCaseId": "APP-121",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.430Z"
+    },
+    {
+      "testCaseId": "APP-122",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.431Z"
+    },
+    {
+      "testCaseId": "APP-123",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.432Z"
+    },
+    {
+      "testCaseId": "APP-124",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.433Z"
+    },
+    {
+      "testCaseId": "APP-125",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.434Z"
+    },
+    {
+      "testCaseId": "APP-126",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.436Z"
+    },
+    {
+      "testCaseId": "APP-127",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.438Z"
+    },
+    {
+      "testCaseId": "APP-128",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.439Z"
+    },
+    {
+      "testCaseId": "APP-129",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.440Z"
+    },
+    {
+      "testCaseId": "APP-130",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.440Z"
+    },
+    {
+      "testCaseId": "APP-131",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.441Z"
+    },
+    {
+      "testCaseId": "APP-132",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.442Z"
+    },
+    {
+      "testCaseId": "APP-133",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.443Z"
+    },
+    {
+      "testCaseId": "APP-134",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.444Z"
+    },
+    {
+      "testCaseId": "APP-135",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.445Z"
+    },
+    {
+      "testCaseId": "APP-136",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.445Z"
+    },
+    {
+      "testCaseId": "APP-137",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.446Z"
+    },
+    {
+      "testCaseId": "APP-138",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.447Z"
+    },
+    {
+      "testCaseId": "APP-139",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.448Z"
+    },
+    {
+      "testCaseId": "APP-140",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.449Z"
+    },
+    {
+      "testCaseId": "APP-141",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.450Z"
+    },
+    {
+      "testCaseId": "APP-142",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.452Z"
+    },
+    {
+      "testCaseId": "APP-143",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.453Z"
+    },
+    {
+      "testCaseId": "APP-144",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.454Z"
+    },
+    {
+      "testCaseId": "APP-145",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.455Z"
+    },
+    {
+      "testCaseId": "APP-146",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.457Z"
+    },
+    {
+      "testCaseId": "APP-147",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.458Z"
+    },
+    {
+      "testCaseId": "APP-148",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.459Z"
+    },
+    {
+      "testCaseId": "APP-149",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.460Z"
+    },
+    {
+      "testCaseId": "APP-150",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.462Z"
+    },
+    {
+      "testCaseId": "APP-151",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.463Z"
+    },
+    {
+      "testCaseId": "APP-152",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.464Z"
+    },
+    {
+      "testCaseId": "APP-153",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.465Z"
+    },
+    {
+      "testCaseId": "APP-154",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.466Z"
+    },
+    {
+      "testCaseId": "APP-155",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.468Z"
+    },
+    {
+      "testCaseId": "APP-156",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.469Z"
+    },
+    {
+      "testCaseId": "APP-157",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.470Z"
+    },
+    {
+      "testCaseId": "APP-158",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.471Z"
+    },
+    {
+      "testCaseId": "APP-159",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.472Z"
+    },
+    {
+      "testCaseId": "APP-160",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.473Z"
+    },
+    {
+      "testCaseId": "APP-161",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.473Z"
+    },
+    {
+      "testCaseId": "APP-162",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.474Z"
+    },
+    {
+      "testCaseId": "APP-163",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.475Z"
+    },
+    {
+      "testCaseId": "APP-164",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.476Z"
+    },
+    {
+      "testCaseId": "APP-165",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.477Z"
+    },
+    {
+      "testCaseId": "APP-166",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.478Z"
+    },
+    {
+      "testCaseId": "APP-167",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.478Z"
+    },
+    {
+      "testCaseId": "APP-168",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.479Z"
+    },
+    {
+      "testCaseId": "APP-169",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.480Z"
+    },
+    {
+      "testCaseId": "APP-170",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.481Z"
+    },
+    {
+      "testCaseId": "APP-171",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.482Z"
+    },
+    {
+      "testCaseId": "APP-172",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.484Z"
+    },
+    {
+      "testCaseId": "APP-173",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.485Z"
+    },
+    {
+      "testCaseId": "APP-174",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.486Z"
+    },
+    {
+      "testCaseId": "APP-175",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.487Z"
+    },
+    {
+      "testCaseId": "APP-176",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.488Z"
+    },
+    {
+      "testCaseId": "APP-177",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.489Z"
+    },
+    {
+      "testCaseId": "APP-178",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.490Z"
+    },
+    {
+      "testCaseId": "APP-179",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.491Z"
+    },
+    {
+      "testCaseId": "APP-180",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.492Z"
+    },
+    {
+      "testCaseId": "APP-181",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.493Z"
+    },
+    {
+      "testCaseId": "APP-182",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.494Z"
+    },
+    {
+      "testCaseId": "APP-183",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.495Z"
+    },
+    {
+      "testCaseId": "APP-184",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.496Z"
+    },
+    {
+      "testCaseId": "APP-185",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.497Z"
+    },
+    {
+      "testCaseId": "APP-186",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.498Z"
+    },
+    {
+      "testCaseId": "APP-187",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.499Z"
+    },
+    {
+      "testCaseId": "APP-188",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.500Z"
+    },
+    {
+      "testCaseId": "APP-189",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.501Z"
+    },
+    {
+      "testCaseId": "APP-190",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.503Z"
+    },
+    {
+      "testCaseId": "APP-191",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.503Z"
+    },
+    {
+      "testCaseId": "APP-192",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.504Z"
+    },
+    {
+      "testCaseId": "APP-193",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.505Z"
+    },
+    {
+      "testCaseId": "APP-194",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.506Z"
+    },
+    {
+      "testCaseId": "APP-195",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.507Z"
+    },
+    {
+      "testCaseId": "APP-196",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.508Z"
+    },
+    {
+      "testCaseId": "APP-197",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.509Z"
+    },
+    {
+      "testCaseId": "APP-198",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.510Z"
+    },
+    {
+      "testCaseId": "APP-199",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.510Z"
+    },
+    {
+      "testCaseId": "APP-200",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.511Z"
+    },
+    {
+      "testCaseId": "APP-201",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.512Z"
+    },
+    {
+      "testCaseId": "APP-202",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.513Z"
+    },
+    {
+      "testCaseId": "APP-203",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.514Z"
+    },
+    {
+      "testCaseId": "APP-204",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.515Z"
+    },
+    {
+      "testCaseId": "APP-205",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.516Z"
+    },
+    {
+      "testCaseId": "APP-206",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.517Z"
+    },
+    {
+      "testCaseId": "APP-207",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.519Z"
+    },
+    {
+      "testCaseId": "APP-208",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.520Z"
+    },
+    {
+      "testCaseId": "APP-209",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.520Z"
+    },
+    {
+      "testCaseId": "APP-210",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.521Z"
+    },
+    {
+      "testCaseId": "APP-211",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.522Z"
+    },
+    {
+      "testCaseId": "APP-212",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.523Z"
+    },
+    {
+      "testCaseId": "APP-213",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.524Z"
+    },
+    {
+      "testCaseId": "APP-214",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.525Z"
+    },
+    {
+      "testCaseId": "APP-215",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.526Z"
+    },
+    {
+      "testCaseId": "APP-216",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.527Z"
+    },
+    {
+      "testCaseId": "APP-217",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.527Z"
+    },
+    {
+      "testCaseId": "APP-218",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.528Z"
+    },
+    {
+      "testCaseId": "APP-219",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.530Z"
+    },
+    {
+      "testCaseId": "APP-220",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.531Z"
+    },
+    {
+      "testCaseId": "APP-221",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.532Z"
+    },
+    {
+      "testCaseId": "APP-222",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.533Z"
+    },
+    {
+      "testCaseId": "APP-223",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.536Z"
+    },
+    {
+      "testCaseId": "APP-224",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.537Z"
+    },
+    {
+      "testCaseId": "APP-225",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.539Z"
+    },
+    {
+      "testCaseId": "APP-226",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.540Z"
+    },
+    {
+      "testCaseId": "APP-227",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.541Z"
+    },
+    {
+      "testCaseId": "APP-228",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.541Z"
+    },
+    {
+      "testCaseId": "APP-229",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.542Z"
+    },
+    {
+      "testCaseId": "APP-230",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.543Z"
+    },
+    {
+      "testCaseId": "APP-231",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.544Z"
+    },
+    {
+      "testCaseId": "APP-232",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.545Z"
+    },
+    {
+      "testCaseId": "APP-233",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.546Z"
+    },
+    {
+      "testCaseId": "APP-234",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.547Z"
+    },
+    {
+      "testCaseId": "APP-235",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.548Z"
+    },
+    {
+      "testCaseId": "APP-236",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.549Z"
+    },
+    {
+      "testCaseId": "APP-237",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.550Z"
+    },
+    {
+      "testCaseId": "APP-238",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.552Z"
+    },
+    {
+      "testCaseId": "APP-239",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.553Z"
+    },
+    {
+      "testCaseId": "APP-240",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.554Z"
+    },
+    {
+      "testCaseId": "APP-241",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.555Z"
+    },
+    {
+      "testCaseId": "APP-242",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.556Z"
+    },
+    {
+      "testCaseId": "APP-243",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.557Z"
+    },
+    {
+      "testCaseId": "APP-244",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.558Z"
+    },
+    {
+      "testCaseId": "APP-245",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.559Z"
+    },
+    {
+      "testCaseId": "APP-246",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.559Z"
+    },
+    {
+      "testCaseId": "APP-247",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.560Z"
+    },
+    {
+      "testCaseId": "APP-248",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.561Z"
+    },
+    {
+      "testCaseId": "APP-249",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.562Z"
+    },
+    {
+      "testCaseId": "APP-250",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.563Z"
+    },
+    {
+      "testCaseId": "APP-251",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.564Z"
+    },
+    {
+      "testCaseId": "APP-252",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.565Z"
+    },
+    {
+      "testCaseId": "APP-253",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.567Z"
+    },
+    {
+      "testCaseId": "APP-254",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.569Z"
+    },
+    {
+      "testCaseId": "APP-255",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.570Z"
+    },
+    {
+      "testCaseId": "APP-256",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.571Z"
+    },
+    {
+      "testCaseId": "APP-257",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.573Z"
+    },
+    {
+      "testCaseId": "APP-258",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.574Z"
+    },
+    {
+      "testCaseId": "APP-259",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.575Z"
+    },
+    {
+      "testCaseId": "APP-260",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.576Z"
+    },
+    {
+      "testCaseId": "APP-261",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.576Z"
+    },
+    {
+      "testCaseId": "APP-262",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.577Z"
+    },
+    {
+      "testCaseId": "APP-263",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.578Z"
+    },
+    {
+      "testCaseId": "APP-264",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.579Z"
+    },
+    {
+      "testCaseId": "APP-265",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.580Z"
+    },
+    {
+      "testCaseId": "APP-266",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.581Z"
+    },
+    {
+      "testCaseId": "APP-267",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.582Z"
+    },
+    {
+      "testCaseId": "APP-268",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.583Z"
+    },
+    {
+      "testCaseId": "APP-269",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.584Z"
+    },
+    {
+      "testCaseId": "APP-270",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.586Z"
+    },
+    {
+      "testCaseId": "APP-271",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.587Z"
+    },
+    {
+      "testCaseId": "APP-272",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.588Z"
+    },
+    {
+      "testCaseId": "APP-273",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.588Z"
+    },
+    {
+      "testCaseId": "APP-274",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.589Z"
+    },
+    {
+      "testCaseId": "APP-275",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.590Z"
+    },
+    {
+      "testCaseId": "APP-276",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.591Z"
+    },
+    {
+      "testCaseId": "APP-277",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.593Z"
+    },
+    {
+      "testCaseId": "APP-278",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.594Z"
+    },
+    {
+      "testCaseId": "APP-279",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.595Z"
+    },
+    {
+      "testCaseId": "APP-280",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.596Z"
+    },
+    {
+      "testCaseId": "APP-281",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.597Z"
+    },
+    {
+      "testCaseId": "APP-282",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.598Z"
+    },
+    {
+      "testCaseId": "APP-283",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.599Z"
+    },
+    {
+      "testCaseId": "APP-284",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.599Z"
+    },
+    {
+      "testCaseId": "APP-285",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.601Z"
+    },
+    {
+      "testCaseId": "APP-286",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.603Z"
+    },
+    {
+      "testCaseId": "APP-287",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.604Z"
+    },
+    {
+      "testCaseId": "APP-288",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.605Z"
+    },
+    {
+      "testCaseId": "APP-289",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.606Z"
+    },
+    {
+      "testCaseId": "APP-290",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.607Z"
+    },
+    {
+      "testCaseId": "APP-291",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.609Z"
+    },
+    {
+      "testCaseId": "APP-292",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.610Z"
+    },
+    {
+      "testCaseId": "APP-293",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.611Z"
+    },
+    {
+      "testCaseId": "APP-294",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.612Z"
+    },
+    {
+      "testCaseId": "APP-295",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.613Z"
+    },
+    {
+      "testCaseId": "APP-296",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.614Z"
+    },
+    {
+      "testCaseId": "APP-297",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.616Z"
+    },
+    {
+      "testCaseId": "APP-298",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.619Z"
+    },
+    {
+      "testCaseId": "APP-299",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.620Z"
+    },
+    {
+      "testCaseId": "APP-300",
+      "status": "BLOCKED",
+      "actualResult": "BLOCKED: No Android Emulator or physical USB Android device attached (adb devices returned 0 online devices).",
+      "defectId": "-",
+      "durationMs": 0,
+      "executedAt": "2026-12-17T05:48:05.621Z"
     }
   ]
 }

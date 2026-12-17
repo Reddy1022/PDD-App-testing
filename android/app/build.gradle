@@ -1,0 +1,68 @@
+apply plugin: "com.android.application"
+apply plugin: "org.jetbrains.kotlin.android"
+apply plugin: "com.facebook.react"
+
+ext {
+    REACT_NATIVE_NODE_MODULES_DIR = file("../../mobile/node_modules/react-native").absolutePath
+}
+
+react {
+    /* Folders (CodeConnect React Native workspace resides in ../../mobile) */
+    root = file("../../mobile")
+    reactNativeDir = file("../../mobile/node_modules/react-native")
+    codegenDir = file("../../mobile/node_modules/@react-native/codegen")
+    cliFile = file("../../mobile/node_modules/react-native/cli.js")
+    entryFile = file("../../mobile/index.js")
+
+    /* Bundle JS & Hermes bytecode into debug APK so app-debug.apk runs standalone on physical Android phones */
+    debuggableVariants = []
+
+    /* Autolinking */
+    autolinkLibrariesWithApp()
+}
+
+def enableProguardInReleaseBuilds = false
+def jscFlavor = 'org.webkit:android-jsc:+'
+
+android {
+    ndkVersion rootProject.ext.ndkVersion
+    buildToolsVersion rootProject.ext.buildToolsVersion
+    compileSdk rootProject.ext.compileSdkVersion
+
+    namespace "com.codeconnect.app"
+    defaultConfig {
+        applicationId "com.codeconnect.app"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode 1
+        versionName "1.0"
+    }
+    signingConfigs {
+        debug {
+            storeFile file('debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
+        release {
+            signingConfig signingConfigs.debug
+            minifyEnabled enableProguardInReleaseBuilds
+            proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+        }
+    }
+}
+
+dependencies {
+    implementation("com.facebook.react:react-android")
+
+    if (hermesEnabled.toBoolean()) {
+        implementation("com.facebook.react:hermes-android")
+    } else {
+        implementation jscFlavor
+    }
+}

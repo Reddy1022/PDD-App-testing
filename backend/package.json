@@ -20,7 +20,8 @@
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.9.5",
     "nodemailer": "^10.6.6",
-    "socket.io": "^4.8.1"
+    "socket.io": "^4.8.1",
+    "yjs": "^13.6.33"
   },
   "devDependencies": {
     "mongodb-memory-server": "^10.1.4",

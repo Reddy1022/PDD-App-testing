@@ -1,16 +1,5 @@
 const SERVER_URL_KEY = 'cc_server_url';
 
-export const isNativeApp = () => {
-  try {
-    return Boolean(window.Capacitor?.isNativePlatform?.());
-  } catch {
-    return false;
-  }
-};
-
-export const getDefaultMobileServerUrl = () =>
-  (import.meta.env.VITE_MOBILE_SERVER_URL || 'http://172.20.10.2:5000').replace(/\/+$/, '');
-
 export const getCustomServerUrl = () => {
   try {
     return (localStorage.getItem(SERVER_URL_KEY) || '').trim().replace(/\/+$/, '');
@@ -30,12 +19,7 @@ export const setCustomServerUrl = (rawUrl) => {
   return cleaned;
 };
 
-export const getActiveServerOrigin = () => {
-  const custom = getCustomServerUrl();
-  if (custom) return custom;
-  if (isNativeApp()) return getDefaultMobileServerUrl();
-  return '';
-};
+export const getActiveServerOrigin = () => getCustomServerUrl();
 
 export const getApiBaseUrl = () => {
   const origin = getActiveServerOrigin();

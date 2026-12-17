@@ -19,7 +19,7 @@ class MobileBasePage {
         }
         return false;
       },
-      { timeout, interval: 500, timeoutMsg: 'Timed out waiting for Capacitor WEBVIEW_ context' }
+      { timeout, interval: 500, timeoutMsg: 'Timed out waiting for native Android activity context' }
     );
     await this.driver.switchContext(foundWebview);
     return foundWebview;

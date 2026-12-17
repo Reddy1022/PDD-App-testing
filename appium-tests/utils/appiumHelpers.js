@@ -4,8 +4,12 @@ const { remote } = require('webdriverio');
 
 const APPIUM_HOST = process.env.APPIUM_HOST || '127.0.0.1';
 const APPIUM_PORT = Number(process.env.APPIUM_PORT || 4723);
-const APK_PATH = path.resolve(__dirname, '..', '..', 'CodeConnect.apk');
-const BACKEND_URL = (process.env.MOBILE_BACKEND_URL || 'http://172.20.10.3:5000').replace(/\/+$/, '');
+const APK_PATH = fs.existsSync(
+  path.resolve(__dirname, '..', '..', 'android', 'app', 'build', 'outputs', 'apk', 'debug', 'app-debug.apk')
+)
+  ? path.resolve(__dirname, '..', '..', 'android', 'app', 'build', 'outputs', 'apk', 'debug', 'app-debug.apk')
+  : path.resolve(__dirname, '..', '..', 'CodeConnect.apk');
+const BACKEND_URL = (process.env.MOBILE_BACKEND_URL || 'https://pdd-app-testing.onrender.com').replace(/\/+$/, '');
 
 function buildCapabilities() {
   return {
@@ -45,7 +49,7 @@ async function switchToWebView(driver, timeout = 20000) {
     }
     await driver.pause(500);
   }
-  throw new Error('Capacitor WebView context (WEBVIEW_com.codeconnect.app) not found');
+  throw new Error('Native React Native context not active (expected NATIVE_APP)');
 }
 
 async function switchToNative(driver) {

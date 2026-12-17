@@ -32,6 +32,11 @@ import Avatar from '../components/Avatar';
 import Modal from '../components/Modal';
 import CodeExecutionPanel from '../components/CodeExecutionPanel';
 import api from '../services/api';
+import {
+  applyLocalTextToYDoc,
+  applyRemoteYUpdate,
+  createYDoc,
+} from '../services/yjsSync';
 import { LANGUAGES, LANGUAGE_LIST } from '../services/languages';
 import { useAuth } from '../context/AuthContext';
 import { useSocket } from '../context/SocketContext';
@@ -45,6 +50,7 @@ const RoomWorkspacePage = () => {
   const { prefs } = useEditorPreferences();
 
   const editorRef = useRef(null);
+  const ydocRef = useRef(null);
   const isApplyingRemoteRef = useRef(false);
   const editorTypingTimerRef = useRef(null);
   const chatTypingTimerRef = useRef(null);
@@ -147,6 +153,11 @@ const RoomWorkspacePage = () => {
           roomRes.data.isCreator ?? r.creator?._id === user?._id ?? r.creator === user?._id
         );
         setCode(r.code || '');
+        if (!ydocRef.current) {
+          ydocRef.current = createYDoc(r.code || '');
+        } else {
+          applyLocalTextToYDoc(ydocRef.current, r.code || '', 'bootstrap');
+        }
         setLanguage(r.language || 'javascript');
         setMembers(roomRes.data.members || []);
         setActivityHistory((r.activityHistory || []).slice(-20).reverse());
@@ -190,6 +201,10 @@ const RoomWorkspacePage = () => {
       socket.emit('room:join', { roomId: codeId }, (ack) => {
         if (ack && !ack.ok) {
           toast.error(ack.message || 'Socket sync error');
+        } else if (ack?.yjsState) {
+          if (!ydocRef.current) ydocRef.current = createYDoc('');
+          const merged = applyRemoteYUpdate(ydocRef.current, ack.yjsState, 'remote-sync');
+          applyRemoteCodeToEditor(merged);
         }
       });
     };
@@ -200,7 +215,13 @@ const RoomWorkspacePage = () => {
 
     const handleSync = (payload) => {
       if (payload.roomId !== codeId) return;
-      if (typeof payload.code === 'string') {
+      if (payload.yjsState) {
+        if (!ydocRef.current) ydocRef.current = createYDoc('');
+        const merged = applyRemoteYUpdate(ydocRef.current, payload.yjsState, 'remote-sync');
+        applyRemoteCodeToEditor(merged);
+      } else if (typeof payload.code === 'string') {
+        if (!ydocRef.current) ydocRef.current = createYDoc(payload.code);
+        else applyLocalTextToYDoc(ydocRef.current, payload.code, 'bootstrap');
         applyRemoteCodeToEditor(payload.code);
       }
       if (payload.language) setLanguage(payload.language);
@@ -208,9 +229,19 @@ const RoomWorkspacePage = () => {
       if (payload.activityHistory) setActivityHistory(payload.activityHistory);
     };
 
+    const handleYjsUpdate = (payload) => {
+      if (payload.roomId !== codeId || !payload.update) return;
+      if (!ydocRef.current) ydocRef.current = createYDoc('');
+      const merged = applyRemoteYUpdate(ydocRef.current, payload.update, 'remote-sync');
+      applyRemoteCodeToEditor(merged);
+      if (payload.language) setLanguage(payload.language);
+    };
+
     const handleCodeUpdate = (payload) => {
       if (payload.roomId !== codeId) return;
       if (typeof payload.code === 'string') {
+        if (!ydocRef.current) ydocRef.current = createYDoc(payload.code);
+        else applyLocalTextToYDoc(ydocRef.current, payload.code, 'bootstrap');
         applyRemoteCodeToEditor(payload.code);
       }
       if (payload.language) {
@@ -261,6 +292,16 @@ const RoomWorkspacePage = () => {
       });
     };
 
+    const handleMessageUpdated = (msg) => {
+      if (msg.roomCode && msg.roomCode !== codeId) return;
+      setMessages((prev) => prev.map((m) => (m._id === msg._id ? { ...m, ...msg } : m)));
+    };
+
+    const handleMessageDeleted = ({ messageId, roomId: rId }) => {
+      if (rId && rId !== codeId) return;
+      setMessages((prev) => prev.filter((m) => m._id !== messageId));
+    };
+
     const handleRoomDeleted = (payload) => {
       if (payload.roomId !== codeId) return;
       toast.error(`Room was deleted by ${payload.deletedBy}`);
@@ -269,24 +310,34 @@ const RoomWorkspacePage = () => {
 
     socket.on('connect', joinSocketRoom);
     socket.on('room:sync', handleSync);
+    socket.on('yjs:update', handleYjsUpdate);
     socket.on('code:update', handleCodeUpdate);
+    socket.on('code:updated', handleCodeUpdate);
     socket.on('code:language-updated', handleLanguageUpdated);
     socket.on('code:saved', handleCodeSaved);
     socket.on('room:presence', handlePresence);
     socket.on('typing:update', handleTyping);
     socket.on('chat:message', handleChatMessage);
+    socket.on('message:created', handleChatMessage);
+    socket.on('message:updated', handleMessageUpdated);
+    socket.on('message:deleted', handleMessageDeleted);
     socket.on('room:deleted', handleRoomDeleted);
 
     return () => {
       socket.emit('room:leave', { roomId: codeId });
       socket.off('connect', joinSocketRoom);
       socket.off('room:sync', handleSync);
+      socket.off('yjs:update', handleYjsUpdate);
       socket.off('code:update', handleCodeUpdate);
+      socket.off('code:updated', handleCodeUpdate);
       socket.off('code:language-updated', handleLanguageUpdated);
       socket.off('code:saved', handleCodeSaved);
       socket.off('room:presence', handlePresence);
       socket.off('typing:update', handleTyping);
       socket.off('chat:message', handleChatMessage);
+      socket.off('message:created', handleChatMessage);
+      socket.off('message:updated', handleMessageUpdated);
+      socket.off('message:deleted', handleMessageDeleted);
       socket.off('room:deleted', handleRoomDeleted);
     };
   }, [socket, room?.roomId, user?._id, user?.name, applyRemoteCodeToEditor, navigate]);
@@ -310,11 +361,34 @@ const RoomWorkspacePage = () => {
     setCode(nextCode);
 
     if (socket && normalizedRoomCode) {
-      socket.emit('code:change', {
-        roomId: normalizedRoomCode,
-        code: nextCode,
-        language,
-      });
+      let yjsUpdate = null;
+      if (!ydocRef.current) {
+        ydocRef.current = createYDoc(nextCode);
+      } else {
+        yjsUpdate = applyLocalTextToYDoc(ydocRef.current, nextCode, 'local-editor');
+      }
+      if (yjsUpdate) {
+        socket.emit('yjs:update', {
+          roomId: normalizedRoomCode,
+          update: yjsUpdate,
+          language,
+        });
+      } else {
+        socket.emit('code:change', {
+          roomId: normalizedRoomCode,
+          code: nextCode,
+          language,
+        });
+      }
+
+      const pos = editorRef.current?.getPosition?.();
+      if (pos) {
+        socket.emit('code:cursor', {
+          roomId: normalizedRoomCode,
+          line: pos.lineNumber,
+          column: pos.column,
+        });
+      }
 
       socket.emit('typing:start', { roomId: normalizedRoomCode, context: 'editor' });
       clearTimeout(editorTypingTimerRef.current);

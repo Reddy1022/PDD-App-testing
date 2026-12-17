@@ -238,7 +238,7 @@ function buildAppium300() {
   let idx = list.length + 1;
   // APP-106..APP-173: 17 screens x 4 mobile Android checks (Portrait WebView Fit, Landscape Fit, Touch Header/Nav, Computed Contrast/Text) = 68 cases
   const mobChecks = [
-    ['Portrait Mobile Overflow Guard', 'Verify Capacitor WebView scrollWidth <= innerWidth in Portrait orientation', 'Zero horizontal overflow on Android screen'],
+    ['Portrait Mobile Overflow Guard', 'Verify React Native layout fits cleanly in Portrait orientation', 'Zero horizontal clipping on Android screen'],
     ['Landscape Adaptation & Rendering', 'Verify WebView renders cleanly after switching orientation to Landscape and back', 'Screen renders cleanly without crash in Landscape'],
     ['Touch Target & Button Accessibility', 'Verify primary action buttons/links maintain clickable dimensions >= 32px in WebView', 'Interactive controls meet mobile tap dimensions'],
     ['WebView DOM Integrity & Text Visibility', 'Verify active route renders CodeConnect branding and meaningful non-blank body text', 'Page displays valid rendered mobile UI'],
@@ -283,7 +283,7 @@ function buildAppium300() {
           module: 'Mobile Code Editor',
           screenOrApi: 'S08 / S10: Mobile Editor WebView',
           scenario: `Mobile ${lang.toUpperCase()} — ${mLabel}`,
-          description: `${mDesc} for ${lang} inside Capacitor Android WebView`,
+          description: `${mDesc} for ${lang} inside Native React Native Android IDE`,
           preconditions: 'Authenticated mobile session in workspace',
           testSteps: `Switch language to ${lang} and validate mobile IDE action`,
           testData: `language=${lang}`,
@@ -358,7 +358,7 @@ function buildAppium300() {
         module: base[0],
         screenOrApi: base[1],
         scenario: `${base[0]} — ${base[2].replace(/^Verify /, '')}${suffix}`,
-        description: `${base[2]} inside Capacitor Hybrid Android APK${suffix}`,
+        description: `${base[2]} inside Native React Native Android APK${suffix}`,
         preconditions: 'Android Emulator booted with Appium UiAutomator2 & live backend',
         testSteps: `Execute Appium check for ${base[1]} under ${base[0]} workflow${suffix}`,
         testData: `target=com.codeconnect.app, pass=${passNum}`,
@@ -694,7 +694,7 @@ function buildDeployment300() {
     );
   };
 
-  // DEP-001..DEP-060: Build & Bundle Integrity (Frontend Vite dist, Backend deps, Capacitor APK)
+  // DEP-001..DEP-060: Build & Bundle Integrity (Frontend Vite dist, Backend deps, Native React Native APK)
   const buildChecks = [
     ['Frontend Build', 'frontend/dist/index.html', 'Vite production index.html exists and references compiled assets', 'dist/index.html', 'Built HTML entry exists with valid script/link tags'],
     ['Frontend Build', 'frontend/dist/assets', 'Compiled JS bundle non-empty and free of dev localhost hardcoding', 'dist/assets/*.js', 'Compiled JS assets exist with non-zero byte size'],
@@ -702,8 +702,8 @@ function buildDeployment300() {
     ['Frontend Build', 'frontend/package.json', 'React 18, Vite, Tailwind, Monaco & Socket.IO client dependencies pinned cleanly', 'package-lock.json', 'Frontend lockfile consistent and installable'],
     ['Backend Build', 'backend/package.json', 'Express 4, Mongoose, Socket.IO, bcryptjs, jsonwebtoken, helmet, rate-limit pinned', 'package-lock.json', 'Backend dependencies & lockfile verified'],
     ['Backend Build', 'backend/server.js', 'createApp factory exports Express & HTTP server without immediate crash', 'require(server)', 'App exports clean Express instance'],
-    ['Mobile APK Artifact', 'CodeConnect.apk', 'Signed Capacitor Android APK exists at repo root (>4MB valid ZIP)', 'CodeConnect.apk', 'Valid AndroidManifest.xml + assets/public/index.html inside APK'],
-    ['Mobile Config', 'frontend/capacitor.config.json', 'Capacitor appId com.codeconnect.app & webDir dist aligned', 'capacitor.config.json', 'Capacitor configuration matches Android package'],
+    ['Mobile APK Artifact', 'android/app/build/outputs/apk/debug/app-debug.apk', 'Standalone Native React Native Android APK exists (>4MB valid ZIP)', 'app-debug.apk', 'Valid AndroidManifest.xml + classes.dex + Hermes bundle inside APK'],
+    ['Mobile Config', 'mobile/package.json', 'React Native 0.76.9 Kotlin app com.codeconnect.app aligned', 'mobile/package.json', 'Native React Native package and Android config aligned'],
     ['Mobile Manifest', 'AndroidManifest.xml', 'Android INTERNET permission & usesCleartextTraffic configured cleanly', 'AndroidManifest.xml', 'Manifest permissions & launch activity valid'],
     ['QA Pipeline Tools', 'testing/*', 'All 6 testing module package manifests & Excel generator valid', 'package.json/py', 'Every QA runner package & openpyxl available'],
   ];

@@ -57,10 +57,13 @@ exports.createMessage = async (req, res, next) => {
 
     const io = getSocketIO();
     if (io) {
-      io.to(`room:${room.roomId}`).emit('chat:message', {
+      const msgPayload = {
         ...populated.toObject(),
         roomCode: room.roomId,
-      });
+        roomId: room.roomId,
+      };
+      io.to(`room:${room.roomId}`).emit('chat:message', msgPayload);
+      io.to(`room:${room.roomId}`).emit('message:created', msgPayload);
     }
 
     const members = await RoomMember.find({ room: room._id }).select('user').lean();
@@ -128,6 +131,71 @@ exports.getMyMessageThreads = async (req, res, next) => {
     });
 
     res.json({ threads });
+  } catch (err) {
+    next(err);
+  }
+};
+
+exports.updateMessage = async (req, res, next) => {
+  try {
+    const { content } = req.body;
+    if (!content || !String(content).trim()) {
+      return res.status(400).json({ message: 'Message content cannot be empty.' });
+    }
+
+    const message = await Message.findById(req.params.id);
+    if (!message) {
+      return res.status(404).json({ message: 'Message not found.' });
+    }
+    if (message.sender.toString() !== req.user._id.toString()) {
+      return res.status(403).json({ message: 'Only the sender can edit this message.' });
+    }
+
+    message.content = String(content).trim();
+    await message.save();
+    const populated = await message.populate('sender', 'name username avatar');
+
+    const room = await CodingRoom.findById(message.room).select('roomId').lean();
+    const io = getSocketIO();
+    if (io && room?.roomId) {
+      const msgPayload = {
+        ...populated.toObject(),
+        roomCode: room.roomId,
+        roomId: room.roomId,
+      };
+      io.to(`room:${room.roomId}`).emit('message:updated', msgPayload);
+    }
+
+    res.json({ message: populated });
+  } catch (err) {
+    next(err);
+  }
+};
+
+exports.deleteMessage = async (req, res, next) => {
+  try {
+    const message = await Message.findById(req.params.id);
+    if (!message) {
+      return res.status(404).json({ message: 'Message not found.' });
+    }
+    if (message.sender.toString() !== req.user._id.toString()) {
+      return res.status(403).json({ message: 'Only the sender can delete this message.' });
+    }
+
+    const messageId = message._id.toString();
+    const room = await CodingRoom.findById(message.room).select('roomId').lean();
+    await message.deleteOne();
+
+    const io = getSocketIO();
+    if (io && room?.roomId) {
+      io.to(`room:${room.roomId}`).emit('message:deleted', {
+        messageId,
+        roomCode: room.roomId,
+        roomId: room.roomId,
+      });
+    }
+
+    res.json({ message: 'Message deleted.', messageId });
   } catch (err) {
     next(err);
   }

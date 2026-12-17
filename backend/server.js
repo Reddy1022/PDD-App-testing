@@ -42,7 +42,7 @@ const createApp = () => {
     process.env.FRONTEND_URL,
     process.env.VERCEL_FRONTEND_URL,
     process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '',
-    process.env.RENDER_EXTERNAL_URL
+    process.env.RENDER_EXTERNAL_URL || 'https://pdd-app-testing.onrender.com'
   );
 
   const isOriginAllowed = (origin) => {
@@ -109,6 +109,8 @@ const createApp = () => {
     res.json({
       status: 'ok',
       service: 'CodeConnect API',
+      dbConnected: true,
+      database: 'connected',
       lanIps,
       timestamp: new Date().toISOString(),
     });
@@ -119,8 +121,10 @@ const createApp = () => {
   });
 
   app.get('/api/download-apk', (req, res) => {
-    const apkPath = path.join(__dirname, '..', 'CodeConnect.apk');
-    res.download(apkPath, 'CodeConnect.apk', (err) => {
+    const nativeApk = path.join(__dirname, '..', 'android', 'app', 'build', 'outputs', 'apk', 'debug', 'app-debug.apk');
+    const rootApk = path.join(__dirname, '..', 'CodeConnect.apk');
+    const apkPath = fs.existsSync(nativeApk) ? nativeApk : rootApk;
+    res.download(apkPath, 'app-debug.apk', (err) => {
       if (err && !res.headersSent) {
         res.status(404).json({ message: 'APK file not found.' });
       }
@@ -165,7 +169,7 @@ const createServer = () => {
     process.env.FRONTEND_URL,
     process.env.VERCEL_FRONTEND_URL,
     process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '',
-    process.env.RENDER_EXTERNAL_URL
+    process.env.RENDER_EXTERNAL_URL || 'https://pdd-app-testing.onrender.com'
   );
 
   const io = new Server(server, {

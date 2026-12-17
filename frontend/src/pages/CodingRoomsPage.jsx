@@ -19,6 +19,7 @@ import DashboardLayout from '../layouts/DashboardLayout';
 import LoadingSpinner from '../components/LoadingSpinner';
 import Modal from '../components/Modal';
 import api from '../services/api';
+import { useSocket } from '../context/SocketContext';
 import { LANGUAGES, LANGUAGE_LIST } from '../services/languages';
 
 const CodingRoomsPage = () => {
@@ -44,6 +45,7 @@ const CodingRoomsPage = () => {
   const [deletingId, setDeletingId] = useState(null);
 
   const navigate = useNavigate();
+  const { socket } = useSocket();
 
   const fetchRooms = useCallback(async () => {
     try {
@@ -72,6 +74,35 @@ const CodingRoomsPage = () => {
       .then((res) => setProjects(res.data.projects || []))
       .catch(() => {});
   }, []);
+
+  useEffect(() => {
+    if (!socket) return undefined;
+    const onRoomCreated = ({ room }) => {
+      if (!room) return;
+      setRooms((prev) =>
+        prev.some((r) => r.roomId === room.roomId || r._id === room._id) ? prev : [room, ...prev]
+      );
+    };
+    const onRoomUpdated = ({ room }) => {
+      if (!room) return;
+      setRooms((prev) =>
+        prev.map((r) => (r.roomId === room.roomId || r._id === room._id ? { ...r, ...room } : r))
+      );
+    };
+    const onRoomDeleted = ({ roomId }) => {
+      if (!roomId) return;
+      setRooms((prev) => prev.filter((r) => r.roomId !== roomId));
+    };
+
+    socket.on('room:created', onRoomCreated);
+    socket.on('room:updated', onRoomUpdated);
+    socket.on('room:deleted', onRoomDeleted);
+    return () => {
+      socket.off('room:created', onRoomCreated);
+      socket.off('room:updated', onRoomUpdated);
+      socket.off('room:deleted', onRoomDeleted);
+    };
+  }, [socket]);
 
   const handleCreateRoom = async (e) => {
     e.preventDefault();

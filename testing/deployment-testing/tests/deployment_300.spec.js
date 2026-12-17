@@ -111,15 +111,23 @@ describe('CodeConnect 300-Case Build, Environment, Database & Deployment Readine
         const assets = fs.readdirSync(path.join(REPO_ROOT, 'frontend', 'dist', 'assets'));
         expect(assets.some((f) => f.endsWith('.js'))).to.equal(true);
         expect(assets.some((f) => f.endsWith('.css'))).to.equal(true);
-      } else if (tc.screenOrApi === 'CodeConnect.apk') {
-        const stat = fs.statSync(path.join(REPO_ROOT, 'CodeConnect.apk'));
+      } else if (tc.screenOrApi === 'CodeConnect.apk' || tc.screenOrApi.includes('app-debug.apk')) {
+        const apkPath = fs.existsSync(
+          path.join(REPO_ROOT, 'android', 'app', 'build', 'outputs', 'apk', 'debug', 'app-debug.apk')
+        )
+          ? path.join(REPO_ROOT, 'android', 'app', 'build', 'outputs', 'apk', 'debug', 'app-debug.apk')
+          : path.join(REPO_ROOT, 'CodeConnect.apk');
+        const stat = fs.statSync(apkPath);
         expect(stat.size).to.be.greaterThan(4000000);
-      } else if (tc.screenOrApi.includes('capacitor.config.json')) {
-        const cfg = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'frontend', 'capacitor.config.json'), 'utf8'));
-        expect(cfg.appId).to.equal('com.codeconnect.app');
+      } else if (tc.screenOrApi.includes('mobile/package.json')) {
+        const cfg = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'mobile', 'package.json'), 'utf8'));
+        expect(cfg.dependencies['react-native']).to.be.a('string');
       } else if (tc.screenOrApi.includes('AndroidManifest.xml')) {
-        const xml = fs.readFileSync(path.join(REPO_ROOT, 'frontend', 'android', 'app', 'src', 'main', 'AndroidManifest.xml'), 'utf8');
+        const xml = fs.readFileSync(path.join(REPO_ROOT, 'android', 'app', 'src', 'main', 'AndroidManifest.xml'), 'utf8');
         expect(xml).to.include('android.permission.INTERNET');
+      } else if (tc.screenOrApi.includes('MainActivity.kt')) {
+        const kt = fs.readFileSync(path.join(REPO_ROOT, 'android', 'app', 'src', 'main', 'java', 'com', 'codeconnect', 'app', 'MainActivity.kt'), 'utf8');
+        expect(kt).to.include('ReactActivity');
       } else if (tc.screenOrApi === 'backend/server.js') {
         expect(createApp).to.be.a('function');
       } else {

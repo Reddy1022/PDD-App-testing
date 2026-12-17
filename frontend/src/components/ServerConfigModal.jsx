@@ -4,14 +4,12 @@ import toast from 'react-hot-toast';
 import Modal from './Modal';
 import {
   getCustomServerUrl,
-  getDefaultMobileServerUrl,
-  isNativeApp,
   setCustomServerUrl,
 } from '../services/serverConfig';
 
 const ServerConfigModal = ({ isOpen, onClose }) => {
-  const defaultMobile = getDefaultMobileServerUrl();
-  const [url, setUrl] = useState(() => getCustomServerUrl() || (isNativeApp() ? defaultMobile : ''));
+  const defaultMobile = 'https://pdd-app-testing.onrender.com';
+  const [url, setUrl] = useState(() => getCustomServerUrl() || '');
   const [testing, setTesting] = useState(false);
   const [status, setStatus] = useState(null); // null | { ok: boolean, message: string }
 

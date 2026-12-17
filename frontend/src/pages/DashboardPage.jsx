@@ -19,10 +19,12 @@ import LoadingSpinner from '../components/LoadingSpinner';
 import Modal from '../components/Modal';
 import api from '../services/api';
 import { useAuth } from '../context/AuthContext';
+import { useSocket } from '../context/SocketContext';
 import { LANGUAGES, LANGUAGE_LIST } from '../services/languages';
 
 const DashboardPage = () => {
   const { user } = useAuth();
+  const { socket } = useSocket();
   const navigate = useNavigate();
 
   const [loading, setLoading] = useState(true);
@@ -71,6 +73,25 @@ const DashboardPage = () => {
   useEffect(() => {
     fetchDashboard();
   }, [fetchDashboard]);
+
+  useEffect(() => {
+    if (!socket) return undefined;
+    const refresh = () => fetchDashboard();
+    socket.on('room:created', refresh);
+    socket.on('room:updated', refresh);
+    socket.on('room:deleted', refresh);
+    socket.on('project:created', refresh);
+    socket.on('project:updated', refresh);
+    socket.on('project:deleted', refresh);
+    return () => {
+      socket.off('room:created', refresh);
+      socket.off('room:updated', refresh);
+      socket.off('room:deleted', refresh);
+      socket.off('project:created', refresh);
+      socket.off('project:updated', refresh);
+      socket.off('project:deleted', refresh);
+    };
+  }, [socket, fetchDashboard]);
 
   const handleQuickCreateRoom = async (e) => {
     e.preventDefault();

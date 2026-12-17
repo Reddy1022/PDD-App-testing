@@ -170,7 +170,7 @@ def main():
     meta = [
         ("Project Name", "CodeConnect — Real-Time Collaborative Coding Platform", "Report Generated", now_str),
         ("Frontend / Web Stack", "React 18 + Vite + Tailwind + Monaco + Socket.IO", "Backend / DB Stack", "Node.js + Express + Socket.IO + MongoDB"),
-        ("Android Mobile Package", "Hybrid Capacitor 6 APK (com.codeconnect.app)", "Master Test Catalog", f"{total_cases} Unique Cases (>=10/screen)"),
+        ("Android Mobile Package", "Native React Native Kotlin APK (com.codeconnect.app)", "Master Test Catalog", f"{total_cases} Unique Cases (>=10/screen)"),
     ]
     for r_i, row_vals in enumerate(meta, start=3):
         ws1.append(list(row_vals))
@@ -565,7 +565,7 @@ def main():
         ("Backend Status", "PASS" if api_fail == 0 else "FAIL", f"Supertest API {api_pass}/{api_pass+api_fail} endpoints pass", "Express + Socket.IO + Judge0 proxy verified"),
         ("Database Status", "PASS" if api_fail == 0 else "FAIL", "MongoDB Mongoose CRUD, indexing & persistence verified", "Projects, rooms, messages, notifications persisted"),
         ("Web Testing Status", "PASS" if web_fail == 0 else "FAIL", f"{web_pass} PASS / {web_fail} FAIL out of {len(web_cases)} Selenium cases", "Mochawesome HTML + failure screenshot hooks active"),
-        ("Mobile Testing Status", "BLOCKED" if blocked_mob > 0 else ("PASS" if mob_fail == 0 else "FAIL"), f"PASS={mob_pass}, FAIL={mob_fail}, BLOCKED={blocked_mob}", "Appium Capacitor Hybrid Android suite status"),
+        ("Mobile Testing Status", "BLOCKED" if blocked_mob > 0 else ("PASS" if mob_fail == 0 else "FAIL"), f"PASS={mob_pass}, FAIL={mob_fail}, BLOCKED={blocked_mob}", "Appium Native React Native Android suite status"),
         ("Security Status", "PASS" if sec_fail == 0 else "FAIL", f"{sec_pass}/{sec_pass+sec_fail} Security controls verified", "JWT, bcrypt, IDOR, NoSQLi, private rooms & CORS enforced"),
         ("Performance Status", "PASS" if perf_res.get("meetsOverallTarget") else ("NOT RUN" if not perf_res else "CONDITIONAL"), f"100 VUs x 60s -> {perf_res.get('rps',0)} RPS, Avg {perf_res.get('avgMs',0)} ms, {perf_res.get('errorPercentage',0)}% errors", f"Overall Avg {perf_res.get('avgMs',0)} ms vs 250-300 ms target"),
         ("Critical Defects", "0 Open Code Defects" if all_critical_pass else "Action Required", f"Web={web_fail}, Mob={mob_fail}, API={api_fail}, Sec={sec_fail}, Unit={unit_fail}", "No silent failures hidden"),
