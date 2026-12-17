@@ -28,7 +28,7 @@
       "updated": 0,
       "didUpdate": false
     },
-    "startTime": 1797480186746,
+    "startTime": 1797481335515,
     "success": true,
     "testResults": [
       {
@@ -40,7 +40,7 @@
             "fullName": "CodeConnect Backend Core Logic Unit Tests signs and verifies JWT payload matching Mongo ObjectId",
             "status": "passed",
             "title": "signs and verifies JWT payload matching Mongo ObjectId",
-            "duration": 8.301699999999983,
+            "duration": 7.290899999999965,
             "failureMessages": [],
             "meta": {}
           },
@@ -51,7 +51,7 @@
             "fullName": "CodeConnect Backend Core Logic Unit Tests rejects tampered JWT signatures",
             "status": "passed",
             "title": "rejects tampered JWT signatures",
-            "duration": 2.457499999999527,
+            "duration": 2.251800000000003,
             "failureMessages": [],
             "meta": {}
           },
@@ -62,7 +62,7 @@
             "fullName": "CodeConnect Backend Core Logic Unit Tests exposes all 7 backend supported languages and Judge0 IDs",
             "status": "passed",
             "title": "exposes all 7 backend supported languages and Judge0 IDs",
-            "duration": 1.474899999999252,
+            "duration": 1.2159999999985303,
             "failureMessages": [],
             "meta": {}
           },
@@ -73,7 +73,7 @@
             "fullName": "CodeConnect Backend Core Logic Unit Tests generates CC-XXXXXX unique room codes",
             "status": "passed",
             "title": "generates CC-XXXXXX unique room codes",
-            "duration": 0.5684000000001106,
+            "duration": 0.45969999999942956,
             "failureMessages": [],
             "meta": {}
           },
@@ -84,7 +84,7 @@
             "fullName": "CodeConnect Backend Core Logic Unit Tests falls back to 8-char hex room code after 10 collisions",
             "status": "passed",
             "title": "falls back to 8-char hex room code after 10 collisions",
-            "duration": 0.4632000000001426,
+            "duration": 0.40749999999934516,
             "failureMessages": [],
             "meta": {}
           },
@@ -95,13 +95,13 @@
             "fullName": "CodeConnect Backend Core Logic Unit Tests enforces public grant and private denial rules in checkRoomAccess",
             "status": "passed",
             "title": "enforces public grant and private denial rules in checkRoomAccess",
-            "duration": 0.815799999999399,
+            "duration": 0.6322999999993044,
             "failureMessages": [],
             "meta": {}
           }
         ],
-        "startTime": 1797480193076,
-        "endTime": 1797480193090.816,
+        "startTime": 1797481344890,
+        "endTime": 1797481344902.6323,
         "status": "passed",
         "message": "",
         "name": "C:/Users/reddy/OneDrive/Documents/APP testing/CodeConnect/testing/unit-testing/tests/backend.logic.test.js"
@@ -115,7 +115,7 @@
             "fullName": "CodeConnect Frontend Unit Tests (React Testing Library) LoadingSpinner renders accessible label and optional fullScreen backdrop",
             "status": "passed",
             "title": "LoadingSpinner renders accessible label and optional fullScreen backdrop",
-            "duration": 34.788399999999456,
+            "duration": 52.33259999999973,
             "failureMessages": [],
             "meta": {}
           },
@@ -126,7 +126,7 @@
             "fullName": "CodeConnect Frontend Unit Tests (React Testing Library) Avatar computes user initials when no avatar image URL is set",
             "status": "passed",
             "title": "Avatar computes user initials when no avatar image URL is set",
-            "duration": 4.008899999999812,
+            "duration": 4.802900000000591,
             "failureMessages": [],
             "meta": {}
           },
@@ -137,7 +137,7 @@
             "fullName": "CodeConnect Frontend Unit Tests (React Testing Library) Avatar renders single-word initials and img element when avatar URL is provided",
             "status": "passed",
             "title": "Avatar renders single-word initials and img element when avatar URL is provided",
-            "duration": 8.50840000000062,
+            "duration": 11.650499999999738,
             "failureMessages": [],
             "meta": {}
           },
@@ -148,7 +148,7 @@
             "fullName": "CodeConnect Frontend Unit Tests (React Testing Library) Modal does not render when closed, renders title/children when open, and responds to Escape",
             "status": "passed",
             "title": "Modal does not render when closed, renders title/children when open, and responds to Escape",
-            "duration": 13.493100000000595,
+            "duration": 20.59270000000015,
             "failureMessages": [],
             "meta": {}
           },
@@ -159,7 +159,7 @@
             "fullName": "CodeConnect Frontend Unit Tests (React Testing Library) CodeExecutionPanel renders sandboxed iframe preview for HTML and CSS",
             "status": "passed",
             "title": "CodeExecutionPanel renders sandboxed iframe preview for HTML and CSS",
-            "duration": 24.621299999999792,
+            "duration": 40.30869999999959,
             "failureMessages": [],
             "meta": {}
           },
@@ -170,7 +170,7 @@
             "fullName": "CodeConnect Frontend Unit Tests (React Testing Library) CodeExecutionPanel shows Run Code button and STDIN field for executable languages",
             "status": "passed",
             "title": "CodeExecutionPanel shows Run Code button and STDIN field for executable languages",
-            "duration": 91.2580999999991,
+            "duration": 109.25799999999981,
             "failureMessages": [],
             "meta": {}
           },
@@ -181,7 +181,7 @@
             "fullName": "CodeConnect Frontend Unit Tests (React Testing Library) languages catalog provides all 7 languages with accurate executable flags",
             "status": "passed",
             "title": "languages catalog provides all 7 languages with accurate executable flags",
-            "duration": 0.783900000000358,
+            "duration": 1.235700000000179,
             "failureMessages": [],
             "meta": {}
           },
@@ -192,13 +192,13 @@
             "fullName": "CodeConnect Frontend Unit Tests (React Testing Library) serverConfig validates custom server URL persistence cleanly",
             "status": "passed",
             "title": "serverConfig validates custom server URL persistence cleanly",
-            "duration": 2.523400000000038,
+            "duration": 1.7359999999998763,
             "failureMessages": [],
             "meta": {}
           }
         ],
-        "startTime": 1797480191602,
-        "endTime": 1797480191782.5234,
+        "startTime": 1797481343170,
+        "endTime": 1797481343412.736,
         "status": "passed",
         "message": "",
         "name": "C:/Users/reddy/OneDrive/Documents/APP testing/CodeConnect/testing/unit-testing/tests/frontend.components.test.jsx"
@@ -212,10 +212,10 @@
       "screenOrApi": "ProtectedRoute.jsx",
       "title": "[API-001] Shows LoadingSpinner during auth bootstrap",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 5,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:21.834Z"
+      "executedAt": "2026-12-17T04:22:33.733Z"
     },
     {
       "testCaseId": "API-002",
@@ -223,10 +223,10 @@
       "screenOrApi": "ProtectedRoute.jsx",
       "title": "[API-002] Redirects unauthenticated visitors to /login",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:21.841Z"
+      "executedAt": "2026-12-17T04:22:33.736Z"
     },
     {
       "testCaseId": "API-003",
@@ -234,10 +234,10 @@
       "screenOrApi": "ProtectedRoute.jsx",
       "title": "[API-003] Renders child page when authenticated",
       "status": "PASS",
-      "durationMs": 41,
+      "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:21.883Z"
+      "executedAt": "2026-12-17T04:22:33.739Z"
     },
     {
       "testCaseId": "API-004",
@@ -245,10 +245,10 @@
       "screenOrApi": "LandingPage.jsx",
       "title": "[API-004] Renders CodeConnect brand title & CTAs when logged out",
       "status": "PASS",
-      "durationMs": 42,
+      "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:21.934Z"
+      "executedAt": "2026-12-17T04:22:33.743Z"
     },
     {
       "testCaseId": "API-005",
@@ -256,10 +256,10 @@
       "screenOrApi": "LandingPage.jsx",
       "title": "[API-005] Shows Open Dashboard CTA when user already signed in",
       "status": "PASS",
-      "durationMs": 11,
+      "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:21.946Z"
+      "executedAt": "2026-12-17T04:22:33.747Z"
     },
     {
       "testCaseId": "API-006",
@@ -270,7 +270,7 @@
       "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:21.950Z"
+      "executedAt": "2026-12-17T04:22:33.750Z"
     },
     {
       "testCaseId": "API-007",
@@ -278,10 +278,10 @@
       "screenOrApi": "LoginPage.jsx",
       "title": "[API-007] Prevents API call on empty credentials submit",
       "status": "PASS",
-      "durationMs": 5,
+      "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:21.955Z"
+      "executedAt": "2026-12-17T04:22:33.753Z"
     },
     {
       "testCaseId": "API-008",
@@ -289,10 +289,10 @@
       "screenOrApi": "LoginPage.jsx",
       "title": "[API-008] Invokes login helper and navigates to /dashboard",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:21.961Z"
+      "executedAt": "2026-12-17T04:22:33.756Z"
     },
     {
       "testCaseId": "API-009",
@@ -300,10 +300,10 @@
       "screenOrApi": "RegisterPage.jsx",
       "title": "[API-009] Rejects short password below 6 chars on client",
       "status": "PASS",
-      "durationMs": 75,
+      "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.053Z"
+      "executedAt": "2026-12-17T04:22:33.759Z"
     },
     {
       "testCaseId": "API-010",
@@ -311,10 +311,10 @@
       "screenOrApi": "RegisterPage.jsx",
       "title": "[API-010] Rejects mismatched Confirm Password",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.061Z"
+      "executedAt": "2026-12-17T04:22:33.763Z"
     },
     {
       "testCaseId": "API-011",
@@ -322,10 +322,10 @@
       "screenOrApi": "serverConfig.js",
       "title": "[API-011] Normalizes trailing slashes & appends /api cleanly",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.069Z"
+      "executedAt": "2026-12-17T04:22:33.766Z"
     },
     {
       "testCaseId": "API-012",
@@ -333,10 +333,10 @@
       "screenOrApi": "serverConfig.js",
       "title": "[API-012] Reads & clears custom server URL from localStorage",
       "status": "PASS",
-      "durationMs": 5,
+      "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.074Z"
+      "executedAt": "2026-12-17T04:22:33.768Z"
     },
     {
       "testCaseId": "API-013",
@@ -344,10 +344,10 @@
       "screenOrApi": "languages.js",
       "title": "[API-013] Exports all 7 frontend Monaco languages & extensions",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.081Z"
+      "executedAt": "2026-12-17T04:22:33.771Z"
     },
     {
       "testCaseId": "API-014",
@@ -355,10 +355,10 @@
       "screenOrApi": "Avatar.jsx",
       "title": "[API-014] Renders user initials fallback when avatar image empty",
       "status": "PASS",
-      "durationMs": 7,
+      "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.088Z"
+      "executedAt": "2026-12-17T04:22:33.774Z"
     },
     {
       "testCaseId": "API-015",
@@ -366,10 +366,10 @@
       "screenOrApi": "Avatar.jsx",
       "title": "[API-015] Renders online/offline status dot correctly",
       "status": "PASS",
-      "durationMs": 14,
+      "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.103Z"
+      "executedAt": "2026-12-17T04:22:33.776Z"
     },
     {
       "testCaseId": "API-016",
@@ -377,10 +377,10 @@
       "screenOrApi": "Modal.jsx",
       "title": "[API-016] Calls onClose when Escape or Close button clicked",
       "status": "PASS",
-      "durationMs": 80,
+      "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.184Z"
+      "executedAt": "2026-12-17T04:22:33.779Z"
     },
     {
       "testCaseId": "API-017",
@@ -388,10 +388,10 @@
       "screenOrApi": "Modal.jsx",
       "title": "[API-017] Returns null cleanly when isOpen=false",
       "status": "PASS",
-      "durationMs": 7,
+      "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.192Z"
+      "executedAt": "2026-12-17T04:22:33.782Z"
     },
     {
       "testCaseId": "API-018",
@@ -399,10 +399,10 @@
       "screenOrApi": "NotificationBell.jsx",
       "title": "[API-018] Displays unread badge when unreadCount > 0",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.201Z"
+      "executedAt": "2026-12-17T04:22:33.785Z"
     },
     {
       "testCaseId": "API-019",
@@ -410,10 +410,10 @@
       "screenOrApi": "NotificationBell.jsx",
       "title": "[API-019] Hides unread badge when unreadCount=0",
       "status": "PASS",
-      "durationMs": 5,
+      "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.208Z"
+      "executedAt": "2026-12-17T04:22:33.788Z"
     },
     {
       "testCaseId": "API-020",
@@ -421,10 +421,10 @@
       "screenOrApi": "ForgotPasswordPage.jsx",
       "title": "[API-020] Advances from email step to reset token step",
       "status": "PASS",
-      "durationMs": 4,
+      "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.212Z"
+      "executedAt": "2026-12-17T04:22:33.790Z"
     },
     {
       "testCaseId": "API-021",
@@ -432,10 +432,10 @@
       "screenOrApi": "services/languages & api",
       "title": "[API-021] Client helper check #1: python starter & token header attachment",
       "status": "PASS",
-      "durationMs": 5,
+      "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.217Z"
+      "executedAt": "2026-12-17T04:22:33.793Z"
     },
     {
       "testCaseId": "API-022",
@@ -443,10 +443,10 @@
       "screenOrApi": "services/languages & api",
       "title": "[API-022] Client helper check #2: java starter & token header attachment",
       "status": "PASS",
-      "durationMs": 3,
+      "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.221Z"
+      "executedAt": "2026-12-17T04:22:33.796Z"
     },
     {
       "testCaseId": "API-023",
@@ -454,10 +454,10 @@
       "screenOrApi": "services/languages & api",
       "title": "[API-023] Client helper check #3: c starter & token header attachment",
       "status": "PASS",
-      "durationMs": 5,
+      "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.227Z"
+      "executedAt": "2026-12-17T04:22:33.799Z"
     },
     {
       "testCaseId": "API-024",
@@ -468,7 +468,7 @@
       "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.230Z"
+      "executedAt": "2026-12-17T04:22:33.802Z"
     },
     {
       "testCaseId": "API-025",
@@ -476,10 +476,10 @@
       "screenOrApi": "services/languages & api",
       "title": "[API-025] Client helper check #5: html starter & token header attachment",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.237Z"
+      "executedAt": "2026-12-17T04:22:33.806Z"
     },
     {
       "testCaseId": "API-026",
@@ -487,10 +487,10 @@
       "screenOrApi": "services/languages & api",
       "title": "[API-026] Client helper check #6: css starter & token header attachment",
       "status": "PASS",
-      "durationMs": 29,
+      "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.266Z"
+      "executedAt": "2026-12-17T04:22:33.809Z"
     },
     {
       "testCaseId": "API-027",
@@ -498,10 +498,10 @@
       "screenOrApi": "services/languages & api",
       "title": "[API-027] Client helper check #7: javascript starter & token header attachment",
       "status": "PASS",
-      "durationMs": 13,
+      "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.291Z"
+      "executedAt": "2026-12-17T04:22:33.812Z"
     },
     {
       "testCaseId": "API-028",
@@ -509,10 +509,10 @@
       "screenOrApi": "services/languages & api",
       "title": "[API-028] Client helper check #8: python starter & token header attachment",
       "status": "PASS",
-      "durationMs": 68,
+      "durationMs": 4,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.363Z"
+      "executedAt": "2026-12-17T04:22:33.816Z"
     },
     {
       "testCaseId": "API-029",
@@ -520,10 +520,10 @@
       "screenOrApi": "services/languages & api",
       "title": "[API-029] Client helper check #9: java starter & token header attachment",
       "status": "PASS",
-      "durationMs": 7,
+      "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.371Z"
+      "executedAt": "2026-12-17T04:22:33.819Z"
     },
     {
       "testCaseId": "API-030",
@@ -531,10 +531,10 @@
       "screenOrApi": "services/languages & api",
       "title": "[API-030] Client helper check #10: c starter & token header attachment",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.380Z"
+      "executedAt": "2026-12-17T04:22:33.822Z"
     },
     {
       "testCaseId": "API-031",
@@ -542,10 +542,10 @@
       "screenOrApi": "services/languages & api",
       "title": "[API-031] Client helper check #11: cpp starter & token header attachment",
       "status": "PASS",
-      "durationMs": 19,
+      "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.401Z"
+      "executedAt": "2026-12-17T04:22:33.824Z"
     },
     {
       "testCaseId": "API-032",
@@ -553,10 +553,10 @@
       "screenOrApi": "services/languages & api",
       "title": "[API-032] Client helper check #12: html starter & token header attachment",
       "status": "PASS",
-      "durationMs": 35,
+      "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.461Z"
+      "executedAt": "2026-12-17T04:22:33.826Z"
     },
     {
       "testCaseId": "API-033",
@@ -564,10 +564,10 @@
       "screenOrApi": "services/languages & api",
       "title": "[API-033] Client helper check #13: css starter & token header attachment",
       "status": "PASS",
-      "durationMs": 25,
+      "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.487Z"
+      "executedAt": "2026-12-17T04:22:33.830Z"
     },
     {
       "testCaseId": "API-034",
@@ -575,10 +575,10 @@
       "screenOrApi": "services/languages & api",
       "title": "[API-034] Client helper check #14: javascript starter & token header attachment",
       "status": "PASS",
-      "durationMs": 50,
+      "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.539Z"
+      "executedAt": "2026-12-17T04:22:33.832Z"
     },
     {
       "testCaseId": "API-035",
@@ -586,10 +586,10 @@
       "screenOrApi": "services/languages & api",
       "title": "[API-035] Client helper check #15: python starter & token header attachment",
       "status": "PASS",
-      "durationMs": 7,
+      "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.564Z"
+      "executedAt": "2026-12-17T04:22:33.835Z"
     },
     {
       "testCaseId": "API-036",
@@ -597,10 +597,10 @@
       "screenOrApi": "services/languages & api",
       "title": "[API-036] Client helper check #16: java starter & token header attachment",
       "status": "PASS",
-      "durationMs": 4,
+      "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.568Z"
+      "executedAt": "2026-12-17T04:22:33.837Z"
     },
     {
       "testCaseId": "API-037",
@@ -608,10 +608,10 @@
       "screenOrApi": "services/languages & api",
       "title": "[API-037] Client helper check #17: c starter & token header attachment",
       "status": "PASS",
-      "durationMs": 5,
+      "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.574Z"
+      "executedAt": "2026-12-17T04:22:33.840Z"
     },
     {
       "testCaseId": "API-038",
@@ -619,10 +619,10 @@
       "screenOrApi": "services/languages & api",
       "title": "[API-038] Client helper check #18: cpp starter & token header attachment",
       "status": "PASS",
-      "durationMs": 3,
+      "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.577Z"
+      "executedAt": "2026-12-17T04:22:33.842Z"
     },
     {
       "testCaseId": "API-039",
@@ -633,7 +633,7 @@
       "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.581Z"
+      "executedAt": "2026-12-17T04:22:33.845Z"
     },
     {
       "testCaseId": "API-040",
@@ -641,10 +641,10 @@
       "screenOrApi": "services/languages & api",
       "title": "[API-040] Client helper check #20: css starter & token header attachment",
       "status": "PASS",
-      "durationMs": 4,
+      "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.585Z"
+      "executedAt": "2026-12-17T04:22:33.848Z"
     },
     {
       "testCaseId": "API-041",
@@ -652,10 +652,10 @@
       "screenOrApi": "utils/token.js",
       "title": "[API-041] Sign JWT encodes exact Mongo ObjectId claim",
       "status": "PASS",
-      "durationMs": 3,
+      "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.588Z"
+      "executedAt": "2026-12-17T04:22:33.850Z"
     },
     {
       "testCaseId": "API-042",
@@ -663,10 +663,10 @@
       "screenOrApi": "utils/token.js",
       "title": "[API-042] Verify JWT rejects altered signature segment",
       "status": "PASS",
-      "durationMs": 2,
+      "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.590Z"
+      "executedAt": "2026-12-17T04:22:33.851Z"
     },
     {
       "testCaseId": "API-043",
@@ -674,10 +674,10 @@
       "screenOrApi": "utils/token.js",
       "title": "[API-043] Verify JWT rejects expired token claim",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.591Z"
+      "executedAt": "2026-12-17T04:22:33.851Z"
     },
     {
       "testCaseId": "API-044",
@@ -688,7 +688,7 @@
       "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.591Z"
+      "executedAt": "2026-12-17T04:22:33.851Z"
     },
     {
       "testCaseId": "API-045",
@@ -696,10 +696,10 @@
       "screenOrApi": "utils/roomId.js",
       "title": "[API-045] Generates uppercase CC-XXXXXX room identifier",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.601Z"
+      "executedAt": "2026-12-17T04:22:33.854Z"
     },
     {
       "testCaseId": "API-046",
@@ -707,10 +707,10 @@
       "screenOrApi": "utils/roomId.js",
       "title": "[API-046] Falls back to 8-char hex CC-XXXXXXXX after 10 collisions",
       "status": "PASS",
-      "durationMs": 22,
+      "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.623Z"
+      "executedAt": "2026-12-17T04:22:33.856Z"
     },
     {
       "testCaseId": "API-047",
@@ -718,10 +718,10 @@
       "screenOrApi": "config/languages.js",
       "title": "[API-047] Judge0 ID mapping matches Python=71 Java=62 C=50 C++=54 JS=63",
       "status": "PASS",
-      "durationMs": 11,
+      "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.634Z"
+      "executedAt": "2026-12-17T04:22:33.857Z"
     },
     {
       "testCaseId": "API-048",
@@ -732,7 +732,7 @@
       "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.635Z"
+      "executedAt": "2026-12-17T04:22:33.857Z"
     },
     {
       "testCaseId": "API-049",
@@ -740,10 +740,10 @@
       "screenOrApi": "utils/roomAccess.js",
       "title": "[API-049] Grants access to public room for any user",
       "status": "PASS",
-      "durationMs": 54,
+      "durationMs": 5,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.689Z"
+      "executedAt": "2026-12-17T04:22:33.862Z"
     },
     {
       "testCaseId": "API-050",
@@ -751,10 +751,10 @@
       "screenOrApi": "utils/roomAccess.js",
       "title": "[API-050] Denies outsider access to private room",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 4,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.696Z"
+      "executedAt": "2026-12-17T04:22:33.866Z"
     },
     {
       "testCaseId": "API-051",
@@ -762,10 +762,10 @@
       "screenOrApi": "utils/roomAccess.js",
       "title": "[API-051] Grants private room access to room creator",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.703Z"
+      "executedAt": "2026-12-17T04:22:33.869Z"
     },
     {
       "testCaseId": "API-052",
@@ -773,10 +773,10 @@
       "screenOrApi": "utils/roomAccess.js",
       "title": "[API-052] Grants private room access to invited user ObjectId",
       "status": "PASS",
-      "durationMs": 5,
+      "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.709Z"
+      "executedAt": "2026-12-17T04:22:33.872Z"
     },
     {
       "testCaseId": "API-053",
@@ -784,10 +784,10 @@
       "screenOrApi": "utils/roomAccess.js",
       "title": "[API-053] Grants private room access to active RoomMember record",
       "status": "PASS",
-      "durationMs": 4,
+      "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.713Z"
+      "executedAt": "2026-12-17T04:22:33.875Z"
     },
     {
       "testCaseId": "API-054",
@@ -795,10 +795,10 @@
       "screenOrApi": "models/User.js",
       "title": "[API-054] Pre-save hook hashes plaintext password with bcrypt",
       "status": "PASS",
-      "durationMs": 144,
+      "durationMs": 31,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:22.857Z"
+      "executedAt": "2026-12-17T04:22:33.906Z"
     },
     {
       "testCaseId": "API-055",
@@ -806,10 +806,10 @@
       "screenOrApi": "models/User.js",
       "title": "[API-055] Rejects missing required name/email/password on User model",
       "status": "PASS",
-      "durationMs": 154,
+      "durationMs": 31,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.013Z"
+      "executedAt": "2026-12-17T04:22:33.937Z"
     },
     {
       "testCaseId": "API-056",
@@ -817,10 +817,10 @@
       "screenOrApi": "models/Project.js",
       "title": "[API-056] Validates required title, owner, and language enum on Project model",
       "status": "PASS",
-      "durationMs": 27,
+      "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.040Z"
+      "executedAt": "2026-12-17T04:22:33.939Z"
     },
     {
       "testCaseId": "API-057",
@@ -828,10 +828,10 @@
       "screenOrApi": "models/CodingRoom.js",
       "title": "[API-057] Enforces uppercase roomId & visibility public|private enum",
       "status": "PASS",
-      "durationMs": 61,
+      "durationMs": 2,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.101Z"
+      "executedAt": "2026-12-17T04:22:33.941Z"
     },
     {
       "testCaseId": "API-058",
@@ -839,10 +839,10 @@
       "screenOrApi": "models/Message.js",
       "title": "[API-058] Enforces non-empty trimmed message content within limit",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.114Z"
+      "executedAt": "2026-12-17T04:22:33.942Z"
     },
     {
       "testCaseId": "API-059",
@@ -850,10 +850,10 @@
       "screenOrApi": "models/Notification.js",
       "title": "[API-059] Defaults read flag to false on Notification creation",
       "status": "PASS",
-      "durationMs": 2,
+      "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.116Z"
+      "executedAt": "2026-12-17T04:22:33.943Z"
     },
     {
       "testCaseId": "API-060",
@@ -864,7 +864,7 @@
       "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.116Z"
+      "executedAt": "2026-12-17T04:22:33.943Z"
     },
     {
       "testCaseId": "API-061",
@@ -872,10 +872,10 @@
       "screenOrApi": "backend/utils & models",
       "title": "[API-061] Schema & helper edge case #1",
       "status": "PASS",
-      "durationMs": 0,
+      "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.116Z"
+      "executedAt": "2026-12-17T04:22:33.944Z"
     },
     {
       "testCaseId": "API-062",
@@ -883,10 +883,10 @@
       "screenOrApi": "backend/utils & models",
       "title": "[API-062] Schema & helper edge case #2",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.118Z"
+      "executedAt": "2026-12-17T04:22:33.944Z"
     },
     {
       "testCaseId": "API-063",
@@ -897,7 +897,7 @@
       "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.120Z"
+      "executedAt": "2026-12-17T04:22:33.944Z"
     },
     {
       "testCaseId": "API-064",
@@ -908,7 +908,7 @@
       "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.120Z"
+      "executedAt": "2026-12-17T04:22:33.944Z"
     },
     {
       "testCaseId": "API-065",
@@ -916,10 +916,10 @@
       "screenOrApi": "backend/utils & models",
       "title": "[API-065] Schema & helper edge case #5",
       "status": "PASS",
-      "durationMs": 0,
+      "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.122Z"
+      "executedAt": "2026-12-17T04:22:33.945Z"
     },
     {
       "testCaseId": "API-066",
@@ -930,7 +930,7 @@
       "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.122Z"
+      "executedAt": "2026-12-17T04:22:33.945Z"
     },
     {
       "testCaseId": "API-067",
@@ -941,7 +941,7 @@
       "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.128Z"
+      "executedAt": "2026-12-17T04:22:33.945Z"
     },
     {
       "testCaseId": "API-068",
@@ -952,7 +952,7 @@
       "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.129Z"
+      "executedAt": "2026-12-17T04:22:33.945Z"
     },
     {
       "testCaseId": "API-069",
@@ -963,7 +963,7 @@
       "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.129Z"
+      "executedAt": "2026-12-17T04:22:33.945Z"
     },
     {
       "testCaseId": "API-070",
@@ -971,10 +971,10 @@
       "screenOrApi": "backend/utils & models",
       "title": "[API-070] Schema & helper edge case #10",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.130Z"
+      "executedAt": "2026-12-17T04:22:33.946Z"
     },
     {
       "testCaseId": "API-071",
@@ -982,10 +982,10 @@
       "screenOrApi": "backend/utils & models",
       "title": "[API-071] Schema & helper edge case #11",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.131Z"
+      "executedAt": "2026-12-17T04:22:33.946Z"
     },
     {
       "testCaseId": "API-072",
@@ -996,7 +996,7 @@
       "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.131Z"
+      "executedAt": "2026-12-17T04:22:33.946Z"
     },
     {
       "testCaseId": "API-073",
@@ -1007,7 +1007,7 @@
       "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.171Z"
+      "executedAt": "2026-12-17T04:22:33.947Z"
     },
     {
       "testCaseId": "API-074",
@@ -1018,7 +1018,7 @@
       "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.171Z"
+      "executedAt": "2026-12-17T04:22:33.947Z"
     },
     {
       "testCaseId": "API-075",
@@ -1029,7 +1029,7 @@
       "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.171Z"
+      "executedAt": "2026-12-17T04:22:33.947Z"
     },
     {
       "testCaseId": "API-076",
@@ -1037,10 +1037,10 @@
       "screenOrApi": "backend/utils & models",
       "title": "[API-076] Schema & helper edge case #16",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.172Z"
+      "executedAt": "2026-12-17T04:22:33.948Z"
     },
     {
       "testCaseId": "API-077",
@@ -1051,7 +1051,7 @@
       "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.182Z"
+      "executedAt": "2026-12-17T04:22:33.948Z"
     },
     {
       "testCaseId": "API-078",
@@ -1062,7 +1062,7 @@
       "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.182Z"
+      "executedAt": "2026-12-17T04:22:33.948Z"
     },
     {
       "testCaseId": "API-079",
@@ -1073,7 +1073,7 @@
       "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.183Z"
+      "executedAt": "2026-12-17T04:22:33.949Z"
     },
     {
       "testCaseId": "API-080",
@@ -1084,7 +1084,7 @@
       "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.183Z"
+      "executedAt": "2026-12-17T04:22:33.949Z"
     },
     {
       "testCaseId": "API-081",
@@ -1095,7 +1095,7 @@
       "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.183Z"
+      "executedAt": "2026-12-17T04:22:33.949Z"
     },
     {
       "testCaseId": "API-082",
@@ -1103,10 +1103,10 @@
       "screenOrApi": "backend/utils & models",
       "title": "[API-082] Schema & helper edge case #22",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.184Z"
+      "executedAt": "2026-12-17T04:22:33.950Z"
     },
     {
       "testCaseId": "API-083",
@@ -1117,7 +1117,7 @@
       "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.184Z"
+      "executedAt": "2026-12-17T04:22:33.950Z"
     },
     {
       "testCaseId": "API-084",
@@ -1128,7 +1128,7 @@
       "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.191Z"
+      "executedAt": "2026-12-17T04:22:33.950Z"
     },
     {
       "testCaseId": "API-085",
@@ -1139,7 +1139,7 @@
       "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.191Z"
+      "executedAt": "2026-12-17T04:22:33.950Z"
     },
     {
       "testCaseId": "API-086",
@@ -1150,7 +1150,7 @@
       "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.191Z"
+      "executedAt": "2026-12-17T04:22:33.950Z"
     },
     {
       "testCaseId": "API-087",
@@ -1161,7 +1161,7 @@
       "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.192Z"
+      "executedAt": "2026-12-17T04:22:33.951Z"
     },
     {
       "testCaseId": "API-088",
@@ -1169,10 +1169,10 @@
       "screenOrApi": "backend/utils & models",
       "title": "[API-088] Schema & helper edge case #28",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.206Z"
+      "executedAt": "2026-12-17T04:22:33.951Z"
     },
     {
       "testCaseId": "API-089",
@@ -1183,7 +1183,7 @@
       "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.206Z"
+      "executedAt": "2026-12-17T04:22:33.951Z"
     },
     {
       "testCaseId": "API-090",
@@ -1191,10 +1191,10 @@
       "screenOrApi": "backend/utils & models",
       "title": "[API-090] Schema & helper edge case #30",
       "status": "PASS",
-      "durationMs": 1,
+      "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.207Z"
+      "executedAt": "2026-12-17T04:22:33.951Z"
     },
     {
       "testCaseId": "API-091",
@@ -1205,7 +1205,7 @@
       "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.222Z"
+      "executedAt": "2026-12-17T04:22:33.951Z"
     },
     {
       "testCaseId": "API-092",
@@ -1213,10 +1213,10 @@
       "screenOrApi": "backend/utils & models",
       "title": "[API-092] Schema & helper edge case #32",
       "status": "PASS",
-      "durationMs": 0,
+      "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.223Z"
+      "executedAt": "2026-12-17T04:22:33.952Z"
     },
     {
       "testCaseId": "API-093",
@@ -1227,7 +1227,7 @@
       "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.223Z"
+      "executedAt": "2026-12-17T04:22:33.952Z"
     },
     {
       "testCaseId": "API-094",
@@ -1238,7 +1238,7 @@
       "durationMs": 0,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.224Z"
+      "executedAt": "2026-12-17T04:22:33.952Z"
     },
     {
       "testCaseId": "API-095",
@@ -1246,10 +1246,10 @@
       "screenOrApi": "backend/utils & models",
       "title": "[API-095] Schema & helper edge case #35",
       "status": "PASS",
-      "durationMs": 0,
+      "durationMs": 1,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.224Z"
+      "executedAt": "2026-12-17T04:22:33.953Z"
     },
     {
       "testCaseId": "API-096",
@@ -1257,10 +1257,10 @@
       "screenOrApi": "GET /api/health",
       "title": "[API-096] GET /api/health — Health check status 200 when DB connected",
       "status": "PASS",
-      "durationMs": 26,
+      "durationMs": 13,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.251Z"
+      "executedAt": "2026-12-17T04:22:33.966Z"
     },
     {
       "testCaseId": "API-097",
@@ -1268,10 +1268,10 @@
       "screenOrApi": "GET /api/languages",
       "title": "[API-097] GET /api/languages — Returns 7 supported languages catalog",
       "status": "PASS",
-      "durationMs": 103,
+      "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.355Z"
+      "executedAt": "2026-12-17T04:22:33.973Z"
     },
     {
       "testCaseId": "API-098",
@@ -1279,10 +1279,10 @@
       "screenOrApi": "POST /api/auth/register",
       "title": "[API-098] POST /api/auth/register — Creates user returning 201 + JWT token",
       "status": "PASS",
-      "durationMs": 144,
+      "durationMs": 45,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.500Z"
+      "executedAt": "2026-12-17T04:22:34.018Z"
     },
     {
       "testCaseId": "API-099",
@@ -1290,10 +1290,10 @@
       "screenOrApi": "POST /api/auth/register",
       "title": "[API-099] POST /api/auth/register — Rejects duplicate email with HTTP 409",
       "status": "PASS",
-      "durationMs": 19,
+      "durationMs": 8,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.520Z"
+      "executedAt": "2026-12-17T04:22:34.026Z"
     },
     {
       "testCaseId": "API-100",
@@ -1301,10 +1301,10 @@
       "screenOrApi": "POST /api/auth/register",
       "title": "[API-100] POST /api/auth/register — Rejects duplicate username with HTTP 409",
       "status": "PASS",
-      "durationMs": 70,
+      "durationMs": 10,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.609Z"
+      "executedAt": "2026-12-17T04:22:34.036Z"
     },
     {
       "testCaseId": "API-101",
@@ -1312,10 +1312,10 @@
       "screenOrApi": "POST /api/auth/register",
       "title": "[API-101] POST /api/auth/register — Rejects short password < 6 chars with 400",
       "status": "PASS",
-      "durationMs": 51,
+      "durationMs": 5,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.676Z"
+      "executedAt": "2026-12-17T04:22:34.042Z"
     },
     {
       "testCaseId": "API-102",
@@ -1323,10 +1323,10 @@
       "screenOrApi": "POST /api/auth/login",
       "title": "[API-102] POST /api/auth/login — Authenticates valid email returning 200 + JWT",
       "status": "PASS",
-      "durationMs": 181,
+      "durationMs": 48,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.862Z"
+      "executedAt": "2026-12-17T04:22:34.090Z"
     },
     {
       "testCaseId": "API-103",
@@ -1334,10 +1334,10 @@
       "screenOrApi": "POST /api/auth/login",
       "title": "[API-103] POST /api/auth/login — Authenticates valid @username handle returning 200",
       "status": "PASS",
-      "durationMs": 90,
+      "durationMs": 42,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:23.954Z"
+      "executedAt": "2026-12-17T04:22:34.133Z"
     },
     {
       "testCaseId": "API-104",
@@ -1345,10 +1345,10 @@
       "screenOrApi": "POST /api/auth/login",
       "title": "[API-104] POST /api/auth/login — Rejects wrong password with 401",
       "status": "PASS",
-      "durationMs": 61,
+      "durationMs": 34,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:24.017Z"
+      "executedAt": "2026-12-17T04:22:34.168Z"
     },
     {
       "testCaseId": "API-105",
@@ -1356,10 +1356,10 @@
       "screenOrApi": "POST /api/auth/login",
       "title": "[API-105] POST /api/auth/login — Rejects missing credentials with 400",
       "status": "PASS",
-      "durationMs": 11,
+      "durationMs": 4,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:24.029Z"
+      "executedAt": "2026-12-17T04:22:34.172Z"
     },
     {
       "testCaseId": "API-106",
@@ -1367,10 +1367,10 @@
       "screenOrApi": "GET /api/auth/me",
       "title": "[API-106] GET /api/auth/me — Returns current authenticated user profile",
       "status": "PASS",
-      "durationMs": 38,
+      "durationMs": 10,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:24.072Z"
+      "executedAt": "2026-12-17T04:22:34.183Z"
     },
     {
       "testCaseId": "API-107",
@@ -1378,10 +1378,10 @@
       "screenOrApi": "GET /api/auth/me",
       "title": "[API-107] GET /api/auth/me — Rejects missing Authorization Bearer header with 401",
       "status": "PASS",
-      "durationMs": 76,
+      "durationMs": 5,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:24.151Z"
+      "executedAt": "2026-12-17T04:22:34.189Z"
     },
     {
       "testCaseId": "API-108",
@@ -1389,10 +1389,10 @@
       "screenOrApi": "POST /api/auth/forgot-password",
       "title": "[API-108] POST /api/auth/forgot-password — Issues reset token for existing user cleanly",
       "status": "PASS",
-      "durationMs": 44,
+      "durationMs": 10,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:24.196Z"
+      "executedAt": "2026-12-17T04:22:34.200Z"
     },
     {
       "testCaseId": "API-109",
@@ -1400,10 +1400,10 @@
       "screenOrApi": "POST /api/auth/forgot-password",
       "title": "[API-109] POST /api/auth/forgot-password — Handles unknown email gracefully without leaking user",
       "status": "PASS",
-      "durationMs": 12,
+      "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:24.210Z"
+      "executedAt": "2026-12-17T04:22:34.207Z"
     },
     {
       "testCaseId": "API-110",
@@ -1411,10 +1411,10 @@
       "screenOrApi": "POST /api/auth/reset-password",
       "title": "[API-110] POST /api/auth/reset-password — Rejects invalid reset token with 400",
       "status": "PASS",
-      "durationMs": 81,
+      "durationMs": 5,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:24.292Z"
+      "executedAt": "2026-12-17T04:22:34.212Z"
     },
     {
       "testCaseId": "API-111",
@@ -1422,10 +1422,10 @@
       "screenOrApi": "POST /api/auth/reset-password",
       "title": "[API-111] POST /api/auth/reset-password — Resets password cleanly with valid token",
       "status": "PASS",
-      "durationMs": 135,
+      "durationMs": 41,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:24.435Z"
+      "executedAt": "2026-12-17T04:22:34.255Z"
     },
     {
       "testCaseId": "API-112",
@@ -1433,10 +1433,10 @@
       "screenOrApi": "GET /api/dashboard/stats",
       "title": "[API-112] GET /api/dashboard/stats — Returns user KPI totals, recent projects & activities",
       "status": "PASS",
-      "durationMs": 72,
+      "durationMs": 22,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:24.509Z"
+      "executedAt": "2026-12-17T04:22:34.277Z"
     },
     {
       "testCaseId": "API-113",
@@ -1444,10 +1444,10 @@
       "screenOrApi": "GET /api/projects",
       "title": "[API-113] GET /api/projects — Lists projects belonging to authenticated user",
       "status": "PASS",
-      "durationMs": 29,
+      "durationMs": 15,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:24.540Z"
+      "executedAt": "2026-12-17T04:22:34.292Z"
     },
     {
       "testCaseId": "API-114",
@@ -1455,10 +1455,10 @@
       "screenOrApi": "GET /api/projects",
       "title": "[API-114] GET /api/projects — Filters projects by search string & language param",
       "status": "PASS",
-      "durationMs": 42,
+      "durationMs": 11,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:24.583Z"
+      "executedAt": "2026-12-17T04:22:34.304Z"
     },
     {
       "testCaseId": "API-115",
@@ -1466,10 +1466,10 @@
       "screenOrApi": "POST /api/projects",
       "title": "[API-115] POST /api/projects — Creates new project persisting in MongoDB (201)",
       "status": "PASS",
-      "durationMs": 33,
+      "durationMs": 13,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:24.617Z"
+      "executedAt": "2026-12-17T04:22:34.318Z"
     },
     {
       "testCaseId": "API-116",
@@ -1477,10 +1477,10 @@
       "screenOrApi": "POST /api/projects",
       "title": "[API-116] POST /api/projects — Rejects empty project name with 400",
       "status": "PASS",
-      "durationMs": 49,
+      "durationMs": 9,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:24.666Z"
+      "executedAt": "2026-12-17T04:22:34.327Z"
     },
     {
       "testCaseId": "API-117",
@@ -1488,10 +1488,10 @@
       "screenOrApi": "GET /api/projects/:id",
       "title": "[API-117] GET /api/projects/:id — Returns single project owned by requester",
       "status": "PASS",
-      "durationMs": 296,
+      "durationMs": 19,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:24.964Z"
+      "executedAt": "2026-12-17T04:22:34.346Z"
     },
     {
       "testCaseId": "API-118",
@@ -1499,10 +1499,10 @@
       "screenOrApi": "GET /api/projects/:id",
       "title": "[API-118] GET /api/projects/:id — Denies outsider access to private project with 403/404",
       "status": "PASS",
-      "durationMs": 418,
+      "durationMs": 12,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:25.407Z"
+      "executedAt": "2026-12-17T04:22:34.359Z"
     },
     {
       "testCaseId": "API-119",
@@ -1510,10 +1510,10 @@
       "screenOrApi": "PUT /api/projects/:id",
       "title": "[API-119] PUT /api/projects/:id — Updates project code, name, language & modified timestamp",
       "status": "PASS",
-      "durationMs": 145,
+      "durationMs": 14,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:25.553Z"
+      "executedAt": "2026-12-17T04:22:34.373Z"
     },
     {
       "testCaseId": "API-120",
@@ -1521,10 +1521,10 @@
       "screenOrApi": "DELETE /api/projects/:id",
       "title": "[API-120] DELETE /api/projects/:id — Deletes owner project from MongoDB (200)",
       "status": "PASS",
-      "durationMs": 67,
+      "durationMs": 21,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:25.621Z"
+      "executedAt": "2026-12-17T04:22:34.395Z"
     },
     {
       "testCaseId": "API-121",
@@ -1532,10 +1532,10 @@
       "screenOrApi": "DELETE /api/projects/:id",
       "title": "[API-121] DELETE /api/projects/:id — Blocks non-owner from deleting another user project (403)",
       "status": "PASS",
-      "durationMs": 65,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:25.686Z"
+      "executedAt": "2026-12-17T04:22:34.404Z"
     },
     {
       "testCaseId": "API-122",
@@ -1543,10 +1543,10 @@
       "screenOrApi": "POST /api/rooms",
       "title": "[API-122] POST /api/rooms — Creates public room generating unique CC-XXXXXX code (201)",
       "status": "PASS",
-      "durationMs": 107,
+      "durationMs": 21,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:25.795Z"
+      "executedAt": "2026-12-17T04:22:34.425Z"
     },
     {
       "testCaseId": "API-123",
@@ -1554,10 +1554,10 @@
       "screenOrApi": "POST /api/rooms",
       "title": "[API-123] POST /api/rooms — Creates private room setting visibility=private (201)",
       "status": "PASS",
-      "durationMs": 710,
+      "durationMs": 22,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:26.512Z"
+      "executedAt": "2026-12-17T04:22:34.447Z"
     },
     {
       "testCaseId": "API-124",
@@ -1565,10 +1565,10 @@
       "screenOrApi": "GET /api/rooms",
       "title": "[API-124] GET /api/rooms — Lists accessible rooms filtered by search & visibility",
       "status": "PASS",
-      "durationMs": 150,
+      "durationMs": 20,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:26.663Z"
+      "executedAt": "2026-12-17T04:22:34.468Z"
     },
     {
       "testCaseId": "API-125",
@@ -1576,10 +1576,10 @@
       "screenOrApi": "POST /api/rooms/join",
       "title": "[API-125] POST /api/rooms/join — Joins public room via normalized roomId code",
       "status": "PASS",
-      "durationMs": 134,
+      "durationMs": 18,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:26.798Z"
+      "executedAt": "2026-12-17T04:22:34.486Z"
     },
     {
       "testCaseId": "API-126",
@@ -1587,10 +1587,10 @@
       "screenOrApi": "POST /api/rooms/join",
       "title": "[API-126] POST /api/rooms/join — Returns 404 when room code does not exist",
       "status": "PASS",
-      "durationMs": 15,
+      "durationMs": 8,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:26.814Z"
+      "executedAt": "2026-12-17T04:22:34.495Z"
     },
     {
       "testCaseId": "API-127",
@@ -1598,10 +1598,10 @@
       "screenOrApi": "GET /api/rooms/:id",
       "title": "[API-127] GET /api/rooms/:id — Returns room details, code, members & activity log",
       "status": "PASS",
-      "durationMs": 739,
+      "durationMs": 19,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:27.554Z"
+      "executedAt": "2026-12-17T04:22:34.515Z"
     },
     {
       "testCaseId": "API-128",
@@ -1609,10 +1609,10 @@
       "screenOrApi": "PUT /api/rooms/:id",
       "title": "[API-128] PUT /api/rooms/:id — Updates synced room code, language & saved timestamp",
       "status": "PASS",
-      "durationMs": 157,
+      "durationMs": 12,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:27.785Z"
+      "executedAt": "2026-12-17T04:22:34.528Z"
     },
     {
       "testCaseId": "API-129",
@@ -1620,10 +1620,10 @@
       "screenOrApi": "POST /api/rooms/:id/invite",
       "title": "[API-129] POST /api/rooms/:id/invite — Invites target user by email or username creating Notification",
       "status": "PASS",
-      "durationMs": 148,
+      "durationMs": 19,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:28.025Z"
+      "executedAt": "2026-12-17T04:22:34.547Z"
     },
     {
       "testCaseId": "API-130",
@@ -1631,10 +1631,10 @@
       "screenOrApi": "POST /api/rooms/:id/leave",
       "title": "[API-130] POST /api/rooms/:id/leave — Removes participant membership cleanly",
       "status": "PASS",
-      "durationMs": 678,
+      "durationMs": 46,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:28.772Z"
+      "executedAt": "2026-12-17T04:22:34.594Z"
     },
     {
       "testCaseId": "API-131",
@@ -1642,10 +1642,10 @@
       "screenOrApi": "DELETE /api/rooms/:id",
       "title": "[API-131] DELETE /api/rooms/:id — Allows creator to delete room (200) and blocks non-creator (403)",
       "status": "PASS",
-      "durationMs": 233,
+      "durationMs": 46,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:29.006Z"
+      "executedAt": "2026-12-17T04:22:34.640Z"
     },
     {
       "testCaseId": "API-132",
@@ -1653,10 +1653,10 @@
       "screenOrApi": "GET /api/messages/:roomId",
       "title": "[API-132] GET /api/messages/:roomId — Retrieves persisted chat history ordered chronologically",
       "status": "PASS",
-      "durationMs": 62,
+      "durationMs": 14,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:29.069Z"
+      "executedAt": "2026-12-17T04:22:34.655Z"
     },
     {
       "testCaseId": "API-133",
@@ -1664,10 +1664,10 @@
       "screenOrApi": "POST /api/messages",
       "title": "[API-133] POST /api/messages — Persists new room chat message in MongoDB (201)",
       "status": "PASS",
-      "durationMs": 217,
+      "durationMs": 24,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:29.287Z"
+      "executedAt": "2026-12-17T04:22:34.680Z"
     },
     {
       "testCaseId": "API-134",
@@ -1678,7 +1678,7 @@
       "durationMs": 8,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:29.295Z"
+      "executedAt": "2026-12-17T04:22:34.688Z"
     },
     {
       "testCaseId": "API-135",
@@ -1686,10 +1686,10 @@
       "screenOrApi": "GET /api/users",
       "title": "[API-135] GET /api/users — Lists searchable developer profiles & supports skill filter",
       "status": "PASS",
-      "durationMs": 103,
+      "durationMs": 15,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:29.399Z"
+      "executedAt": "2026-12-17T04:22:34.703Z"
     },
     {
       "testCaseId": "API-136",
@@ -1697,10 +1697,10 @@
       "screenOrApi": "GET /api/users/:id",
       "title": "[API-136] GET /api/users/:id — Returns public developer profile excluding password & private fields",
       "status": "PASS",
-      "durationMs": 27,
+      "durationMs": 10,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:29.430Z"
+      "executedAt": "2026-12-17T04:22:34.714Z"
     },
     {
       "testCaseId": "API-137",
@@ -1708,10 +1708,10 @@
       "screenOrApi": "PUT /api/users/profile",
       "title": "[API-137] PUT /api/users/profile — Updates developer full name, bio & programming skills",
       "status": "PASS",
-      "durationMs": 118,
+      "durationMs": 14,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:29.549Z"
+      "executedAt": "2026-12-17T04:22:34.728Z"
     },
     {
       "testCaseId": "API-138",
@@ -1719,10 +1719,10 @@
       "screenOrApi": "PUT /api/auth/change-password",
       "title": "[API-138] PUT /api/auth/change-password — Changes password after verifying current password",
       "status": "PASS",
-      "durationMs": 336,
+      "durationMs": 66,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:29.886Z"
+      "executedAt": "2026-12-17T04:22:34.795Z"
     },
     {
       "testCaseId": "API-139",
@@ -1730,10 +1730,10 @@
       "screenOrApi": "GET /api/notifications",
       "title": "[API-139] GET /api/notifications — Lists user notifications with unread count summary",
       "status": "PASS",
-      "durationMs": 55,
+      "durationMs": 16,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:29.956Z"
+      "executedAt": "2026-12-17T04:22:34.811Z"
     },
     {
       "testCaseId": "API-140",
@@ -1741,10 +1741,10 @@
       "screenOrApi": "PUT /api/notifications/:id/read",
       "title": "[API-140] PUT /api/notifications/:id/read — Marks specific notification as read",
       "status": "PASS",
-      "durationMs": 110,
+      "durationMs": 13,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:30.068Z"
+      "executedAt": "2026-12-17T04:22:34.825Z"
     },
     {
       "testCaseId": "API-141",
@@ -1752,10 +1752,10 @@
       "screenOrApi": "PUT /api/notifications/read-all",
       "title": "[API-141] PUT /api/notifications/read-all — Marks all user notifications as read cleanly",
       "status": "PASS",
-      "durationMs": 91,
+      "durationMs": 10,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:30.160Z"
+      "executedAt": "2026-12-17T04:22:34.835Z"
     },
     {
       "testCaseId": "API-142",
@@ -1763,10 +1763,10 @@
       "screenOrApi": "POST /api/execute",
       "title": "[API-142] POST /api/execute — Handles code execution validation (missing source/invalid language/Judge0 key status)",
       "status": "PASS",
-      "durationMs": 13,
+      "durationMs": 8,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:30.174Z"
+      "executedAt": "2026-12-17T04:22:34.843Z"
     },
     {
       "testCaseId": "API-143",
@@ -1777,7 +1777,7 @@
       "durationMs": 5,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:30.181Z"
+      "executedAt": "2026-12-17T04:22:34.848Z"
     },
     {
       "testCaseId": "API-144",
@@ -1785,10 +1785,10 @@
       "screenOrApi": "GET /api/health",
       "title": "[API-144] GET /api/health — Health check status 200 when DB connected (Case v2)",
       "status": "PASS",
-      "durationMs": 69,
+      "durationMs": 10,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:30.252Z"
+      "executedAt": "2026-12-17T04:22:34.858Z"
     },
     {
       "testCaseId": "API-145",
@@ -1796,10 +1796,10 @@
       "screenOrApi": "GET /api/languages",
       "title": "[API-145] GET /api/languages — Returns 7 supported languages catalog (Case v2)",
       "status": "PASS",
-      "durationMs": 19,
+      "durationMs": 4,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:30.273Z"
+      "executedAt": "2026-12-17T04:22:34.863Z"
     },
     {
       "testCaseId": "API-146",
@@ -1807,10 +1807,10 @@
       "screenOrApi": "POST /api/auth/register",
       "title": "[API-146] POST /api/auth/register — Creates user returning 201 + JWT token (Case v2)",
       "status": "PASS",
-      "durationMs": 122,
+      "durationMs": 42,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:30.395Z"
+      "executedAt": "2026-12-17T04:22:34.906Z"
     },
     {
       "testCaseId": "API-147",
@@ -1818,10 +1818,10 @@
       "screenOrApi": "POST /api/auth/register",
       "title": "[API-147] POST /api/auth/register — Rejects duplicate email with HTTP 409 (Case v2)",
       "status": "PASS",
-      "durationMs": 10,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:30.407Z"
+      "executedAt": "2026-12-17T04:22:34.914Z"
     },
     {
       "testCaseId": "API-148",
@@ -1829,10 +1829,10 @@
       "screenOrApi": "POST /api/auth/register",
       "title": "[API-148] POST /api/auth/register — Rejects duplicate username with HTTP 409 (Case v2)",
       "status": "PASS",
-      "durationMs": 11,
+      "durationMs": 8,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:30.418Z"
+      "executedAt": "2026-12-17T04:22:34.922Z"
     },
     {
       "testCaseId": "API-149",
@@ -1840,10 +1840,10 @@
       "screenOrApi": "POST /api/auth/register",
       "title": "[API-149] POST /api/auth/register — Rejects short password < 6 chars with 400 (Case v2)",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:30.432Z"
+      "executedAt": "2026-12-17T04:22:34.926Z"
     },
     {
       "testCaseId": "API-150",
@@ -1851,10 +1851,10 @@
       "screenOrApi": "POST /api/auth/login",
       "title": "[API-150] POST /api/auth/login — Authenticates valid email returning 200 + JWT (Case v2)",
       "status": "PASS",
-      "durationMs": 126,
+      "durationMs": 35,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:30.559Z"
+      "executedAt": "2026-12-17T04:22:34.962Z"
     },
     {
       "testCaseId": "API-151",
@@ -1862,10 +1862,10 @@
       "screenOrApi": "POST /api/auth/login",
       "title": "[API-151] POST /api/auth/login — Authenticates valid @username handle returning 200 (Case v2)",
       "status": "PASS",
-      "durationMs": 146,
+      "durationMs": 38,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:30.713Z"
+      "executedAt": "2026-12-17T04:22:35.000Z"
     },
     {
       "testCaseId": "API-152",
@@ -1873,10 +1873,10 @@
       "screenOrApi": "POST /api/auth/login",
       "title": "[API-152] POST /api/auth/login — Rejects wrong password with 401 (Case v2)",
       "status": "PASS",
-      "durationMs": 151,
+      "durationMs": 39,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:30.891Z"
+      "executedAt": "2026-12-17T04:22:35.039Z"
     },
     {
       "testCaseId": "API-153",
@@ -1884,10 +1884,10 @@
       "screenOrApi": "POST /api/auth/login",
       "title": "[API-153] POST /api/auth/login — Rejects missing credentials with 400 (Case v2)",
       "status": "PASS",
-      "durationMs": 46,
+      "durationMs": 4,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:30.937Z"
+      "executedAt": "2026-12-17T04:22:35.044Z"
     },
     {
       "testCaseId": "API-154",
@@ -1895,10 +1895,10 @@
       "screenOrApi": "GET /api/auth/me",
       "title": "[API-154] GET /api/auth/me — Returns current authenticated user profile (Case v2)",
       "status": "PASS",
-      "durationMs": 70,
+      "durationMs": 9,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:31.008Z"
+      "executedAt": "2026-12-17T04:22:35.054Z"
     },
     {
       "testCaseId": "API-155",
@@ -1906,10 +1906,10 @@
       "screenOrApi": "GET /api/auth/me",
       "title": "[API-155] GET /api/auth/me — Rejects missing Authorization Bearer header with 401 (Case v2)",
       "status": "PASS",
-      "durationMs": 13,
+      "durationMs": 4,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:31.021Z"
+      "executedAt": "2026-12-17T04:22:35.058Z"
     },
     {
       "testCaseId": "API-156",
@@ -1917,10 +1917,10 @@
       "screenOrApi": "POST /api/auth/forgot-password",
       "title": "[API-156] POST /api/auth/forgot-password — Issues reset token for existing user cleanly (Case v2)",
       "status": "PASS",
-      "durationMs": 97,
+      "durationMs": 9,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:31.119Z"
+      "executedAt": "2026-12-17T04:22:35.067Z"
     },
     {
       "testCaseId": "API-157",
@@ -1928,10 +1928,10 @@
       "screenOrApi": "POST /api/auth/forgot-password",
       "title": "[API-157] POST /api/auth/forgot-password — Handles unknown email gracefully without leaking user (Case v2)",
       "status": "PASS",
-      "durationMs": 46,
+      "durationMs": 5,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:31.184Z"
+      "executedAt": "2026-12-17T04:22:35.074Z"
     },
     {
       "testCaseId": "API-158",
@@ -1939,10 +1939,10 @@
       "screenOrApi": "POST /api/auth/reset-password",
       "title": "[API-158] POST /api/auth/reset-password — Rejects invalid reset token with 400 (Case v2)",
       "status": "PASS",
-      "durationMs": 50,
+      "durationMs": 5,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:31.241Z"
+      "executedAt": "2026-12-17T04:22:35.080Z"
     },
     {
       "testCaseId": "API-159",
@@ -1950,10 +1950,10 @@
       "screenOrApi": "POST /api/auth/reset-password",
       "title": "[API-159] POST /api/auth/reset-password — Resets password cleanly with valid token (Case v2)",
       "status": "PASS",
-      "durationMs": 272,
+      "durationMs": 45,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:31.514Z"
+      "executedAt": "2026-12-17T04:22:35.125Z"
     },
     {
       "testCaseId": "API-160",
@@ -1961,10 +1961,10 @@
       "screenOrApi": "GET /api/dashboard/stats",
       "title": "[API-160] GET /api/dashboard/stats — Returns user KPI totals, recent projects & activities (Case v2)",
       "status": "PASS",
-      "durationMs": 145,
+      "durationMs": 19,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:31.660Z"
+      "executedAt": "2026-12-17T04:22:35.145Z"
     },
     {
       "testCaseId": "API-161",
@@ -1972,10 +1972,10 @@
       "screenOrApi": "GET /api/projects",
       "title": "[API-161] GET /api/projects — Lists projects belonging to authenticated user (Case v2)",
       "status": "PASS",
-      "durationMs": 47,
+      "durationMs": 9,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:31.709Z"
+      "executedAt": "2026-12-17T04:22:35.155Z"
     },
     {
       "testCaseId": "API-162",
@@ -1983,10 +1983,10 @@
       "screenOrApi": "GET /api/projects",
       "title": "[API-162] GET /api/projects — Filters projects by search string & language param (Case v2)",
       "status": "PASS",
-      "durationMs": 96,
+      "durationMs": 9,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:31.806Z"
+      "executedAt": "2026-12-17T04:22:35.164Z"
     },
     {
       "testCaseId": "API-163",
@@ -1994,10 +1994,10 @@
       "screenOrApi": "POST /api/projects",
       "title": "[API-163] POST /api/projects — Creates new project persisting in MongoDB (201) (Case v2)",
       "status": "PASS",
-      "durationMs": 23,
+      "durationMs": 9,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:31.831Z"
+      "executedAt": "2026-12-17T04:22:35.173Z"
     },
     {
       "testCaseId": "API-164",
@@ -2005,10 +2005,10 @@
       "screenOrApi": "POST /api/projects",
       "title": "[API-164] POST /api/projects — Rejects empty project name with 400 (Case v2)",
       "status": "PASS",
-      "durationMs": 109,
+      "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:31.940Z"
+      "executedAt": "2026-12-17T04:22:35.180Z"
     },
     {
       "testCaseId": "API-165",
@@ -2016,10 +2016,10 @@
       "screenOrApi": "GET /api/projects/:id",
       "title": "[API-165] GET /api/projects/:id — Returns single project owned by requester (Case v2)",
       "status": "PASS",
-      "durationMs": 37,
+      "durationMs": 11,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:31.979Z"
+      "executedAt": "2026-12-17T04:22:35.191Z"
     },
     {
       "testCaseId": "API-166",
@@ -2027,10 +2027,10 @@
       "screenOrApi": "GET /api/projects/:id",
       "title": "[API-166] GET /api/projects/:id — Denies outsider access to private project with 403/404 (Case v2)",
       "status": "PASS",
-      "durationMs": 79,
+      "durationMs": 10,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:32.063Z"
+      "executedAt": "2026-12-17T04:22:35.201Z"
     },
     {
       "testCaseId": "API-167",
@@ -2038,10 +2038,10 @@
       "screenOrApi": "PUT /api/projects/:id",
       "title": "[API-167] PUT /api/projects/:id — Updates project code, name, language & modified timestamp (Case v2)",
       "status": "PASS",
-      "durationMs": 138,
+      "durationMs": 13,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:32.202Z"
+      "executedAt": "2026-12-17T04:22:35.214Z"
     },
     {
       "testCaseId": "API-168",
@@ -2049,10 +2049,10 @@
       "screenOrApi": "DELETE /api/projects/:id",
       "title": "[API-168] DELETE /api/projects/:id — Deletes owner project from MongoDB (200) (Case v2)",
       "status": "PASS",
-      "durationMs": 63,
+      "durationMs": 39,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:32.267Z"
+      "executedAt": "2026-12-17T04:22:35.253Z"
     },
     {
       "testCaseId": "API-169",
@@ -2060,10 +2060,10 @@
       "screenOrApi": "DELETE /api/projects/:id",
       "title": "[API-169] DELETE /api/projects/:id — Blocks non-owner from deleting another user project (403) (Case v2)",
       "status": "PASS",
-      "durationMs": 41,
+      "durationMs": 8,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:32.308Z"
+      "executedAt": "2026-12-17T04:22:35.262Z"
     },
     {
       "testCaseId": "API-170",
@@ -2071,10 +2071,10 @@
       "screenOrApi": "POST /api/rooms",
       "title": "[API-170] POST /api/rooms — Creates public room generating unique CC-XXXXXX code (201) (Case v2)",
       "status": "PASS",
-      "durationMs": 39,
+      "durationMs": 18,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:32.347Z"
+      "executedAt": "2026-12-17T04:22:35.281Z"
     },
     {
       "testCaseId": "API-171",
@@ -2082,10 +2082,10 @@
       "screenOrApi": "POST /api/rooms",
       "title": "[API-171] POST /api/rooms — Creates private room setting visibility=private (201) (Case v2)",
       "status": "PASS",
-      "durationMs": 105,
+      "durationMs": 16,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:32.453Z"
+      "executedAt": "2026-12-17T04:22:35.297Z"
     },
     {
       "testCaseId": "API-172",
@@ -2093,10 +2093,10 @@
       "screenOrApi": "GET /api/rooms",
       "title": "[API-172] GET /api/rooms — Lists accessible rooms filtered by search & visibility (Case v2)",
       "status": "PASS",
-      "durationMs": 110,
+      "durationMs": 14,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:32.565Z"
+      "executedAt": "2026-12-17T04:22:35.312Z"
     },
     {
       "testCaseId": "API-173",
@@ -2104,10 +2104,10 @@
       "screenOrApi": "POST /api/rooms/join",
       "title": "[API-173] POST /api/rooms/join — Joins public room via normalized roomId code (Case v2)",
       "status": "PASS",
-      "durationMs": 28,
+      "durationMs": 15,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:32.594Z"
+      "executedAt": "2026-12-17T04:22:35.327Z"
     },
     {
       "testCaseId": "API-174",
@@ -2115,10 +2115,10 @@
       "screenOrApi": "POST /api/rooms/join",
       "title": "[API-174] POST /api/rooms/join — Returns 404 when room code does not exist (Case v2)",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:32.604Z"
+      "executedAt": "2026-12-17T04:22:35.335Z"
     },
     {
       "testCaseId": "API-175",
@@ -2126,10 +2126,10 @@
       "screenOrApi": "GET /api/rooms/:id",
       "title": "[API-175] GET /api/rooms/:id — Returns room details, code, members & activity log (Case v2)",
       "status": "PASS",
-      "durationMs": 29,
+      "durationMs": 15,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:32.634Z"
+      "executedAt": "2026-12-17T04:22:35.350Z"
     },
     {
       "testCaseId": "API-176",
@@ -2137,10 +2137,10 @@
       "screenOrApi": "PUT /api/rooms/:id",
       "title": "[API-176] PUT /api/rooms/:id — Updates synced room code, language & saved timestamp (Case v2)",
       "status": "PASS",
-      "durationMs": 67,
+      "durationMs": 11,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:32.706Z"
+      "executedAt": "2026-12-17T04:22:35.361Z"
     },
     {
       "testCaseId": "API-177",
@@ -2148,10 +2148,10 @@
       "screenOrApi": "POST /api/rooms/:id/invite",
       "title": "[API-177] POST /api/rooms/:id/invite — Invites target user by email or username creating Notification (Case v2)",
       "status": "PASS",
-      "durationMs": 70,
+      "durationMs": 17,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:32.791Z"
+      "executedAt": "2026-12-17T04:22:35.380Z"
     },
     {
       "testCaseId": "API-178",
@@ -2159,10 +2159,10 @@
       "screenOrApi": "POST /api/rooms/:id/leave",
       "title": "[API-178] POST /api/rooms/:id/leave — Removes participant membership cleanly (Case v2)",
       "status": "PASS",
-      "durationMs": 297,
+      "durationMs": 39,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:33.102Z"
+      "executedAt": "2026-12-17T04:22:35.419Z"
     },
     {
       "testCaseId": "API-179",
@@ -2170,10 +2170,10 @@
       "screenOrApi": "DELETE /api/rooms/:id",
       "title": "[API-179] DELETE /api/rooms/:id — Allows creator to delete room (200) and blocks non-creator (403) (Case v2)",
       "status": "PASS",
-      "durationMs": 169,
+      "durationMs": 35,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:33.273Z"
+      "executedAt": "2026-12-17T04:22:35.455Z"
     },
     {
       "testCaseId": "API-180",
@@ -2181,10 +2181,10 @@
       "screenOrApi": "GET /api/messages/:roomId",
       "title": "[API-180] GET /api/messages/:roomId — Retrieves persisted chat history ordered chronologically (Case v2)",
       "status": "PASS",
-      "durationMs": 16,
+      "durationMs": 14,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:33.290Z"
+      "executedAt": "2026-12-17T04:22:35.469Z"
     },
     {
       "testCaseId": "API-181",
@@ -2192,10 +2192,10 @@
       "screenOrApi": "POST /api/messages",
       "title": "[API-181] POST /api/messages — Persists new room chat message in MongoDB (201) (Case v2)",
       "status": "PASS",
-      "durationMs": 37,
+      "durationMs": 24,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:33.328Z"
+      "executedAt": "2026-12-17T04:22:35.493Z"
     },
     {
       "testCaseId": "API-182",
@@ -2203,10 +2203,10 @@
       "screenOrApi": "POST /api/messages",
       "title": "[API-182] POST /api/messages — Rejects blank whitespace chat message with 400 (Case v2)",
       "status": "PASS",
-      "durationMs": 10,
+      "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:33.338Z"
+      "executedAt": "2026-12-17T04:22:35.501Z"
     },
     {
       "testCaseId": "API-183",
@@ -2214,10 +2214,10 @@
       "screenOrApi": "GET /api/users",
       "title": "[API-183] GET /api/users — Lists searchable developer profiles & supports skill filter (Case v2)",
       "status": "PASS",
-      "durationMs": 14,
+      "durationMs": 8,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:33.353Z"
+      "executedAt": "2026-12-17T04:22:35.509Z"
     },
     {
       "testCaseId": "API-184",
@@ -2225,10 +2225,10 @@
       "screenOrApi": "GET /api/users/:id",
       "title": "[API-184] GET /api/users/:id — Returns public developer profile excluding password & private fields (Case v2)",
       "status": "PASS",
-      "durationMs": 38,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:33.391Z"
+      "executedAt": "2026-12-17T04:22:35.518Z"
     },
     {
       "testCaseId": "API-185",
@@ -2236,10 +2236,10 @@
       "screenOrApi": "PUT /api/users/profile",
       "title": "[API-185] PUT /api/users/profile — Updates developer full name, bio & programming skills (Case v2)",
       "status": "PASS",
-      "durationMs": 61,
+      "durationMs": 10,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:33.454Z"
+      "executedAt": "2026-12-17T04:22:35.528Z"
     },
     {
       "testCaseId": "API-186",
@@ -2247,10 +2247,10 @@
       "screenOrApi": "PUT /api/auth/change-password",
       "title": "[API-186] PUT /api/auth/change-password — Changes password after verifying current password (Case v2)",
       "status": "PASS",
-      "durationMs": 263,
+      "durationMs": 78,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:33.719Z"
+      "executedAt": "2026-12-17T04:22:35.607Z"
     },
     {
       "testCaseId": "API-187",
@@ -2258,10 +2258,10 @@
       "screenOrApi": "GET /api/notifications",
       "title": "[API-187] GET /api/notifications — Lists user notifications with unread count summary (Case v2)",
       "status": "PASS",
-      "durationMs": 24,
+      "durationMs": 12,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:33.745Z"
+      "executedAt": "2026-12-17T04:22:35.619Z"
     },
     {
       "testCaseId": "API-188",
@@ -2269,10 +2269,10 @@
       "screenOrApi": "PUT /api/notifications/:id/read",
       "title": "[API-188] PUT /api/notifications/:id/read — Marks specific notification as read (Case v2)",
       "status": "PASS",
-      "durationMs": 20,
+      "durationMs": 8,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:33.767Z"
+      "executedAt": "2026-12-17T04:22:35.628Z"
     },
     {
       "testCaseId": "API-189",
@@ -2280,10 +2280,10 @@
       "screenOrApi": "PUT /api/notifications/read-all",
       "title": "[API-189] PUT /api/notifications/read-all — Marks all user notifications as read cleanly (Case v2)",
       "status": "PASS",
-      "durationMs": 11,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:33.779Z"
+      "executedAt": "2026-12-17T04:22:35.635Z"
     },
     {
       "testCaseId": "API-190",
@@ -2291,10 +2291,10 @@
       "screenOrApi": "POST /api/execute",
       "title": "[API-190] POST /api/execute — Handles code execution validation (missing source/invalid language/Judge0 key status) (Case v2)",
       "status": "PASS",
-      "durationMs": 7,
+      "durationMs": 5,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:33.787Z"
+      "executedAt": "2026-12-17T04:22:35.641Z"
     },
     {
       "testCaseId": "API-191",
@@ -2302,10 +2302,10 @@
       "screenOrApi": "POST /api/execute",
       "title": "[API-191] POST /api/execute — Rejects unauthenticated code execution calls with 401 (Case v2)",
       "status": "PASS",
-      "durationMs": 7,
+      "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:33.795Z"
+      "executedAt": "2026-12-17T04:22:35.644Z"
     },
     {
       "testCaseId": "API-192",
@@ -2313,10 +2313,10 @@
       "screenOrApi": "GET /api/health",
       "title": "[API-192] GET /api/health — Health check status 200 when DB connected (Case v3)",
       "status": "PASS",
-      "durationMs": 11,
+      "durationMs": 8,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:33.806Z"
+      "executedAt": "2026-12-17T04:22:35.652Z"
     },
     {
       "testCaseId": "API-193",
@@ -2324,10 +2324,10 @@
       "screenOrApi": "GET /api/languages",
       "title": "[API-193] GET /api/languages — Returns 7 supported languages catalog (Case v3)",
       "status": "PASS",
-      "durationMs": 7,
+      "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:33.813Z"
+      "executedAt": "2026-12-17T04:22:35.656Z"
     },
     {
       "testCaseId": "API-194",
@@ -2335,10 +2335,10 @@
       "screenOrApi": "POST /api/auth/register",
       "title": "[API-194] POST /api/auth/register — Creates user returning 201 + JWT token (Case v3)",
       "status": "PASS",
-      "durationMs": 69,
+      "durationMs": 42,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:33.882Z"
+      "executedAt": "2026-12-17T04:22:35.699Z"
     },
     {
       "testCaseId": "API-195",
@@ -2346,10 +2346,10 @@
       "screenOrApi": "POST /api/auth/register",
       "title": "[API-195] POST /api/auth/register — Rejects duplicate email with HTTP 409 (Case v3)",
       "status": "PASS",
-      "durationMs": 13,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:33.897Z"
+      "executedAt": "2026-12-17T04:22:35.706Z"
     },
     {
       "testCaseId": "API-196",
@@ -2357,10 +2357,10 @@
       "screenOrApi": "POST /api/auth/register",
       "title": "[API-196] POST /api/auth/register — Rejects duplicate username with HTTP 409 (Case v3)",
       "status": "PASS",
-      "durationMs": 56,
+      "durationMs": 9,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:33.953Z"
+      "executedAt": "2026-12-17T04:22:35.715Z"
     },
     {
       "testCaseId": "API-197",
@@ -2368,10 +2368,10 @@
       "screenOrApi": "POST /api/auth/register",
       "title": "[API-197] POST /api/auth/register — Rejects short password < 6 chars with 400 (Case v3)",
       "status": "PASS",
-      "durationMs": 42,
+      "durationMs": 5,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:33.996Z"
+      "executedAt": "2026-12-17T04:22:35.720Z"
     },
     {
       "testCaseId": "API-198",
@@ -2379,10 +2379,10 @@
       "screenOrApi": "POST /api/auth/login",
       "title": "[API-198] POST /api/auth/login — Authenticates valid email returning 200 + JWT (Case v3)",
       "status": "PASS",
-      "durationMs": 156,
+      "durationMs": 38,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:34.153Z"
+      "executedAt": "2026-12-17T04:22:35.758Z"
     },
     {
       "testCaseId": "API-199",
@@ -2390,10 +2390,10 @@
       "screenOrApi": "POST /api/auth/login",
       "title": "[API-199] POST /api/auth/login — Authenticates valid @username handle returning 200 (Case v3)",
       "status": "PASS",
-      "durationMs": 133,
+      "durationMs": 34,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:34.287Z"
+      "executedAt": "2026-12-17T04:22:35.792Z"
     },
     {
       "testCaseId": "API-200",
@@ -2401,10 +2401,10 @@
       "screenOrApi": "POST /api/auth/login",
       "title": "[API-200] POST /api/auth/login — Rejects wrong password with 401 (Case v3)",
       "status": "PASS",
-      "durationMs": 78,
+      "durationMs": 31,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:34.365Z"
+      "executedAt": "2026-12-17T04:22:35.824Z"
     },
     {
       "testCaseId": "API-201",
@@ -2412,10 +2412,10 @@
       "screenOrApi": "POST /api/auth/login",
       "title": "[API-201] POST /api/auth/login — Rejects missing credentials with 400 (Case v3)",
       "status": "PASS",
-      "durationMs": 5,
+      "durationMs": 4,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:34.371Z"
+      "executedAt": "2026-12-17T04:22:35.829Z"
     },
     {
       "testCaseId": "API-202",
@@ -2423,10 +2423,10 @@
       "screenOrApi": "GET /api/auth/me",
       "title": "[API-202] GET /api/auth/me — Returns current authenticated user profile (Case v3)",
       "status": "PASS",
-      "durationMs": 12,
+      "durationMs": 8,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:34.383Z"
+      "executedAt": "2026-12-17T04:22:35.837Z"
     },
     {
       "testCaseId": "API-203",
@@ -2434,10 +2434,10 @@
       "screenOrApi": "GET /api/auth/me",
       "title": "[API-203] GET /api/auth/me — Rejects missing Authorization Bearer header with 401 (Case v3)",
       "status": "PASS",
-      "durationMs": 19,
+      "durationMs": 4,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:34.405Z"
+      "executedAt": "2026-12-17T04:22:35.841Z"
     },
     {
       "testCaseId": "API-204",
@@ -2445,10 +2445,10 @@
       "screenOrApi": "POST /api/auth/forgot-password",
       "title": "[API-204] POST /api/auth/forgot-password — Issues reset token for existing user cleanly (Case v3)",
       "status": "PASS",
-      "durationMs": 77,
+      "durationMs": 9,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:34.484Z"
+      "executedAt": "2026-12-17T04:22:35.851Z"
     },
     {
       "testCaseId": "API-205",
@@ -2456,10 +2456,10 @@
       "screenOrApi": "POST /api/auth/forgot-password",
       "title": "[API-205] POST /api/auth/forgot-password — Handles unknown email gracefully without leaking user (Case v3)",
       "status": "PASS",
-      "durationMs": 13,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:34.500Z"
+      "executedAt": "2026-12-17T04:22:35.858Z"
     },
     {
       "testCaseId": "API-206",
@@ -2467,10 +2467,10 @@
       "screenOrApi": "POST /api/auth/reset-password",
       "title": "[API-206] POST /api/auth/reset-password — Rejects invalid reset token with 400 (Case v3)",
       "status": "PASS",
-      "durationMs": 117,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:34.617Z"
+      "executedAt": "2026-12-17T04:22:35.866Z"
     },
     {
       "testCaseId": "API-207",
@@ -2478,10 +2478,10 @@
       "screenOrApi": "POST /api/auth/reset-password",
       "title": "[API-207] POST /api/auth/reset-password — Resets password cleanly with valid token (Case v3)",
       "status": "PASS",
-      "durationMs": 209,
+      "durationMs": 43,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:34.829Z"
+      "executedAt": "2026-12-17T04:22:35.910Z"
     },
     {
       "testCaseId": "API-208",
@@ -2489,10 +2489,10 @@
       "screenOrApi": "GET /api/dashboard/stats",
       "title": "[API-208] GET /api/dashboard/stats — Returns user KPI totals, recent projects & activities (Case v3)",
       "status": "PASS",
-      "durationMs": 229,
+      "durationMs": 22,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:35.064Z"
+      "executedAt": "2026-12-17T04:22:35.933Z"
     },
     {
       "testCaseId": "API-209",
@@ -2500,10 +2500,10 @@
       "screenOrApi": "GET /api/projects",
       "title": "[API-209] GET /api/projects — Lists projects belonging to authenticated user (Case v3)",
       "status": "PASS",
-      "durationMs": 116,
+      "durationMs": 12,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:35.182Z"
+      "executedAt": "2026-12-17T04:22:35.946Z"
     },
     {
       "testCaseId": "API-210",
@@ -2511,10 +2511,10 @@
       "screenOrApi": "GET /api/projects",
       "title": "[API-210] GET /api/projects — Filters projects by search string & language param (Case v3)",
       "status": "PASS",
-      "durationMs": 22,
+      "durationMs": 12,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:35.205Z"
+      "executedAt": "2026-12-17T04:22:35.959Z"
     },
     {
       "testCaseId": "API-211",
@@ -2522,10 +2522,10 @@
       "screenOrApi": "POST /api/projects",
       "title": "[API-211] POST /api/projects — Creates new project persisting in MongoDB (201) (Case v3)",
       "status": "PASS",
-      "durationMs": 85,
+      "durationMs": 13,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:35.290Z"
+      "executedAt": "2026-12-17T04:22:35.973Z"
     },
     {
       "testCaseId": "API-212",
@@ -2533,10 +2533,10 @@
       "screenOrApi": "POST /api/projects",
       "title": "[API-212] POST /api/projects — Rejects empty project name with 400 (Case v3)",
       "status": "PASS",
-      "durationMs": 31,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:35.322Z"
+      "executedAt": "2026-12-17T04:22:35.980Z"
     },
     {
       "testCaseId": "API-213",
@@ -2544,10 +2544,10 @@
       "screenOrApi": "GET /api/projects/:id",
       "title": "[API-213] GET /api/projects/:id — Returns single project owned by requester (Case v3)",
       "status": "PASS",
-      "durationMs": 20,
+      "durationMs": 12,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:35.343Z"
+      "executedAt": "2026-12-17T04:22:35.992Z"
     },
     {
       "testCaseId": "API-214",
@@ -2555,10 +2555,10 @@
       "screenOrApi": "GET /api/projects/:id",
       "title": "[API-214] GET /api/projects/:id — Denies outsider access to private project with 403/404 (Case v3)",
       "status": "PASS",
-      "durationMs": 94,
+      "durationMs": 12,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:35.438Z"
+      "executedAt": "2026-12-17T04:22:36.004Z"
     },
     {
       "testCaseId": "API-215",
@@ -2566,10 +2566,10 @@
       "screenOrApi": "PUT /api/projects/:id",
       "title": "[API-215] PUT /api/projects/:id — Updates project code, name, language & modified timestamp (Case v3)",
       "status": "PASS",
-      "durationMs": 44,
+      "durationMs": 18,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:35.484Z"
+      "executedAt": "2026-12-17T04:22:36.022Z"
     },
     {
       "testCaseId": "API-216",
@@ -2577,10 +2577,10 @@
       "screenOrApi": "Socket.IO Handshake",
       "title": "[API-216] Socket.IO Handshake — Connects cleanly with valid Bearer JWT auth token #1",
       "status": "PASS",
-      "durationMs": 232,
+      "durationMs": 75,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:35.734Z"
+      "executedAt": "2026-12-17T04:22:36.103Z"
     },
     {
       "testCaseId": "API-217",
@@ -2588,10 +2588,10 @@
       "screenOrApi": "Socket.IO Handshake",
       "title": "[API-217] Socket.IO Handshake — Rejects anonymous socket connection lacking JWT token #1",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 9,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:35.769Z"
+      "executedAt": "2026-12-17T04:22:36.125Z"
     },
     {
       "testCaseId": "API-218",
@@ -2599,10 +2599,10 @@
       "screenOrApi": "Socket.IO room:join",
       "title": "[API-218] Socket.IO room:join — Joins room namespace and emits active online member presence #1",
       "status": "PASS",
-      "durationMs": 73,
+      "durationMs": 63,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:35.849Z"
+      "executedAt": "2026-12-17T04:22:36.191Z"
     },
     {
       "testCaseId": "API-219",
@@ -2610,10 +2610,10 @@
       "screenOrApi": "Socket.IO code:change",
       "title": "[API-219] Socket.IO code:change — Broadcasts editor code updates exclusively to peers in same room #1",
       "status": "PASS",
-      "durationMs": 136,
+      "durationMs": 68,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:36.000Z"
+      "executedAt": "2026-12-17T04:22:36.268Z"
     },
     {
       "testCaseId": "API-220",
@@ -2621,10 +2621,10 @@
       "screenOrApi": "Socket.IO code:change",
       "title": "[API-220] Socket.IO code:change — Isolates unrelated rooms from receiving cross-room code payloads #1",
       "status": "PASS",
-      "durationMs": 200,
+      "durationMs": 160,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:36.308Z"
+      "executedAt": "2026-12-17T04:22:36.439Z"
     },
     {
       "testCaseId": "API-221",
@@ -2632,10 +2632,10 @@
       "screenOrApi": "Socket.IO code:language-change",
       "title": "[API-221] Socket.IO code:language-change — Broadcasts selected language switch to connected room collaborators #1",
       "status": "PASS",
-      "durationMs": 151,
+      "durationMs": 72,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:36.520Z"
+      "executedAt": "2026-12-17T04:22:36.522Z"
     },
     {
       "testCaseId": "API-222",
@@ -2643,10 +2643,10 @@
       "screenOrApi": "Socket.IO chat:message",
       "title": "[API-222] Socket.IO chat:message — Broadcasts chat bubble to room peers and returns sender metadata #1",
       "status": "PASS",
-      "durationMs": 229,
+      "durationMs": 70,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:36.765Z"
+      "executedAt": "2026-12-17T04:22:36.599Z"
     },
     {
       "testCaseId": "API-223",
@@ -2654,10 +2654,10 @@
       "screenOrApi": "Socket.IO typing:start",
       "title": "[API-223] Socket.IO typing:start — Broadcasts editor/chat typing indicator cleanly inside room #1",
       "status": "PASS",
-      "durationMs": 79,
+      "durationMs": 63,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:36.864Z"
+      "executedAt": "2026-12-17T04:22:36.670Z"
     },
     {
       "testCaseId": "API-224",
@@ -2665,10 +2665,10 @@
       "screenOrApi": "Socket.IO typing:stop",
       "title": "[API-224] Socket.IO typing:stop — Clears typing indicator state on stop event or timeout #1",
       "status": "PASS",
-      "durationMs": 82,
+      "durationMs": 68,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:36.959Z"
+      "executedAt": "2026-12-17T04:22:36.749Z"
     },
     {
       "testCaseId": "API-225",
@@ -2676,10 +2676,10 @@
       "screenOrApi": "Socket.IO room:leave",
       "title": "[API-225] Socket.IO room:leave — Updates room member online status offline on leave/disconnect #1",
       "status": "PASS",
-      "durationMs": 78,
+      "durationMs": 69,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:37.061Z"
+      "executedAt": "2026-12-17T04:22:36.826Z"
     },
     {
       "testCaseId": "API-226",
@@ -2687,10 +2687,10 @@
       "screenOrApi": "Socket.IO Handshake",
       "title": "[API-226] Socket.IO Handshake — Connects cleanly with valid Bearer JWT auth token #2",
       "status": "PASS",
-      "durationMs": 130,
+      "durationMs": 68,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:37.248Z"
+      "executedAt": "2026-12-17T04:22:36.905Z"
     },
     {
       "testCaseId": "API-227",
@@ -2698,10 +2698,10 @@
       "screenOrApi": "Socket.IO Handshake",
       "title": "[API-227] Socket.IO Handshake — Rejects anonymous socket connection lacking JWT token #2",
       "status": "PASS",
-      "durationMs": 168,
+      "durationMs": 9,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:37.902Z"
+      "executedAt": "2026-12-17T04:22:36.920Z"
     },
     {
       "testCaseId": "API-228",
@@ -2709,10 +2709,10 @@
       "screenOrApi": "Socket.IO room:join",
       "title": "[API-228] Socket.IO room:join — Joins room namespace and emits active online member presence #2",
       "status": "PASS",
-      "durationMs": 115,
+      "durationMs": 77,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:38.048Z"
+      "executedAt": "2026-12-17T04:22:37.017Z"
     },
     {
       "testCaseId": "API-229",
@@ -2720,10 +2720,10 @@
       "screenOrApi": "Socket.IO code:change",
       "title": "[API-229] Socket.IO code:change — Broadcasts editor code updates exclusively to peers in same room #2",
       "status": "PASS",
-      "durationMs": 76,
+      "durationMs": 63,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:38.138Z"
+      "executedAt": "2026-12-17T04:22:37.089Z"
     },
     {
       "testCaseId": "API-230",
@@ -2731,10 +2731,10 @@
       "screenOrApi": "Socket.IO code:change",
       "title": "[API-230] Socket.IO code:change — Isolates unrelated rooms from receiving cross-room code payloads #2",
       "status": "PASS",
-      "durationMs": 160,
+      "durationMs": 163,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:38.319Z"
+      "executedAt": "2026-12-17T04:22:37.261Z"
     },
     {
       "testCaseId": "API-231",
@@ -2742,10 +2742,10 @@
       "screenOrApi": "Socket.IO code:language-change",
       "title": "[API-231] Socket.IO code:language-change — Broadcasts selected language switch to connected room collaborators #2",
       "status": "PASS",
-      "durationMs": 101,
+      "durationMs": 73,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:38.435Z"
+      "executedAt": "2026-12-17T04:22:37.344Z"
     },
     {
       "testCaseId": "API-232",
@@ -2753,10 +2753,10 @@
       "screenOrApi": "Socket.IO chat:message",
       "title": "[API-232] Socket.IO chat:message — Broadcasts chat bubble to room peers and returns sender metadata #2",
       "status": "PASS",
-      "durationMs": 98,
+      "durationMs": 74,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:38.550Z"
+      "executedAt": "2026-12-17T04:22:37.424Z"
     },
     {
       "testCaseId": "API-233",
@@ -2764,10 +2764,10 @@
       "screenOrApi": "Socket.IO typing:start",
       "title": "[API-233] Socket.IO typing:start — Broadcasts editor/chat typing indicator cleanly inside room #2",
       "status": "PASS",
-      "durationMs": 160,
+      "durationMs": 76,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:38.742Z"
+      "executedAt": "2026-12-17T04:22:37.509Z"
     },
     {
       "testCaseId": "API-234",
@@ -2775,10 +2775,10 @@
       "screenOrApi": "Socket.IO typing:stop",
       "title": "[API-234] Socket.IO typing:stop — Clears typing indicator state on stop event or timeout #2",
       "status": "PASS",
-      "durationMs": 72,
+      "durationMs": 67,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:38.836Z"
+      "executedAt": "2026-12-17T04:22:37.588Z"
     },
     {
       "testCaseId": "API-235",
@@ -2786,10 +2786,10 @@
       "screenOrApi": "Socket.IO room:leave",
       "title": "[API-235] Socket.IO room:leave — Updates room member online status offline on leave/disconnect #2",
       "status": "PASS",
-      "durationMs": 75,
+      "durationMs": 69,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:38.927Z"
+      "executedAt": "2026-12-17T04:22:37.667Z"
     },
     {
       "testCaseId": "API-236",
@@ -2797,10 +2797,10 @@
       "screenOrApi": "Socket.IO Handshake",
       "title": "[API-236] Socket.IO Handshake — Connects cleanly with valid Bearer JWT auth token #3",
       "status": "PASS",
-      "durationMs": 91,
+      "durationMs": 65,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:39.189Z"
+      "executedAt": "2026-12-17T04:22:37.744Z"
     },
     {
       "testCaseId": "API-237",
@@ -2808,10 +2808,10 @@
       "screenOrApi": "Socket.IO Handshake",
       "title": "[API-237] Socket.IO Handshake — Rejects anonymous socket connection lacking JWT token #3",
       "status": "PASS",
-      "durationMs": 39,
+      "durationMs": 8,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:39.280Z"
+      "executedAt": "2026-12-17T04:22:37.760Z"
     },
     {
       "testCaseId": "API-238",
@@ -2819,10 +2819,10 @@
       "screenOrApi": "Socket.IO room:join",
       "title": "[API-238] Socket.IO room:join — Joins room namespace and emits active online member presence #3",
       "status": "PASS",
-      "durationMs": 187,
+      "durationMs": 57,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:39.551Z"
+      "executedAt": "2026-12-17T04:22:37.821Z"
     },
     {
       "testCaseId": "API-239",
@@ -2830,10 +2830,10 @@
       "screenOrApi": "Socket.IO code:change",
       "title": "[API-239] Socket.IO code:change — Broadcasts editor code updates exclusively to peers in same room #3",
       "status": "PASS",
-      "durationMs": 65,
+      "durationMs": 71,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:39.629Z"
+      "executedAt": "2026-12-17T04:22:37.899Z"
     },
     {
       "testCaseId": "API-240",
@@ -2841,10 +2841,10 @@
       "screenOrApi": "Socket.IO code:change",
       "title": "[API-240] Socket.IO code:change — Isolates unrelated rooms from receiving cross-room code payloads #3",
       "status": "PASS",
-      "durationMs": 162,
+      "durationMs": 163,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:39.813Z"
+      "executedAt": "2026-12-17T04:22:38.070Z"
     },
     {
       "testCaseId": "API-241",
@@ -2852,10 +2852,10 @@
       "screenOrApi": "Socket.IO code:language-change",
       "title": "[API-241] Socket.IO code:language-change — Broadcasts selected language switch to connected room collaborators #3",
       "status": "PASS",
-      "durationMs": 83,
+      "durationMs": 62,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:39.948Z"
+      "executedAt": "2026-12-17T04:22:38.139Z"
     },
     {
       "testCaseId": "API-242",
@@ -2863,10 +2863,10 @@
       "screenOrApi": "Socket.IO chat:message",
       "title": "[API-242] Socket.IO chat:message — Broadcasts chat bubble to room peers and returns sender metadata #3",
       "status": "PASS",
-      "durationMs": 85,
+      "durationMs": 90,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:40.044Z"
+      "executedAt": "2026-12-17T04:22:38.235Z"
     },
     {
       "testCaseId": "API-243",
@@ -2874,10 +2874,10 @@
       "screenOrApi": "Socket.IO typing:start",
       "title": "[API-243] Socket.IO typing:start — Broadcasts editor/chat typing indicator cleanly inside room #3",
       "status": "PASS",
-      "durationMs": 78,
+      "durationMs": 64,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:40.141Z"
+      "executedAt": "2026-12-17T04:22:38.306Z"
     },
     {
       "testCaseId": "API-244",
@@ -2885,10 +2885,10 @@
       "screenOrApi": "Socket.IO typing:stop",
       "title": "[API-244] Socket.IO typing:stop — Clears typing indicator state on stop event or timeout #3",
       "status": "PASS",
-      "durationMs": 64,
+      "durationMs": 70,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:40.221Z"
+      "executedAt": "2026-12-17T04:22:38.385Z"
     },
     {
       "testCaseId": "API-245",
@@ -2896,10 +2896,10 @@
       "screenOrApi": "Socket.IO room:leave",
       "title": "[API-245] Socket.IO room:leave — Updates room member online status offline on leave/disconnect #3",
       "status": "PASS",
-      "durationMs": 61,
+      "durationMs": 70,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:40.298Z"
+      "executedAt": "2026-12-17T04:22:38.464Z"
     },
     {
       "testCaseId": "API-246",
@@ -2907,10 +2907,10 @@
       "screenOrApi": "Socket.IO Handshake",
       "title": "[API-246] Socket.IO Handshake — Connects cleanly with valid Bearer JWT auth token #4",
       "status": "PASS",
-      "durationMs": 66,
+      "durationMs": 65,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:40.374Z"
+      "executedAt": "2026-12-17T04:22:38.540Z"
     },
     {
       "testCaseId": "API-247",
@@ -2921,7 +2921,7 @@
       "durationMs": 9,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:40.395Z"
+      "executedAt": "2026-12-17T04:22:38.554Z"
     },
     {
       "testCaseId": "API-248",
@@ -2929,10 +2929,10 @@
       "screenOrApi": "Socket.IO room:join",
       "title": "[API-248] Socket.IO room:join — Joins room namespace and emits active online member presence #4",
       "status": "PASS",
-      "durationMs": 67,
+      "durationMs": 47,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:40.467Z"
+      "executedAt": "2026-12-17T04:22:38.605Z"
     },
     {
       "testCaseId": "API-249",
@@ -2940,10 +2940,10 @@
       "screenOrApi": "Socket.IO code:change",
       "title": "[API-249] Socket.IO code:change — Broadcasts editor code updates exclusively to peers in same room #4",
       "status": "PASS",
-      "durationMs": 67,
+      "durationMs": 72,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:40.543Z"
+      "executedAt": "2026-12-17T04:22:38.682Z"
     },
     {
       "testCaseId": "API-250",
@@ -2951,10 +2951,10 @@
       "screenOrApi": "Socket.IO code:change",
       "title": "[API-250] Socket.IO code:change — Isolates unrelated rooms from receiving cross-room code payloads #4",
       "status": "PASS",
-      "durationMs": 158,
+      "durationMs": 162,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:40.717Z"
+      "executedAt": "2026-12-17T04:22:38.852Z"
     },
     {
       "testCaseId": "API-251",
@@ -2962,10 +2962,10 @@
       "screenOrApi": "Socket.IO code:language-change",
       "title": "[API-251] Socket.IO code:language-change — Broadcasts selected language switch to connected room collaborators #4",
       "status": "PASS",
-      "durationMs": 71,
+      "durationMs": 76,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:40.799Z"
+      "executedAt": "2026-12-17T04:22:38.934Z"
     },
     {
       "testCaseId": "API-252",
@@ -2973,10 +2973,10 @@
       "screenOrApi": "Socket.IO chat:message",
       "title": "[API-252] Socket.IO chat:message — Broadcasts chat bubble to room peers and returns sender metadata #4",
       "status": "PASS",
-      "durationMs": 86,
+      "durationMs": 70,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:40.897Z"
+      "executedAt": "2026-12-17T04:22:39.012Z"
     },
     {
       "testCaseId": "API-253",
@@ -2984,10 +2984,10 @@
       "screenOrApi": "Socket.IO typing:start",
       "title": "[API-253] Socket.IO typing:start — Broadcasts editor/chat typing indicator cleanly inside room #4",
       "status": "PASS",
-      "durationMs": 67,
+      "durationMs": 62,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:40.979Z"
+      "executedAt": "2026-12-17T04:22:39.081Z"
     },
     {
       "testCaseId": "API-254",
@@ -2995,10 +2995,10 @@
       "screenOrApi": "Socket.IO typing:stop",
       "title": "[API-254] Socket.IO typing:stop — Clears typing indicator state on stop event or timeout #4",
       "status": "PASS",
-      "durationMs": 65,
+      "durationMs": 71,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:41.064Z"
+      "executedAt": "2026-12-17T04:22:39.161Z"
     },
     {
       "testCaseId": "API-255",
@@ -3009,7 +3009,7 @@
       "durationMs": 69,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:41.153Z"
+      "executedAt": "2026-12-17T04:22:39.239Z"
     },
     {
       "testCaseId": "API-256",
@@ -3017,10 +3017,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-256] JWT Security — Rejects tampered signature across protected routes (401) (Vector 1)",
       "status": "PASS",
-      "durationMs": 16,
+      "durationMs": 10,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:41.182Z"
+      "executedAt": "2026-12-17T04:22:39.256Z"
     },
     {
       "testCaseId": "API-257",
@@ -3028,10 +3028,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-257] JWT Security — Rejects malformed Bearer header across protected endpoints (401) (Vector 1)",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 4,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:41.189Z"
+      "executedAt": "2026-12-17T04:22:39.261Z"
     },
     {
       "testCaseId": "API-258",
@@ -3039,10 +3039,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-258] Data Isolation — Prevents User B from reading or modifying User A private project (403/404) (Vector 1)",
       "status": "PASS",
-      "durationMs": 17,
+      "durationMs": 11,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:41.207Z"
+      "executedAt": "2026-12-17T04:22:39.272Z"
     },
     {
       "testCaseId": "API-259",
@@ -3050,10 +3050,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-259] Room Authorization — Blocks uninvited User B from joining/reading/writing Private Room (403) (Vector 1)",
       "status": "PASS",
-      "durationMs": 50,
+      "durationMs": 30,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:41.257Z"
+      "executedAt": "2026-12-17T04:22:39.303Z"
     },
     {
       "testCaseId": "API-260",
@@ -3061,10 +3061,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-260] Password Security — Excludes passwordHash/resetToken from all user & developer JSON responses (Vector 1)",
       "status": "PASS",
-      "durationMs": 13,
+      "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:41.272Z"
+      "executedAt": "2026-12-17T04:22:39.309Z"
     },
     {
       "testCaseId": "API-261",
@@ -3072,10 +3072,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-261] NoSQL Injection — Resists Mongo operator payloads like {\"$ne\":\"\"} on login, register, search (Vector 1)",
       "status": "PASS",
-      "durationMs": 12,
+      "durationMs": 5,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:41.284Z"
+      "executedAt": "2026-12-17T04:22:39.315Z"
     },
     {
       "testCaseId": "API-262",
@@ -3083,10 +3083,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-262] XSS Sanitization — Handles <script>alert(1)</script> safely without server execution or crash (Vector 1)",
       "status": "PASS",
-      "durationMs": 19,
+      "durationMs": 9,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:41.303Z"
+      "executedAt": "2026-12-17T04:22:39.324Z"
     },
     {
       "testCaseId": "API-263",
@@ -3094,10 +3094,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-263] Input Size Limits — Enforces express JSON body limit (2mb) cleanly returning 413 on oversize (Vector 1)",
       "status": "PASS",
-      "durationMs": 98,
+      "durationMs": 18,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:41.403Z"
+      "executedAt": "2026-12-17T04:22:39.342Z"
     },
     {
       "testCaseId": "API-264",
@@ -3105,10 +3105,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-264] Rate Limiting — Verifies express-rate-limit headers & throttling policy behavior (Vector 1)",
       "status": "PASS",
-      "durationMs": 20,
+      "durationMs": 8,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:41.425Z"
+      "executedAt": "2026-12-17T04:22:39.351Z"
     },
     {
       "testCaseId": "API-265",
@@ -3116,10 +3116,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-265] Helmet & CORS — Includes Helmet security headers and rejects disallowed production origin (Vector 1)",
       "status": "PASS",
-      "durationMs": 16,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:41.442Z"
+      "executedAt": "2026-12-17T04:22:39.359Z"
     },
     {
       "testCaseId": "API-266",
@@ -3127,10 +3127,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-266] JWT Security — Rejects tampered signature across protected routes (401) (Vector 2)",
       "status": "PASS",
-      "durationMs": 10,
+      "durationMs": 3,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:41.453Z"
+      "executedAt": "2026-12-17T04:22:39.362Z"
     },
     {
       "testCaseId": "API-267",
@@ -3138,10 +3138,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-267] JWT Security — Rejects malformed Bearer header across protected endpoints (401) (Vector 2)",
       "status": "PASS",
-      "durationMs": 5,
+      "durationMs": 4,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:41.459Z"
+      "executedAt": "2026-12-17T04:22:39.366Z"
     },
     {
       "testCaseId": "API-268",
@@ -3149,10 +3149,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-268] Data Isolation — Prevents User B from reading or modifying User A private project (403/404) (Vector 2)",
       "status": "PASS",
-      "durationMs": 15,
+      "durationMs": 9,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:41.474Z"
+      "executedAt": "2026-12-17T04:22:39.376Z"
     },
     {
       "testCaseId": "API-269",
@@ -3160,10 +3160,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-269] Room Authorization — Blocks uninvited User B from joining/reading/writing Private Room (403) (Vector 2)",
       "status": "PASS",
-      "durationMs": 56,
+      "durationMs": 30,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:41.530Z"
+      "executedAt": "2026-12-17T04:22:39.406Z"
     },
     {
       "testCaseId": "API-270",
@@ -3171,10 +3171,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-270] Password Security — Excludes passwordHash/resetToken from all user & developer JSON responses (Vector 2)",
       "status": "PASS",
-      "durationMs": 27,
+      "durationMs": 8,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:41.558Z"
+      "executedAt": "2026-12-17T04:22:39.414Z"
     },
     {
       "testCaseId": "API-271",
@@ -3182,10 +3182,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-271] NoSQL Injection — Resists Mongo operator payloads like {\"$ne\":\"\"} on login, register, search (Vector 2)",
       "status": "PASS",
-      "durationMs": 16,
+      "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:41.584Z"
+      "executedAt": "2026-12-17T04:22:39.421Z"
     },
     {
       "testCaseId": "API-272",
@@ -3193,10 +3193,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-272] XSS Sanitization — Handles <script>alert(1)</script> safely without server execution or crash (Vector 2)",
       "status": "PASS",
-      "durationMs": 19,
+      "durationMs": 9,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:41.604Z"
+      "executedAt": "2026-12-17T04:22:39.431Z"
     },
     {
       "testCaseId": "API-273",
@@ -3204,10 +3204,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-273] Input Size Limits — Enforces express JSON body limit (2mb) cleanly returning 413 on oversize (Vector 2)",
       "status": "PASS",
-      "durationMs": 101,
+      "durationMs": 15,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:41.706Z"
+      "executedAt": "2026-12-17T04:22:39.446Z"
     },
     {
       "testCaseId": "API-274",
@@ -3215,10 +3215,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-274] Rate Limiting — Verifies express-rate-limit headers & throttling policy behavior (Vector 2)",
       "status": "PASS",
-      "durationMs": 19,
+      "durationMs": 9,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:41.728Z"
+      "executedAt": "2026-12-17T04:22:39.455Z"
     },
     {
       "testCaseId": "API-275",
@@ -3226,10 +3226,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-275] Helmet & CORS — Includes Helmet security headers and rejects disallowed production origin (Vector 2)",
       "status": "PASS",
-      "durationMs": 16,
+      "durationMs": 11,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:41.746Z"
+      "executedAt": "2026-12-17T04:22:39.466Z"
     },
     {
       "testCaseId": "API-276",
@@ -3237,10 +3237,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-276] JWT Security — Rejects tampered signature across protected routes (401) (Vector 3)",
       "status": "PASS",
-      "durationMs": 7,
+      "durationMs": 4,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:41.753Z"
+      "executedAt": "2026-12-17T04:22:39.472Z"
     },
     {
       "testCaseId": "API-277",
@@ -3248,10 +3248,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-277] JWT Security — Rejects malformed Bearer header across protected endpoints (401) (Vector 3)",
       "status": "PASS",
-      "durationMs": 6,
+      "durationMs": 4,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:41.761Z"
+      "executedAt": "2026-12-17T04:22:39.476Z"
     },
     {
       "testCaseId": "API-278",
@@ -3259,10 +3259,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-278] Data Isolation — Prevents User B from reading or modifying User A private project (403/404) (Vector 3)",
       "status": "PASS",
-      "durationMs": 16,
+      "durationMs": 10,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:41.777Z"
+      "executedAt": "2026-12-17T04:22:39.486Z"
     },
     {
       "testCaseId": "API-279",
@@ -3270,10 +3270,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-279] Room Authorization — Blocks uninvited User B from joining/reading/writing Private Room (403) (Vector 3)",
       "status": "PASS",
-      "durationMs": 50,
+      "durationMs": 23,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:41.828Z"
+      "executedAt": "2026-12-17T04:22:39.509Z"
     },
     {
       "testCaseId": "API-280",
@@ -3281,10 +3281,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-280] Password Security — Excludes passwordHash/resetToken from all user & developer JSON responses (Vector 3)",
       "status": "PASS",
-      "durationMs": 11,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:41.840Z"
+      "executedAt": "2026-12-17T04:22:39.516Z"
     },
     {
       "testCaseId": "API-281",
@@ -3292,10 +3292,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-281] NoSQL Injection — Resists Mongo operator payloads like {\"$ne\":\"\"} on login, register, search (Vector 3)",
       "status": "PASS",
-      "durationMs": 11,
+      "durationMs": 4,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:41.851Z"
+      "executedAt": "2026-12-17T04:22:39.522Z"
     },
     {
       "testCaseId": "API-282",
@@ -3303,10 +3303,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-282] XSS Sanitization — Handles <script>alert(1)</script> safely without server execution or crash (Vector 3)",
       "status": "PASS",
-      "durationMs": 12,
+      "durationMs": 8,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:41.864Z"
+      "executedAt": "2026-12-17T04:22:39.530Z"
     },
     {
       "testCaseId": "API-283",
@@ -3314,10 +3314,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-283] Input Size Limits — Enforces express JSON body limit (2mb) cleanly returning 413 on oversize (Vector 3)",
       "status": "PASS",
-      "durationMs": 34,
+      "durationMs": 16,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:41.898Z"
+      "executedAt": "2026-12-17T04:22:39.547Z"
     },
     {
       "testCaseId": "API-284",
@@ -3325,10 +3325,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-284] Rate Limiting — Verifies express-rate-limit headers & throttling policy behavior (Vector 3)",
       "status": "PASS",
-      "durationMs": 14,
+      "durationMs": 9,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:41.914Z"
+      "executedAt": "2026-12-17T04:22:39.557Z"
     },
     {
       "testCaseId": "API-285",
@@ -3336,10 +3336,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-285] Helmet & CORS — Includes Helmet security headers and rejects disallowed production origin (Vector 3)",
       "status": "PASS",
-      "durationMs": 15,
+      "durationMs": 8,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:41.930Z"
+      "executedAt": "2026-12-17T04:22:39.565Z"
     },
     {
       "testCaseId": "API-286",
@@ -3347,10 +3347,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-286] JWT Security — Rejects tampered signature across protected routes (401) (Vector 4)",
       "status": "PASS",
-      "durationMs": 7,
+      "durationMs": 4,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:41.937Z"
+      "executedAt": "2026-12-17T04:22:39.570Z"
     },
     {
       "testCaseId": "API-287",
@@ -3361,7 +3361,7 @@
       "durationMs": 5,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:41.944Z"
+      "executedAt": "2026-12-17T04:22:39.575Z"
     },
     {
       "testCaseId": "API-288",
@@ -3369,10 +3369,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-288] Data Isolation — Prevents User B from reading or modifying User A private project (403/404) (Vector 4)",
       "status": "PASS",
-      "durationMs": 17,
+      "durationMs": 38,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:41.962Z"
+      "executedAt": "2026-12-17T04:22:39.613Z"
     },
     {
       "testCaseId": "API-289",
@@ -3380,10 +3380,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-289] Room Authorization — Blocks uninvited User B from joining/reading/writing Private Room (403) (Vector 4)",
       "status": "PASS",
-      "durationMs": 43,
+      "durationMs": 24,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:42.006Z"
+      "executedAt": "2026-12-17T04:22:39.638Z"
     },
     {
       "testCaseId": "API-290",
@@ -3391,10 +3391,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-290] Password Security — Excludes passwordHash/resetToken from all user & developer JSON responses (Vector 4)",
       "status": "PASS",
-      "durationMs": 14,
+      "durationMs": 6,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:42.020Z"
+      "executedAt": "2026-12-17T04:22:39.644Z"
     },
     {
       "testCaseId": "API-291",
@@ -3402,10 +3402,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-291] NoSQL Injection — Resists Mongo operator payloads like {\"$ne\":\"\"} on login, register, search (Vector 4)",
       "status": "PASS",
-      "durationMs": 10,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:42.032Z"
+      "executedAt": "2026-12-17T04:22:39.652Z"
     },
     {
       "testCaseId": "API-292",
@@ -3413,10 +3413,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-292] XSS Sanitization — Handles <script>alert(1)</script> safely without server execution or crash (Vector 4)",
       "status": "PASS",
-      "durationMs": 19,
+      "durationMs": 10,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:42.051Z"
+      "executedAt": "2026-12-17T04:22:39.662Z"
     },
     {
       "testCaseId": "API-293",
@@ -3424,10 +3424,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-293] Input Size Limits — Enforces express JSON body limit (2mb) cleanly returning 413 on oversize (Vector 4)",
       "status": "PASS",
-      "durationMs": 39,
+      "durationMs": 21,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:42.091Z"
+      "executedAt": "2026-12-17T04:22:39.684Z"
     },
     {
       "testCaseId": "API-294",
@@ -3435,10 +3435,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-294] Rate Limiting — Verifies express-rate-limit headers & throttling policy behavior (Vector 4)",
       "status": "PASS",
-      "durationMs": 83,
+      "durationMs": 10,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:42.269Z"
+      "executedAt": "2026-12-17T04:22:39.695Z"
     },
     {
       "testCaseId": "API-295",
@@ -3446,10 +3446,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-295] Helmet & CORS — Includes Helmet security headers and rejects disallowed production origin (Vector 4)",
       "status": "PASS",
-      "durationMs": 25,
+      "durationMs": 11,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:42.295Z"
+      "executedAt": "2026-12-17T04:22:39.707Z"
     },
     {
       "testCaseId": "API-296",
@@ -3457,10 +3457,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-296] JWT Security — Rejects tampered signature across protected routes (401) (Vector 5)",
       "status": "PASS",
-      "durationMs": 5,
+      "durationMs": 4,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:42.302Z"
+      "executedAt": "2026-12-17T04:22:39.712Z"
     },
     {
       "testCaseId": "API-297",
@@ -3468,10 +3468,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-297] JWT Security — Rejects malformed Bearer header across protected endpoints (401) (Vector 5)",
       "status": "PASS",
-      "durationMs": 39,
+      "durationMs": 7,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:42.348Z"
+      "executedAt": "2026-12-17T04:22:39.719Z"
     },
     {
       "testCaseId": "API-298",
@@ -3479,10 +3479,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-298] Data Isolation — Prevents User B from reading or modifying User A private project (403/404) (Vector 5)",
       "status": "PASS",
-      "durationMs": 143,
+      "durationMs": 10,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:42.494Z"
+      "executedAt": "2026-12-17T04:22:39.731Z"
     },
     {
       "testCaseId": "API-299",
@@ -3490,10 +3490,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-299] Room Authorization — Blocks uninvited User B from joining/reading/writing Private Room (403) (Vector 5)",
       "status": "PASS",
-      "durationMs": 52,
+      "durationMs": 28,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:42.548Z"
+      "executedAt": "2026-12-17T04:22:39.760Z"
     },
     {
       "testCaseId": "API-300",
@@ -3501,10 +3501,10 @@
       "screenOrApi": "/api/* Security Layer",
       "title": "[API-300] Password Security — Excludes passwordHash/resetToken from all user & developer JSON responses (Vector 5)",
       "status": "PASS",
-      "durationMs": 25,
+      "durationMs": 8,
       "defectId": "-",
       "actualResult": "Verified live via Vitest/Supertest/Socket.IO against Express + MongoDB",
-      "executedAt": "2026-12-17T04:03:42.574Z"
+      "executedAt": "2026-12-17T04:22:39.769Z"
     }
   ]
 }

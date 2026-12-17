@@ -40,11 +40,19 @@ export const getActiveServerOrigin = () => {
 export const getApiBaseUrl = () => {
   const origin = getActiveServerOrigin();
   if (origin) return `${origin}/api`;
-  return import.meta.env.VITE_API_URL || '/api';
+  const raw = String(import.meta.env.VITE_API_URL || '/api').trim().replace(/\/+$/, '');
+  if (!raw || raw === '/api') return '/api';
+  return raw.endsWith('/api') ? raw : `${raw}/api`;
 };
 
 export const getSocketUrl = () => {
   const origin = getActiveServerOrigin();
   if (origin) return origin;
-  return import.meta.env.VITE_SOCKET_URL || undefined;
+  const explicitSocket = String(import.meta.env.VITE_SOCKET_URL || '').trim().replace(/\/+$/, '');
+  if (explicitSocket) return explicitSocket;
+  const apiUrl = String(import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+  if (/^https?:\/\//i.test(apiUrl)) {
+    return apiUrl.replace(/\/api$/i, '');
+  }
+  return undefined;
 };
